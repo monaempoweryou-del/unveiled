@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Unveiled · Independent Initiative for Shared AI Prosperity</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Unveiled">
+<meta property="og:title" content="You trained AI. Your share: $0.">
+<meta property="og:description" content="AI companies made billions from your hours. See what yours are worth and put them on record, free during founding enrollment.">
+<meta property="og:image" content="https://unveiled.pro/movement/assets/og-share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://unveiled.pro/movement/assets/og-share.jpg">
+
 <meta name="description" content="Unveiled is an independent initiative documenting the people who taught AI and organizing toward shared AI prosperity. Register your contribution free during founding enrollment.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -666,8 +675,17 @@ h2{font-size:clamp(28px,4.4vw,42px)}
 .share-row span{font-size:14px;color:var(--muted)}
 .share-row a,.share-row button{font:600 14px 'Space Grotesk',sans-serif;padding:9px 14px;border-radius:6px;border:1.5px solid var(--plum);background:var(--paper);color:var(--plum);text-decoration:none;cursor:pointer}
 .share-row.big a,.share-row.big button{background:#fff;border-color:#fff;color:var(--plum);padding:11px 16px;font-size:15px}
+
+.calc-home{padding:20px 0 56px}
+.calc-home .calc-grid{display:grid;gap:26px;align-items:center}
+@media(min-width:900px){.calc-home .calc-grid{grid-template-columns:.9fr 1.1fr;gap:56px}}
+.calc-note-s{margin-top:14px;font-size:14px;color:var(--muted)}
+.calc-home .val{font-family:var(--serif);color:var(--plum);font-size:clamp(44px,9vw,68px);background:none;-webkit-text-fill-color:initial}
+.calc-home .result .big{font-family:var(--serif)}
+.val-math{font-size:14px;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
+.calc-cta{width:100%;margin-top:18px}
 </style>
-<link rel="stylesheet" href="/movement/assets/site-chrome.css?v=14">
+<link rel="stylesheet" href="/movement/assets/site-chrome.css?v=17">
 <link rel="icon" href="/movement/assets/favicon.png">
 </head>
 <body>
@@ -700,6 +718,36 @@ h2{font-size:clamp(28px,4.4vw,42px)}
         <video id="hv" src="movement/assets/unveiled-explainer.mp4?v=3b" poster="movement/assets/explainer-poster.jpg?v=3b" autoplay muted loop playsinline preload="metadata" aria-label="Unveiled explainer video with captions"></video>
       </div>
       <button class="snd" id="snd" type="button" aria-label="Play with sound">🔊 Watch with sound</button>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section id="calc" class="calc-home">
+  <div class="wrap calc-grid">
+    <div class="calc-copy">
+      <span class="eyebrow">The compensation calculator</span>
+      <h2>What are your AI hours worth?</h2>
+      <p class="lead">Every hour you spent correcting, explaining and teaching AI was work the AI companies didn't pay for. Move the sliders and see what that time is worth.</p>
+      <p class="calc-note-s">You set the rate. This is what we believe your time deserves, not an assessment or a promise of payment.</p>
+    </div>
+    <div class="calc" aria-labelledby="calc-h">
+      <h3 id="calc-h" style="position:absolute;left:-9999px">Compensation calculator</h3>
+      <label for="hrs">Hours a week with AI tools <b id="hrs-v">6 hours</b></label>
+      <input type="range" id="hrs" min="1" max="40" value="6">
+      <label for="yrs">Years you've been using them <b id="yrs-v">2 years</b></label>
+      <input type="range" id="yrs" min="1" max="4" value="2">
+      <label for="rate">What an hour of your expertise is worth <b id="rate-v">$100 / hour</b></label>
+      <input type="range" id="rate" min="25" max="350" step="5" value="100">
+      <div class="result" aria-live="polite">
+        <span class="lbl">Your unpaid AI work</span>
+        <div class="big" id="tot">624 hours</div>
+        <div class="weeks" id="wk">That's 16 full working weeks.</div>
+        <div class="val-l">What we believe that time is worth</div>
+        <div class="val" id="val">$62,400</div>
+        <div class="val-math" id="vmath">624 h × $100</div>
+      </div>
+      <a class="btn calc-cta" href="/register/#start">Put my hours on record, free</a>
     </div>
   </div>
 </section>
@@ -1076,6 +1124,22 @@ document.getElementById("g-more").addEventListener("toggle",function(){window.di
   if(hv&&snd){ snd.addEventListener('click',function(){ if(hv.muted){hv.muted=false;hv.currentTime=0;hv.loop=false;hv.play();snd.textContent='🔇 Mute'} else {hv.muted=true;snd.textContent='🔊 Watch with sound'} });
     hv.addEventListener('ended',function(){hv.muted=true;hv.loop=true;hv.play();snd.textContent='🔊 Watch with sound'});
     if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){hv.removeAttribute('autoplay');hv.pause()} }
+})();
+</script>
+<script>
+(function(){
+  var h=document.getElementById('hrs'), y=document.getElementById('yrs'), rt=document.getElementById('rate'); if(!h) return;
+  function f(n){return n.toLocaleString('en-US')}
+  function u(){ var hv=+h.value, yv=+y.value, r=+rt.value, tot=hv*52*yv, wk=Math.round(tot/40);
+    document.getElementById('hrs-v').textContent=hv+(hv===1?' hour':' hours');
+    document.getElementById('yrs-v').textContent=yv+(yv===1?' year':' years');
+    document.getElementById('rate-v').textContent='$'+r+' / hour';
+    document.getElementById('tot').textContent=f(tot)+' hours';
+    document.getElementById('wk').textContent="That's "+f(wk)+' full working week'+(wk===1?'':'s')+'.';
+    document.getElementById('val').textContent='$'+f(tot*r);
+    document.getElementById('vmath').textContent=f(tot)+' h × $'+r;
+    try{ localStorage.setItem('uv_calc',JSON.stringify({hpw:hv,yrs:yv,rate:r})) }catch(e){} }
+  [h,y,rt].forEach(function(i){i.addEventListener('input',u)}); u();
 })();
 </script>
 </body>
