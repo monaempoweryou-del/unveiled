@@ -271,6 +271,43 @@ h3{font-size:20px;font-weight:600}
 .lim p{font-size:13px;color:var(--muted);margin-top:10px}
 .report-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
 .ghostbtn{min-height:56px;padding:0 24px;border-radius:999px;border:1.5px solid var(--border);background:var(--paper);font:600 16px 'Space Grotesk',sans-serif;cursor:pointer}
+.mtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.mtabs button{border:1.5px solid var(--border);background:var(--paper);border-radius:999px;padding:10px 16px;font:600 15px 'Space Grotesk',sans-serif;cursor:pointer;color:var(--text)}
+.mtabs button small{font-weight:600;color:var(--green);margin-left:6px;font-size:12px}
+.mtabs button.on{border-color:var(--violet);background:var(--tint);color:var(--violet)}
+.how{font-size:15px;color:var(--text);margin-bottom:12px}
+.drop{display:flex;align-items:center;justify-content:center;border:2px dashed var(--violet-lll);border-radius:14px;padding:22px;background:var(--paper);cursor:pointer;font-weight:600;color:var(--violet)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.xres{font-size:15px;margin-top:10px;color:var(--text)}
+.warn{color:#B42318;font-weight:600}
+.st.ok{color:var(--green)}
+.qq{padding:22px;margin-top:6px;background:var(--paper)}
+.qq h4{display:flex;align-items:center;gap:10px;font-size:18px}
+.qlab{font-size:14px;color:var(--muted);margin:14px 0 8px}
+.qchips{display:flex;flex-wrap:wrap;gap:8px}
+.qchips label{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--border);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;background:var(--cream)}
+.qchips label:has(input:checked){border-color:var(--violet);background:var(--tint);color:var(--violet)}
+.qchips input{accent-color:var(--violet)}
+.qq textarea{width:100%;border:1.5px solid var(--border);border-radius:12px;padding:12px;font:14px/1.5 'Space Grotesk',sans-serif;background:var(--cream);resize:vertical}
+.form-grid select,.qq select{width:100%;height:50px;border:1.5px solid var(--border);border-radius:12px;padding:0 12px;font:500 16px 'Space Grotesk',sans-serif;background:var(--cream);color:var(--text)}
+.two-sel{display:grid;grid-template-columns:1.3fr 1fr;gap:10px}
+.sc-row{display:grid;gap:22px;align-items:center;margin:8px 0 22px;padding:20px;border-radius:18px;background:var(--cream)}
+@media(min-width:700px){.sc-row{grid-template-columns:auto 1fr}}
+.donut{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;margin:0 auto}
+.donut>div{width:108px;height:108px;border-radius:50%;background:var(--cream);display:grid;place-items:center;align-content:center;text-align:center}
+.donut b{font-size:40px;letter-spacing:-.03em;line-height:1}
+.donut small{font-size:12px;color:var(--muted)}
+.ver{font-size:11px;font-weight:700;color:var(--violet);background:var(--tint);padding:3px 8px;border-radius:999px;vertical-align:middle}
+.legend{list-style:none;display:grid;gap:8px;margin-top:12px;font-size:14px}
+.legend li{display:flex;align-items:center;gap:10px}
+.legend i{width:12px;height:12px;border-radius:4px;flex:none}
+.legend b{margin-left:auto;font-variant-numeric:tabular-nums}
+.tiles em{display:block;font-style:normal;font-size:12px;color:var(--faint);margin-top:2px}
+.tiles b{font-size:26px!important}
+.act{margin-top:22px}
+.mbars{display:flex;align-items:flex-end;gap:3px;height:90px;margin-top:10px;padding:10px;border-radius:12px;background:var(--cream)}
+.mbars span{flex:1;background:var(--grad-soft);border-radius:3px 3px 0 0;min-width:3px}
+.mbars-l{display:flex;justify-content:space-between;font-size:12px;color:var(--faint);margin-top:4px}
 /* success preview */
 .success{margin-top:40px;padding:30px;border-radius:24px;background:var(--paper);border:1px solid var(--border);position:relative}
 .success .tag{position:absolute;top:18px;right:18px}
@@ -516,10 +553,33 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
 
       <!-- STEP 2 -->
       <div class="step" data-step="2" hidden>
-        <h3>Collect your summaries</h3>
-        <p class="hint">For each tool: copy the prompt, paste it into a new chat in that tool, then paste the full answer back here. Read it first and remove anything private.</p>
+        <h3>Collect your AI history</h3>
+        <p class="hint">For each tool, choose how to bring in your history. The data export gives the most accurate report.</p>
         <div id="collect"></div>
-        <p class="note">What each tool can see varies. If a tool can't access your past chats, it will mark those parts unknown. That's fine; your report shows exactly what was and wasn't available.</p>
+        <div class="qq card">
+          <h4>Quick questions <span class="tag">Recommended</span></h4>
+          <p class="hint" style="margin:4px 0 14px">Add your own view of how you use AI. It fills any gaps your tools can't see, and it's marked as self-reported in your report.</p>
+          <div class="form-grid">
+            <div><label for="q-hpw">Hours a week with AI tools</label><select id="q-hpw"></select></div>
+            <div><label for="q-fields">Your fields or industries</label><input id="q-fields" placeholder="e.g. Real estate, marketing"></div>
+          </div>
+          <p class="qlab">What do you use AI for?</p>
+          <div class="qchips" id="q-tasks">
+            <label><input type="checkbox" value="Writing and editing">Writing and editing</label>
+            <label><input type="checkbox" value="Research">Research</label>
+            <label><input type="checkbox" value="Coding">Coding</label>
+            <label><input type="checkbox" value="Business planning">Business planning</label>
+            <label><input type="checkbox" value="Marketing and content">Marketing and content</label>
+            <label><input type="checkbox" value="Data and analysis">Data and analysis</label>
+            <label><input type="checkbox" value="Design and creative work">Design and creative</label>
+            <label><input type="checkbox" value="Learning a new skill">Learning a skill</label>
+            <label><input type="checkbox" value="Customer communication">Customer communication</label>
+          </div>
+          <div class="form-grid" style="margin-top:14px">
+            <div><label for="q-corr">A time you corrected or taught the AI</label><textarea id="q-corr" rows="3" placeholder="e.g. Explained how permits really work in my city"></textarea></div>
+            <div><label for="q-built">Something you built or improved with AI</label><textarea id="q-built" rows="3" placeholder="e.g. A pricing template I use every week"></textarea></div>
+          </div>
+        </div>
         <p class="err" id="e2" aria-live="polite"></p>
         <div class="nav-row"><button type="button" class="back" data-next="1">Back</button><button type="button" class="btn" data-next="3">Continue</button></div>
       </div>
@@ -533,10 +593,10 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
           <div><label for="f-email">Email</label><input id="f-email" type="email" autocomplete="email" placeholder="you@example.com"></div>
           <div><label for="f-job">Profession or field</label><input id="f-job" placeholder="e.g. Nurse, designer, contractor"></div>
           <div><label for="f-country">Country</label><input id="f-country" autocomplete="country-name"></div>
-          <div><label for="f-since">When did you start using AI tools?</label><input id="f-since" placeholder="e.g. Early 2023"></div>
-          <div><label for="f-rate">Your hourly rate for expert work</label><div class="money-in">$<input id="f-rate" inputmode="decimal" value="200"></div></div>
+          <div><label>When did you start using AI tools?</label><div class="two-sel"><select id="f-month" aria-label="Month"></select><select id="f-year" aria-label="Year"></select></div></div>
+          <div><label for="f-paid">Months you've paid for AI subscriptions (all tools)</label><select id="f-paid"></select></div>
         </div>
-        <label class="perm"><input type="checkbox" id="f-true"> I confirm the summaries I pasted came from my own AI accounts and that I reviewed them.</label>
+        <label class="perm"><input type="checkbox" id="f-true"> I confirm the history I added came from my own AI accounts and that I reviewed it.</label>
         <p class="err" id="e3" aria-live="polite"></p>
         <div class="nav-row"><button type="button" class="back" data-next="2">Back</button><button type="button" class="btn" data-next="4">Create my report</button></div>
       </div>
@@ -678,192 +738,243 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
 </script>
 <script>
 (function(){
-  var S={tools:[],paste:{},details:{},step:1,amt:10};
-  function load(){try{var d=JSON.parse(localStorage.getItem('uv_app')||'null');if(d)S=Object.assign(S,d)}catch(e){}}
-  function save(){try{localStorage.setItem('uv_app',JSON.stringify(S))}catch(e){}}
-  var NAMES={chatgpt:'ChatGPT',claude:'Claude',gemini:'Gemini',copilot:'Microsoft Copilot',perplexity:'Perplexity',grok:'Grok',other:'Your AI tool'};
-  var HINT={
-    chatgpt:'Use your memory of me and any past conversations you can reference.',
-    claude:'Use any past chats and projects you can search or remember.',
-    gemini:'Use my saved info and any past Gemini conversations you can reference.',
-    copilot:'Use any past conversations and saved information you can reference.',
-    perplexity:'Use my past threads and any saved preferences you can reference.',
-    grok:'Use any past conversations and saved memory you can reference.',
-    other:'Use any memory, saved information or past conversations you can access.'
-  };
-  function prompt(t){
-    return "I'm documenting my history of working with you for the Unveiled Contributor Registry. "+HINT[t]+
-    " Summarize how I've worked with you using only what you can actually access. Do not guess or invent anything: write \"unknown\" for anything you can't see, and only estimate numbers when you have a real basis.\n\n"+
-    "Reply in exactly this format, one item per line:\n\n"+
-    "UNVEILED SUMMARY\n"+
-    "tool: "+NAMES[t]+"\n"+
-    "first_use: (month and year, or unknown)\n"+
-    "active_months: (number, or unknown)\n"+
-    "conversations: (approximate number, or unknown)\n"+
-    "hours: (approximate total hours, or unknown)\n"+
-    "plan: (free or paid plan name, or unknown)\n"+
-    "paid_months: (number, or unknown)\n"+
-    "fields: (the fields and industries I work in, separated by ;)\n"+
-    "tasks: (the main kinds of tasks I bring you, separated by ;)\n"+
-    "expertise: (professional knowledge I supplied to you, separated by ;)\n"+
-    "corrections: (examples of times I corrected you or redirected you, separated by ;)\n"+
-    "workflows: (processes or methods I built or refined with you, separated by ;)\n"+
-    "projects: (projects we worked on together, separated by ;)\n"+
-    "style: (how I prefer you to communicate)\n"+
-    "highlights: (one to three moments that best show what I contributed, separated by ;)\n"+
-    "limits: (what you cannot see about my history)\n"+
-    "END";
-  }
+  var S={tools:[],method:{},paste:{},exp:{},q:{tasks:[]},details:{},step:1,amt:10};
+  function load(){try{var d=JSON.parse(localStorage.getItem('uv_app2')||'null');if(d)S=Object.assign(S,d)}catch(e){}}
+  function save(){try{localStorage.setItem('uv_app2',JSON.stringify(S))}catch(e){}}
   function $(id){return document.getElementById(id)}
-  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function fmt(n){return Math.round(n).toLocaleString('en-US')}
+  var NAMES={chatgpt:'ChatGPT',claude:'Claude',gemini:'Gemini',copilot:'Microsoft Copilot',perplexity:'Perplexity',grok:'Grok',other:'Your AI tool'};
+  var EXPORT={
+    chatgpt:'In ChatGPT, open Settings, then Data controls, then Export data. You\'ll get an email with a zip file. Upload the zip (or the conversations.json inside it) here.',
+    claude:'In Claude, open Settings, then Privacy, then Export data. You\'ll get an email with a zip file. Upload the zip (or the conversations.json inside it) here.',
+    gemini:'Go to takeout.google.com, select only My Activity, choose Gemini Apps and the JSON format, then export. Upload the zip (or the MyActivity.json file) here.'
+  };
+  var HINT={chatgpt:'Use your memory of me and any past conversations you can reference.',claude:'Use any past chats and projects you can search or remember.',gemini:'Use my saved info and any past conversations you can reference.',copilot:'Use any past conversations and saved information you can reference.',perplexity:'Use my past threads and any saved preferences you can reference.',grok:'Use any past conversations and saved memory you can reference.',other:'Use any memory, saved information or past conversations you can access.'};
+  function prompt(t){
+    return "I'm documenting my history of working with you for the Unveiled Contributor Registry. "+HINT[t]+" Summarize how I've worked with you using only what you can actually access. Do not invent anything: write \"unknown\" for anything you can't see.\n\nReply in exactly this format, one item per line:\n\nUNVEILED SUMMARY\ntool: "+NAMES[t]+"\nfirst_use: (month and year, or unknown)\nactive_months: (number, or unknown)\nconversations: (approximate number, or unknown)\nhours: (approximate total hours, or unknown)\nplan: (free or paid plan name, or unknown)\npaid_months: (number, or unknown)\nfields: (fields and industries I work in, separated by ;)\ntasks: (main kinds of tasks I bring you, separated by ;)\nexpertise: (professional knowledge I supplied to you, separated by ;)\ncorrections: (times I corrected or redirected you, separated by ;)\nworkflows: (methods I built or refined with you, separated by ;)\nprojects: (projects we worked on, separated by ;)\nhighlights: (one to three moments that best show what I contributed, separated by ;)\nlimits: (what you cannot see about my history)\nEND";
+  }
 
-  // steps
+  // ---------- steps ----------
   function go(n){
     if(n>S.step && !valid(S.step)) return;
     if(n===4) buildReport();
     if(n===5) buildStored();
-    S.step=n; save();
-    [].forEach.call(document.querySelectorAll('#app .step'),function(el){el.hidden= +el.dataset.step!==n});
-    [].forEach.call(document.querySelectorAll('#stepper li'),function(li){var s=+li.dataset.s;li.className=s===n?'on':(s<n?'done':'')});
+    S.step=n; save(); show(n);
     var top=$('stepper').getBoundingClientRect().top+window.scrollY-90; window.scrollTo({top:top,behavior:'smooth'});
   }
+  function show(n){
+    [].forEach.call(document.querySelectorAll('#app .step'),function(el){el.hidden=+el.dataset.step!==n});
+    [].forEach.call(document.querySelectorAll('#stepper li'),function(li){var s=+li.dataset.s;li.className=s===n?'on':(s<n?'done':'')});
+  }
+  function hasQ(){return S.q.hpw>0 && (S.q.tasks.length||S.q.fields||S.q.corr||S.q.built)}
   function valid(step){
     if(step===1){ if(!S.tools.length){$('e1').textContent='Pick at least one AI tool.';return false} $('e1').textContent=''; renderCollect(); }
-    if(step===2){ var any=S.tools.some(function(t){return (S.paste[t]||'').trim().length>40}); if(!any){$('e2').textContent='Paste the answer from at least one tool to continue.';return false} $('e2').textContent=''; }
-    if(step===3){ readDetails(); var d=S.details; if(!d.name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email||'')){$('e3').textContent='Add your name and a valid email.';return false} if(!$('f-true').checked){$('e3').textContent='Please confirm the summaries came from your own accounts.';return false} $('e3').textContent=''; }
+    if(step===2){
+      var anyExp=S.tools.some(function(t){return S.exp[t]&&S.exp[t].conversations>0});
+      var anySum=S.tools.some(function(t){return knownCount(parse(S.paste[t]||''))>=3});
+      if(!anyExp && !anySum && !hasQ()){ $('e2').textContent='Add a data export, an AI answer with real details, or answer the quick questions (hours a week plus at least one other answer).'; return false }
+      $('e2').textContent='';
+    }
+    if(step===3){ readDetails(); var d=S.details; if(!d.name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email||'')){$('e3').textContent='Add your name and a valid email.';return false} if(!$('f-true').checked){$('e3').textContent='Please confirm the history came from your own accounts.';return false} $('e3').textContent=''; }
     return true;
   }
   [].forEach.call(document.querySelectorAll('#app [data-next]'),function(b){b.addEventListener('click',function(){go(+b.dataset.next)})});
 
-  // step 1
+  // ---------- step 1 ----------
   [].forEach.call(document.querySelectorAll('#tools input'),function(cb){
-    cb.checked=S.tools.indexOf(cb.value)>-1;
     cb.addEventListener('change',function(){S.tools=[].filter.call(document.querySelectorAll('#tools input'),function(x){return x.checked}).map(function(x){return x.value});save()});
   });
 
-  // step 2
+  // ---------- step 2 ----------
   function renderCollect(){
     var html='';
     S.tools.forEach(function(t,i){
-      html+='<div class="ctool"><div class="ctool-h"><b>'+(i+1)+'. '+NAMES[t]+'</b><span class="st" id="st-'+t+'">'+((S.paste[t]||'').length>40?'Added ✓':'Waiting')+'</span></div>'+
-        '<div class="pbox"><pre id="p-'+t+'">'+esc(prompt(t))+'</pre><button type="button" class="copy" data-t="'+t+'">Copy prompt</button></div>'+
-        '<label for="a-'+t+'">Paste '+NAMES[t]+'\'s answer</label><textarea id="a-'+t+'" rows="6" placeholder="Paste the full answer here, starting with UNVEILED SUMMARY">'+esc(S.paste[t]||'')+'</textarea></div>';
+      var canExp=!!EXPORT[t]; var m=S.method[t]||(canExp?'export':'ask'); S.method[t]=m;
+      html+='<div class="ctool" data-t="'+t+'"><div class="ctool-h"><b>'+(i+1)+'. '+NAMES[t]+'</b><span class="st" id="st-'+t+'"></span></div>'+
+        '<div class="mtabs" role="tablist">'+(canExp?'<button type="button" role="tab" data-m="export" class="'+(m==='export'?'on':'')+'">Upload data export <small>Most accurate</small></button>':'')+
+        '<button type="button" role="tab" data-m="ask" class="'+(m==='ask'?'on':'')+'">Ask '+NAMES[t]+'</button></div>'+
+        (canExp?'<div class="mpanel" data-p="export"'+(m==='export'?'':' hidden')+'><p class="how">'+esc(EXPORT[t])+'</p><label class="drop"><input type="file" accept=".zip,.json,application/json,application/zip" data-t="'+t+'"><span>Choose your export file</span></label><p class="xres" id="x-'+t+'"></p><p class="note">Your file is analyzed right here in your browser. Only the summary numbers go into your report.</p></div>':'')+
+        '<div class="mpanel" data-p="ask"'+(m==='ask'?'':' hidden')+'><p class="how">Copy this prompt into a new '+NAMES[t]+' chat, then paste the full answer below. Works best if '+NAMES[t]+' has memory or chat history turned on.</p><div class="pbox"><pre id="p-'+t+'">'+esc(prompt(t))+'</pre><button type="button" class="copy" data-t="'+t+'">Copy prompt</button></div><label for="a-'+t+'">Paste '+NAMES[t]+'\'s answer</label><textarea id="a-'+t+'" rows="5" placeholder="Paste the full answer, starting with UNVEILED SUMMARY">'+esc(S.paste[t]||'')+'</textarea><p class="xres" id="ax-'+t+'"></p></div></div>';
     });
     $('collect').innerHTML=html;
+    S.tools.forEach(function(t){status(t)});
+    [].forEach.call(document.querySelectorAll('.mtabs button'),function(b){b.addEventListener('click',function(){
+      var box=b.closest('.ctool'), t=box.dataset.t; S.method[t]=b.dataset.m; save();
+      [].forEach.call(box.querySelectorAll('.mtabs button'),function(x){x.className=x===b?'on':''});
+      [].forEach.call(box.querySelectorAll('.mpanel'),function(p){p.hidden=p.dataset.p!==b.dataset.m});
+    })});
     [].forEach.call(document.querySelectorAll('.copy'),function(b){b.addEventListener('click',function(){
-      var t=b.dataset.t, txt=prompt(t);
-      function ok(){b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy prompt'},1800)}
+      var t=b.dataset.t, txt=prompt(t); function ok(){b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy prompt'},1800)}
       if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,function(){sel(t)})}else sel(t);
     })});
-    S.tools.forEach(function(t){$('a-'+t).addEventListener('input',function(e){S.paste[t]=e.target.value;$('st-'+t).textContent=e.target.value.trim().length>40?'Added ✓':'Waiting';save()})});
+    S.tools.forEach(function(t){var a=$('a-'+t); if(a) a.addEventListener('input',function(e){S.paste[t]=e.target.value;save();status(t)})});
+    [].forEach.call(document.querySelectorAll('.drop input'),function(inp){inp.addEventListener('change',function(){ if(inp.files[0]) readExport(inp.dataset.t, inp.files[0]) })});
   }
   function sel(t){var r=document.createRange();r.selectNodeContents($('p-'+t));var s=window.getSelection();s.removeAllRanges();s.addRange(r)}
-
-  // step 3
-  var F=['name','email','job','country','since','rate'];
-  function readDetails(){F.forEach(function(k){S.details[k]=$('f-'+k).value.trim()});save()}
-  F.forEach(function(k){ if(S.details[k]) $('f-'+k).value=S.details[k]; $('f-'+k).addEventListener('input',readDetails) });
-
-  // parse + report
-  function parse(txt){
-    var o={};
-    String(txt).split(/\r?\n/).forEach(function(line){
-      var m=line.replace(/^[\s*\-•]+/,'').match(/^([a-z_ ]+)\s*:\s*(.+)$/i); if(!m) return;
-      var k=m[1].toLowerCase().trim().replace(/\s+/g,'_'), v=m[2].replace(/\*+/g,'').trim();
-      if(/^unknown$/i.test(v)||v==='') return; o[k]=v;
-    });
-    return o;
+  function status(t){
+    var st=$('st-'+t), ex=S.exp[t], p=parse(S.paste[t]||''), k=knownCount(p), ax=$('ax-'+t);
+    if(ex&&ex.conversations>0){ st.textContent='Export added ✓'; st.className='st ok'; var x=$('x-'+t); if(x) x.innerHTML='Found <b>'+fmt(ex.conversations)+'</b> conversations from '+esc(ex.firstLabel)+' to '+esc(ex.lastLabel)+'.'; }
+    else if(k>=3){ st.textContent='Answer added ✓'; st.className='st ok' }
+    else { st.textContent='Waiting'; st.className='st' }
+    if(ax){ if((S.paste[t]||'').trim().length>40 && k<3){ ax.innerHTML='<span class="warn">'+NAMES[t]+' couldn\'t see your history, so most answers came back unknown.</span> '+(EXPORT[t]?'Switch to <b>Upload data export</b> for real numbers, ':'')+'or fill in the quick questions below.' } else ax.textContent=''; }
   }
+
+  // ---------- export parsing (in browser) ----------
+  function loadJSZip(cb){ if(window.JSZip) return cb(); var s=document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'; s.onload=cb; s.onerror=function(){cb('fail')}; document.head.appendChild(s) }
+  function readExport(t,file){
+    var x=$('x-'+t); x.textContent='Reading your file...';
+    function fromText(txt){ try{ var data=JSON.parse(txt); var m=analyze(data); if(!m||!m.conversations){x.innerHTML='<span class="warn">We couldn\'t find conversations in this file.</span> Make sure it\'s the conversations.json (or My Activity JSON) from the export.';return} S.exp[t]=m; save(); status(t);}catch(e){x.innerHTML='<span class="warn">That file isn\'t a readable export.</span> Upload the zip or the .json file inside it.'} }
+    if(/\.zip$/i.test(file.name)||file.type.indexOf('zip')>-1){
+      loadJSZip(function(err){ if(err){x.innerHTML='<span class="warn">Couldn\'t open the zip here.</span> Unzip it and upload the .json file inside.';return}
+        JSZip.loadAsync(file).then(function(z){ var names=Object.keys(z.files); var pick=names.filter(function(n){return /conversations\.json$/i.test(n)})[0]||names.filter(function(n){return /MyActivity\.json$/i.test(n)&&/gemini/i.test(n)})[0]||names.filter(function(n){return /MyActivity\.json$/i.test(n)})[0];
+          if(!pick){x.innerHTML='<span class="warn">No conversations file found in this zip.</span>';return} return z.file(pick).async('string').then(fromText) }).catch(function(){x.innerHTML='<span class="warn">Couldn\'t open the zip.</span> Unzip it and upload the .json file inside.'}) });
+    } else { var r=new FileReader(); r.onload=function(){fromText(r.result)}; r.readAsText(file) }
+  }
+  var STOP={};'the a an and or of to for in on with my your how what why is are be it this that from at by as new chat help about vs using use make get can i me we you do does not ai into its'.split(' ').forEach(function(w){STOP[w]=1});
+  var CORR=/^(no\b|nope|wrong|incorrect|not quite|that's not|that is not|thats not|try again|again\b|actually\b|you missed|redo|fix (it|this|that)|that's wrong|not what i)|make it (shorter|longer|simpler|less)|sound less like|not what i (asked|wanted)|you('re| are) wrong|that's incorrect/i;
+  function analyze(data){
+    var convs=[];
+    if(Array.isArray(data)&&data.length&&data[0].mapping){ // ChatGPT
+      data.forEach(function(c){ var msgs=[]; Object.keys(c.mapping||{}).forEach(function(k){var m=c.mapping[k].message; if(m&&m.author&&m.create_time){var txt=(m.content&&m.content.parts||[]).filter(function(p){return typeof p==='string'}).join(' '); msgs.push({role:m.author.role,t:m.create_time*1000,text:txt})}}); convs.push({title:c.title||'',t:(c.create_time||0)*1000,msgs:msgs}) });
+    } else if(Array.isArray(data)&&data.length&&data[0].chat_messages){ // Claude
+      data.forEach(function(c){ var msgs=(c.chat_messages||[]).map(function(m){var txt=m.text||((m.content||[]).map(function(x){return x.text||''}).join(' ')); return {role:m.sender==='human'?'user':'assistant',t:Date.parse(m.created_at),text:txt}}); convs.push({title:c.name||'',t:Date.parse(c.created_at),msgs:msgs}) });
+    } else if(Array.isArray(data)&&data.length&&data[0].time){ // Google My Activity (Gemini)
+      data.filter(function(a){return !a.header||/gemini|bard/i.test(a.header)}).forEach(function(a){ var title=String(a.title||'').replace(/^(Prompted|Asked)\s*/i,''); convs.push({title:title,t:Date.parse(a.time),msgs:[{role:'user',t:Date.parse(a.time),text:title}]}) });
+    } else return null;
+    convs=convs.filter(function(c){return c.t>0});
+    if(!convs.length) return null;
+    var months={}, days={}, words=0, userMsgs=0, corr=0, secs=0, topics={}, corrEx=[];
+    convs.forEach(function(c){
+      var d=new Date(c.t), mk=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); months[mk]=(months[mk]||0)+1; days[d.toDateString()]=1;
+      var ts=c.msgs.map(function(m){return m.t}).filter(Boolean).sort(); var span=ts.length>1?(ts[ts.length-1]-ts[0])/1000:0; secs+=Math.min(Math.max(span,120),5400);
+      c.msgs.forEach(function(m){ if(m.role!=='user') return; userMsgs++; var w=(m.text||'').trim().split(/\s+/).filter(Boolean).length; words+=w; if(CORR.test((m.text||'').trim())){corr++; if(corrEx.length<4&&m.text.length<160) corrEx.push(m.text.trim())} });
+      (c.title||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).forEach(function(w){ if(w.length>3&&!STOP[w]&&!/^\d+$/.test(w)) topics[w]=(topics[w]||0)+1 });
+    });
+    var times=convs.map(function(c){return c.t}).sort(function(a,b){return a-b});
+    var lab=function(ms){return new Date(ms).toLocaleDateString('en-US',{month:'short',year:'numeric'})};
+    var topList=Object.keys(topics).sort(function(a,b){return topics[b]-topics[a]}).slice(0,12).map(function(w){return w.charAt(0).toUpperCase()+w.slice(1)});
+    var busiest=Object.keys(months).sort(function(a,b){return months[b]-months[a]})[0];
+    return {conversations:convs.length, userMsgs:userMsgs, words:words, corrections:corr, corrEx:corrEx, hours:secs/3600, months:months, activeMonths:Object.keys(months).length, activeDays:Object.keys(days).length, first:times[0], last:times[times.length-1], firstLabel:lab(times[0]), lastLabel:lab(times[times.length-1]), topics:topList, busiest:busiest?lab(Date.parse(busiest+'-15')):null};
+  }
+
+  // ---------- quick questions ----------
+  var hpw=$('q-hpw'); hpw.innerHTML='<option value="0">Choose</option>'+[1,2,3,5,8,10,15,20,30,40].map(function(v){return '<option value="'+v+'">'+v+(v===40?'+':'')+' hours</option>'}).join('');
+  function readQ(){ S.q.hpw=+hpw.value; S.q.fields=$('q-fields').value.trim(); S.q.corr=$('q-corr').value.trim(); S.q.built=$('q-built').value.trim(); S.q.tasks=[].filter.call(document.querySelectorAll('#q-tasks input'),function(x){return x.checked}).map(function(x){return x.value}); save() }
+  ['q-hpw','q-fields','q-corr','q-built'].forEach(function(id){$(id).addEventListener('input',readQ);$(id).addEventListener('change',readQ)});
+  [].forEach.call(document.querySelectorAll('#q-tasks input'),function(x){x.addEventListener('change',readQ)});
+
+  // ---------- step 3 ----------
+  var MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  $('f-month').innerHTML='<option value="">Month</option>'+MON.map(function(m,i){return '<option value="'+(i+1)+'">'+m+'</option>'}).join('');
+  var Y=new Date().getFullYear(), ys='<option value="">Year</option>'; for(var y=Y;y>=2018;y--) ys+='<option>'+y+'</option>'; $('f-year').innerHTML=ys;
+  var ps='<option value="">Choose</option><option value="0">None</option>'; for(var p=1;p<=60;p++) ps+='<option value="'+p+'">'+p+(p===60?'+':'')+' month'+(p===1?'':'s')+'</option>'; $('f-paid').innerHTML=ps;
+  var F=['name','email','job','country','month','year','paid'];
+  function readDetails(){F.forEach(function(k){S.details[k]=$('f-'+k).value.trim()});save()}
+  F.forEach(function(k){$('f-'+k).addEventListener('input',readDetails);$('f-'+k).addEventListener('change',readDetails)});
+
+  // ---------- parse AI summary ----------
+  function parse(txt){ var o={}; String(txt).split(/\r?\n/).forEach(function(line){ var m=line.replace(/^[\s*\-•]+/,'').match(/^([a-z_ ]+)\s*:\s*(.+)$/i); if(!m) return; var k=m[1].toLowerCase().trim().replace(/\s+/g,'_'), v=m[2].replace(/\*+/g,'').trim(); if(/^unknown\.?$/i.test(v)||v===''||/^\(.*\)$/.test(v)) return; o[k]=v; }); return o }
+  function knownCount(p){return ['first_use','active_months','conversations','hours','paid_months','fields','tasks','expertise','corrections','workflows','projects','highlights'].filter(function(k){return p[k]}).length}
   function num(v){if(!v)return null;var m=String(v).replace(/,/g,'').match(/\d+(\.\d+)?/);return m?parseFloat(m[0]):null}
-  function list(v){return v?v.split(/;|\n/).map(function(x){return x.trim().replace(/^[-•]\s*/,'')}).filter(function(x){return x&&!/^unknown$/i.test(x)}):[]}
-  function fmt(n){return Math.round(n).toLocaleString('en-US')}
+  function list(v){return v?v.split(/;|\n/).map(function(x){return x.trim()}).filter(function(x){return x&&!/^unknown$/i.test(x)}):[]}
+
+  // ---------- report ----------
   var R=null;
   function buildReport(){
-    var d=S.details, per=[], hours=0, hoursKnown=false, convs=0, convKnown=false, months=0, paid=0, paidKnown=false;
-    var agg={fields:{},tasks:[],expertise:[],corrections:[],workflows:[],projects:[],highlights:[],limits:[]};
+    readQ(); var d=S.details, src=[], conv=0, hours=0, words=0, corr=0, months={}, first=null, topics=[], corrEx=[], activeMonths=0;
+    var sum={fields:[],tasks:[],expertise:[],corrections:[],workflows:[],projects:[],highlights:[],limits:[]}, sumHours=0, sumConv=0, sumMonths=0, evid=0;
     S.tools.forEach(function(t){
-      var txt=S.paste[t]||''; if(txt.trim().length<40) return;
-      var p=parse(txt); p._tool=NAMES[t]; per.push(p);
-      var h=num(p.hours); if(h!=null){hours+=h;hoursKnown=true}
-      var c=num(p.conversations); if(c!=null){convs+=c;convKnown=true}
-      var am=num(p.active_months); if(am!=null) months=Math.max(months,am);
-      var pm=num(p.paid_months); if(pm!=null){paid+=pm;paidKnown=true}
-      list(p.fields).forEach(function(f){var k=f.toLowerCase();agg.fields[k]=agg.fields[k]||f});
-      ['tasks','expertise','corrections','workflows','projects','highlights'].forEach(function(k){agg[k]=agg[k].concat(list(p[k]).map(function(x){return {t:x,src:NAMES[t]}}))});
-      if(p.limits) agg.limits.push({t:p.limits,src:NAMES[t]});
+      var ex=S.exp[t];
+      if(ex&&ex.conversations>0){ src.push(NAMES[t]+' data export'); evid=Math.max(evid,10); conv+=ex.conversations; hours+=ex.hours; words+=ex.words; corr+=ex.corrections; corrEx=corrEx.concat(ex.corrEx||[]); topics=topics.concat(ex.topics||[]); Object.keys(ex.months).forEach(function(k){months[k]=(months[k]||0)+ex.months[k]}); first=first?Math.min(first,ex.first):ex.first; return; }
+      var p=parse(S.paste[t]||''); if(knownCount(p)>=3){ src.push(NAMES[t]+' summary'); evid=Math.max(evid,6);
+        sumHours+=num(p.hours)||0; sumConv+=num(p.conversations)||0; sumMonths=Math.max(sumMonths,num(p.active_months)||0);
+        ['fields','tasks','expertise','corrections','workflows','projects','highlights'].forEach(function(k){sum[k]=sum[k].concat(list(p[k]).map(function(x){return {t:x,s:NAMES[t]}}))}); }
+      if(p.limits) sum.limits.push({t:p.limits,s:NAMES[t]});
     });
-    var rate=num(d.rate)||200, fields=Object.keys(agg.fields).map(function(k){return agg.fields[k]});
+    activeMonths=Object.keys(months).length;
+    var hasExp=conv>0, self=hasQ();
+    if(self){ src.push('Your answers'); evid=Math.max(evid,3) }
+    // combine
+    var startMs = d.year ? Date.parse(d.year+'-'+String(d.month||1).padStart(2,'0')+'-01') : null;
+    var monthsUsing = startMs ? Math.max(1,Math.round((Date.now()-startMs)/(30.4*864e5))) : null;
+    var H = hasExp ? hours : (sumHours||null), Hsrc = hasExp ? 'from your export timestamps' : (sumHours?'from your AI summary':'');
+    var selfH = self && monthsUsing ? S.q.hpw*4.33*monthsUsing : null;
+    var C = hasExp ? conv : (sumConv||null);
+    var AM = hasExp ? activeMonths : (sumMonths||monthsUsing||null), AMsrc = hasExp?'from your export':(sumMonths?'from your AI summary':(monthsUsing?'since you started':''));
+    var fields=[].concat(S.q.fields?S.q.fields.split(/,|;/).map(function(x){return x.trim()}).filter(Boolean):[], sum.fields.map(function(x){return x.t}));
+    var uniq=function(a){var o={},r=[];a.forEach(function(x){var k=x.toLowerCase();if(!o[k]){o[k]=1;r.push(x)}});return r};
+    fields=uniq(fields); topics=uniq(topics);
+    var tasks=uniq(S.q.tasks.concat(sum.tasks.map(function(x){return x.t})));
+    var corrCount = hasExp ? corr : sum.corrections.length + (S.q.corr?1:0);
+    // score v1
+    var mPts=Math.min((AM||0)/24,1)*25, vPts=Math.min(Math.log10((C||0)+1)/3,1)*25, tPts=Math.min(corrCount/(hasExp?100:6),1)*25, bPts=Math.min((fields.length+tasks.length+topics.length)/12,1)*15;
+    var score=Math.round(mPts+vPts+tPts+bPts+evid);
+    var parts=[['Time invested',mPts,'#6C3CE0'],['Volume of work',vPts,'#8B5CF6'],['Teaching and corrections',tPts,'#4338CA'],['Breadth of expertise',bPts,'#A78BFA'],['Evidence strength',evid,'#10B981']];
+    var rate=+(($('rate')||{}).value||200);
+    var Hval = H || selfH, Hlabel = H ? Hsrc : (selfH?'self-reported estimate':'');
     var today=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
-    var first=(d.name||'').split(' ')[0]||'there';
-    var toolsTxt=per.map(function(p){return p._tool}).join(', ');
-    var narrative='';
-    narrative+= hoursKnown ? 'across '+per.length+(per.length===1?' tool':' tools')+', your AI history points to about <b>'+fmt(hours)+' hours</b> of work' : 'across '+per.length+(per.length===1?' tool':' tools')+', your AI history shows sustained, hands-on work';
-    narrative+= months ? ' over roughly <b>'+fmt(months)+' months</b>. ' : '. ';
-    if(fields.length) narrative+='You brought real knowledge from '+fields.slice(0,3).map(esc).join(', ')+(fields.length>3?' and more':'')+'. ';
-    if(agg.corrections.length) narrative+='You didn\'t just ask questions: you corrected, redirected and taught, at least <b>'+agg.corrections.length+'</b> documented times in this record. ';
-    if(agg.workflows.length) narrative+='You built and refined '+agg.workflows.length+' working method'+(agg.workflows.length===1?'':'s')+' along the way. ';
-    narrative+='That is the kind of human experience that made these tools better, and it deserves to be on record.';
-    R={name:d.name,email:d.email,job:d.job,country:d.country,since:d.since,date:today,tools:toolsTxt,hours:hoursKnown?hours:null,convs:convKnown?convs:null,months:months||null,paid:paidKnown?paid:null,fields:fields,agg:agg,rate:rate};
-    function items(arr,max){return arr.slice(0,max).map(function(x){return '<li>'+esc(x.t)+' <small>'+esc(x.src)+'</small></li>'}).join('')||'<li class="unk">Not available in what you pasted</li>'}
-    var tiles=
-      '<div><small>Hours with AI</small><b>'+(R.hours!=null?fmt(R.hours):'Unknown')+'</b></div>'+
-      '<div><small>Active months</small><b>'+(R.months!=null?fmt(R.months):'Unknown')+'</b></div>'+
-      '<div><small>Conversations</small><b>'+(R.convs!=null?fmt(R.convs):'Unknown')+'</b></div>'+
-      '<div><small>Paid subscription months</small><b>'+(R.paid!=null?fmt(R.paid):'Unknown')+'</b></div>';
-    var val = R.hours!=null ? '<div class="r-val"><small>The value of the hours in this record at $'+fmt(rate)+' per hour</small><b>$'+fmt(R.hours*rate)+'</b><p>An estimate of value based on what your AI tools reported. Unveiled does not promise any payment.</p></div>' : '';
-    var html=
-      '<div class="rep" id="rep-doc">'+
-      '<div class="rep-h"><div><span class="tag">Contribution report</span><h3>'+esc(d.name||'Your')+'\'s AI contribution report</h3><p class="meta">'+esc(R.job||'')+(R.job&&R.country?' · ':'')+esc(R.country||'')+' · Dated '+today+' · Sources: '+esc(toolsTxt)+'</p></div></div>'+
-      '<p class="narr">'+first.replace(/[<>&]/g,'')+', '+narrative+'</p>'+
-      '<div class="tiles">'+tiles+'</div>'+ val +
+    R={date:today,tools:src.join(', '),score:score};
+    // narrative strictly from data
+    var first_=(d.name||'').split(' ')[0]; var nar=[];
+    if(hasExp) nar.push('your export shows <b>'+fmt(C)+' conversations</b> across <b>'+fmt(AM)+' active months</b>, starting '+esc(new Date(first).toLocaleDateString('en-US',{month:'long',year:'numeric'})));
+    else if(C||AM) nar.push('your AI summary reports '+(C?'<b>'+fmt(C)+' conversations</b>':'')+(C&&AM?' over ':'')+(AM?'<b>'+fmt(AM)+' months</b>':''));
+    if(hasExp&&words) nar.push('you wrote about <b>'+fmt(words)+' words</b> of instructions, context and feedback');
+    if(corrCount) nar.push('you corrected or redirected AI at least <b>'+fmt(corrCount)+'</b> time'+(corrCount===1?'':'s'));
+    if(fields.length) nar.push('you brought knowledge from '+fields.slice(0,3).map(esc).join(', '));
+    var narrative = nar.length ? (first_?esc(first_)+', ':'')+nar.join('; ')+'. That is real human work, and this record puts it in your name.' : 'This record is built from your own answers. Add a data export anytime to make it more complete.';
+    // charts
+    var acc=0, grad=parts.map(function(p){var a=acc; acc+=p[1]; return p[2]+' '+(a/ Math.max(score,1)*100).toFixed(1)+'% '+(acc/Math.max(score,1)*100).toFixed(1)+'%'}).join(',');
+    var legend=parts.map(function(p){return '<li><i style="background:'+p[2]+'"></i>'+p[0]+'<b>'+Math.round(p[1])+'</b></li>'}).join('');
+    var mk=Object.keys(months).sort(), last=mk.slice(-24), mx=Math.max.apply(null,last.map(function(k){return months[k]}).concat([1]));
+    var bars=last.length?('<div class="mbars">'+last.map(function(k){return '<span style="height:'+Math.max(4,months[k]/mx*100)+'%" title="'+k+': '+months[k]+' conversations"></span>'}).join('')+'</div><div class="mbars-l"><span>'+esc(last[0])+'</span><span>'+esc(last[last.length-1])+'</span></div>'):'';
+    function tile(lbl,val,sub){return '<div><small>'+lbl+'</small><b>'+val+'</b>'+(sub?'<em>'+sub+'</em>':'')+'</div>'}
+    var tiles=tile('Hours with AI',Hval?fmt(Hval):'Not available',Hlabel)+tile('Conversations',C?fmt(C):'Not available',C?(hasExp?'from your export':'from your AI summary'):'')+tile('Active months',AM?fmt(AM):'Not available',AMsrc)+
+      (hasExp?tile('Words you wrote',fmt(words),'instructions and feedback'):'')+tile('Correction moments',corrCount?fmt(corrCount):'Not available',corrCount?(hasExp?'detected in your messages':'reported'):'')+tile('Paid subscription months',d.paid!==''&&d.paid!=null?fmt(+d.paid):'Not given',d.paid?'self-reported':'');
+    function li(arr){return arr.map(function(x){return '<li>'+esc(x.t||x)+(x.s?' <small>'+esc(x.s)+'</small>':'')+'</li>'}).join('')}
+    var corrList=[].concat(corrEx.map(function(x){return {t:'"'+x+'"',s:'your export'}}), sum.corrections, S.q.corr?[{t:S.q.corr,s:'your answer'}]:[]).slice(0,6);
+    var builtList=[].concat(sum.workflows, sum.projects, S.q.built?[{t:S.q.built,s:'your answer'}]:[]).slice(0,6);
+    var html='<div class="rep" id="rep-doc">'+
+      '<div class="rep-h"><span class="tag">Contribution report</span><h3>'+esc(d.name||'Your')+'\'s AI contribution report</h3><p class="meta">'+esc(d.job||'')+(d.job&&d.country?' · ':'')+esc(d.country||'')+' · Dated '+today+'</p></div>'+
+      '<p class="narr">'+narrative+'</p>'+
+      '<div class="sc-row"><div class="donut" style="background:conic-gradient('+grad+')"><div><b>'+score+'</b><small>of 100</small></div></div><div><h4>Contribution score <span class="ver">v1</span></h4><ul class="legend">'+legend+'</ul></div></div>'+
+      '<div class="tiles">'+tiles+'</div>'+
+      (Hval?'<div class="r-val"><small>Suggested fair compensation for these hours at $'+fmt(rate)+' per hour</small><b>$'+fmt(Hval*rate)+'</b><p>Based on '+esc(Hlabel)+' and the rate you set in the calculator. A suggestion we are pursuing, not a promise of payment.</p></div>':'')+
+      (bars?'<div class="act"><h4>Your activity, month by month</h4>'+bars+'</div>':'')+
       '<div class="r-grid">'+
-        '<div><h4>Where you brought expertise</h4><div class="chips">'+(fields.length?fields.map(function(f){return '<span class="pchip">'+esc(f)+'</span>'}).join(''):'<span class="unk">Not available</span>')+'</div><ul class="r-list">'+items(agg.expertise,6)+'</ul></div>'+
-        '<div><h4>Times you corrected and taught AI</h4><ul class="r-list">'+items(agg.corrections,6)+'</ul></div>'+
-        '<div><h4>Methods you built</h4><ul class="r-list">'+items(agg.workflows,5)+'</ul></div>'+
-        '<div><h4>What you worked on</h4><ul class="r-list">'+items(agg.tasks.concat(agg.projects),6)+'</ul></div>'+
+        '<div><h4>Fields and topics you brought</h4><div class="chips">'+((fields.concat(topics)).slice(0,14).map(function(f){return '<span class="pchip">'+esc(f)+'</span>'}).join('')||'<span class="unk">Not available</span>')+'</div>'+(sum.expertise.length?'<ul class="r-list">'+li(sum.expertise.slice(0,5))+'</ul>':'')+'</div>'+
+        '<div><h4>What you use AI for</h4>'+(tasks.length?'<ul class="r-list">'+li(tasks.slice(0,8))+'</ul>':'<p class="unk">Not available</p>')+'</div>'+
+        '<div><h4>Times you corrected and taught AI</h4>'+(corrList.length?'<ul class="r-list">'+li(corrList)+'</ul>':'<p class="unk">Not available</p>')+'</div>'+
+        '<div><h4>What you built</h4>'+(builtList.length?'<ul class="r-list">'+li(builtList)+'</ul>':'<p class="unk">Not available</p>')+'</div>'+
       '</div>'+
-      (agg.highlights.length?'<div class="hl"><h4>Highlights</h4><ul class="r-list">'+items(agg.highlights,3)+'</ul></div>':'')+
-      '<div class="lim"><h4>What your tools could not see</h4><ul class="r-list">'+(agg.limits.length?items(agg.limits,6):'<li class="unk">No limits reported</li>')+'</ul><p>All figures come from your AI tools\' own summaries and your review. Unknown means the tool could not see it, not that it didn\'t happen.</p></div>'+
+      '<div class="lim"><h4>Sources</h4><p>'+esc(src.join(' · ')||'None')+'. '+(sum.limits.length?'Limits reported: '+esc(sum.limits.map(function(x){return x.s+': '+x.t}).join(' ')):'')+' "Not available" means we had no data for it, not that it didn\'t happen. Score v1 weighs time invested, volume, teaching, breadth and evidence strength.</p></div>'+
       '</div>';
     $('report').innerHTML=html; save();
   }
   $('dl').addEventListener('click',function(){
     var doc=$('rep-doc'); if(!doc) return;
     var css=[].map.call(document.querySelectorAll('style'),function(s){return s.textContent}).join('\n');
-    var out='<!DOCTYPE html><html><head><meta charset="utf-8"><title>Unveiled contribution report</title><style>'+css+'</style></head><body style="padding:24px;background:#FAF8F5">'+doc.outerHTML+'</body></html>';
+    var out='<!DOCTYPE html><html><head><meta charset="utf-8"><title>Unveiled contribution report</title><style>'+css+'</style></head><body style="padding:24px;background:#FAF8F5;max-width:960px;margin:0 auto">'+doc.outerHTML+'</body></html>';
     try{var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'text/html'}));a.download='unveiled-contribution-report.html';document.body.appendChild(a);a.click();a.remove();}catch(e){}
   });
 
-  // step 5
-  function buildStored(){
-    var d=S.details;
-    $('stored-list').innerHTML=['Your contribution report, dated '+(R?R.date:'today'),'Summaries from: '+(R?R.tools:''),'Name: '+(d.name||''),'Email: '+(d.email||''),'Profession: '+(d.job||'not given'),'Country: '+(d.country||'not given')].map(function(x){return '<li>'+esc(x)+'</li>'}).join('');
-  }
+  // ---------- step 5 ----------
+  function buildStored(){ var d=S.details; $('stored-list').innerHTML=['Your contribution report, dated '+(R?R.date:'today'),'Sources: '+(R?R.tools:''),'Name: '+(d.name||''),'Email: '+(d.email||''),'Profession: '+(d.job||'not given'),'Country: '+(d.country||'not given'),'Your raw export files are not uploaded, only the report'].map(function(x){return '<li>'+esc(x)+'</li>'}).join('') }
   var MIN=10, sl=$('amt'), cust=$('cust'), err=$('cust-err'), chips=[].slice.call(document.querySelectorAll('#app .chip'));
   function money(v){return '$'+(v%1?v.toFixed(2):String(v))}
-  function setAmt(v,from){
-    S.amt=v; save();
-    $('amt-v').textContent=money(v); $('tot-pay').textContent='$'+v.toFixed(2);
-    $('paybtn').textContent='Contribute '+money(v)+' & register my record';
-    chips.forEach(function(c){c.setAttribute('aria-pressed',+c.dataset.v===v?'true':'false')});
-    if(from!=='slider') sl.value=Math.min(100,Math.max(MIN,v));
-    if(from!=='custom') cust.value='';
-  }
+  function setAmt(v,from){ S.amt=v; save(); $('amt-v').textContent=money(v); $('tot-pay').textContent='$'+v.toFixed(2); $('paybtn').textContent='Contribute '+money(v)+' & register my record'; chips.forEach(function(c){c.setAttribute('aria-pressed',+c.dataset.v===v?'true':'false')}); if(from!=='slider') sl.value=Math.min(100,Math.max(MIN,v)); if(from!=='custom') cust.value=''; }
   sl.addEventListener('input',function(){err.textContent='';setAmt(+sl.value,'slider')});
   chips.forEach(function(c){c.addEventListener('click',function(){err.textContent='';setAmt(+c.dataset.v,'chip')})});
   cust.addEventListener('input',function(){var v=parseFloat(cust.value.replace(/[^0-9.]/g,''));if(isNaN(v)){err.textContent='';return}if(v<MIN){err.textContent='The minimum founding contribution is $10.';return}err.textContent='';setAmt(Math.round(v*100)/100,'custom')});
-  $('paybtn').addEventListener('click',function(){
-    $('form-msg').textContent='Secure payment opens with the founding pilot. Your report and choices are saved on this device, so nothing is lost.';
-  });
+  $('paybtn').addEventListener('click',function(){ $('form-msg').textContent='Secure payment opens with the founding pilot. Your report and choices are saved on this device, so nothing is lost.' });
 
-  // restore
+  // ---------- restore ----------
   load();
   [].forEach.call(document.querySelectorAll('#tools input'),function(cb){cb.checked=S.tools.indexOf(cb.value)>-1});
-  F.forEach(function(k){ if(S.details[k]) $('f-'+k).value=S.details[k] });
+  F.forEach(function(k){ if(S.details[k]!=null) $('f-'+k).value=S.details[k] });
+  if(S.q){ hpw.value=S.q.hpw||0; $('q-fields').value=S.q.fields||''; $('q-corr').value=S.q.corr||''; $('q-built').value=S.q.built||''; [].forEach.call(document.querySelectorAll('#q-tasks input'),function(x){x.checked=(S.q.tasks||[]).indexOf(x.value)>-1}) }
   setAmt(S.amt||10,'restore');
-  if(S.step>1){ if(S.tools.length) renderCollect(); var st=S.step; S.step=1; if(st>=4) buildReport(); if(st===5) buildStored();
-    S.step=st; [].forEach.call(document.querySelectorAll('#app .step'),function(el){el.hidden=+el.dataset.step!==st});
-    [].forEach.call(document.querySelectorAll('#stepper li'),function(li){var s=+li.dataset.s;li.className=s===st?'on':(s<st?'done':'')}); }
+  if(S.step>1){ if(S.tools.length) renderCollect(); if(S.step>=4) buildReport(); if(S.step===5) buildStored(); show(S.step) }
 })();
 
 </script>
