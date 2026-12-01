@@ -1,6 +1,10 @@
 (function(){
   var K='sb_publishable_BYxqF1ViwTrfaI4RGhciVw_kgbt-pSA', SB='https://eosvftmiwndmctrqprtz.supabase.co/rest/v1/';
   var H={'Content-Type':'application/json',apikey:K,Authorization:'Bearer '+K,Prefer:'return=minimal'};
+  // ---- campaign source (first touch): utm_* or src, kept for 30 days ----
+  try{ var q=new URLSearchParams(location.search), u=['utm_source','utm_medium','utm_campaign','utm_content'].map(function(k){return q.get(k)||''});
+    if(u[0]||q.get('src')){ var prev=JSON.parse(localStorage.getItem('uv_src')||'null'); if(!prev||Date.now()-prev.t>2592e6) localStorage.setItem('uv_src',JSON.stringify({v:(u[0]?u.join('/'):q.get('src')).slice(0,180),t:Date.now()})) } }catch(e){}
+  function srcTag(){ try{ var o=JSON.parse(localStorage.getItem('uv_src')||'null'); return o&&o.v?o.v:(document.referrer?document.referrer.split('/')[2]:'direct') }catch(e){ return 'direct' } }
   function post(t,b){ return fetch(SB+t,{method:'POST',headers:H,body:JSON.stringify(b)}) }
   function okEmail(e){ return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e||'') }
   function ls(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v) }catch(e){ return null } }
@@ -13,7 +17,7 @@
       function say(t){ if(msg) msg.textContent=t }
       if(!okEmail(em)){ say('Please enter a valid email.'); return }
       var btn=f.querySelector('button'); if(btn) btn.disabled=true; say('Saving…');
-      post('participants',{email:em,updates_opt_in:true,source:(f.dataset.source||'join')+':'+location.pathname}).then(function(r){
+      post('participants',{email:em,updates_opt_in:true,source:((f.dataset.source||'join')+':'+location.pathname+'|'+srcTag()).slice(0,200)}).then(function(r){
         if(btn) btn.disabled=false;
         if(r.ok||r.status===409){ say('You\'re in. Thank you for standing with us. Watch your inbox for founding updates.'); inp.value=''; ls('uv_joined','1'); var si=document.getElementById('uv-slide'); if(si) si.remove();
           post('funnel_events',{event:'join',session:'web',data:{src:f.dataset.source||'join',path:location.pathname}}).catch(function(){}) }
