@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is your AI training worth? · Unveiled calculator</title>
+<meta name="description" content="They sell you the usage. You give them the training. Calculate what your AI hours are worth.">
+<meta property="og:title" content="What is your AI training worth? · Unveiled calculator">
+<meta property="og:description" content="They sell you the usage. You give them the training. Calculate what your AI hours are worth.">
+<meta property="og:image" content="https://unveiled.pro/movement/assets/og-calculator.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://unveiled.pro/movement/assets/og-calculator.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/movement/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/movement/assets/site.css?v=18">
+</head>
+<body>
+<header class="snav">
+  <div class="wrap">
+    <a class="snav-logo" href="/" aria-label="Unveiled home"><img src="/movement/assets/wordmark-dark.png" alt="Unveiled" width="120" height="23"></a>
+    <nav class="snav-links" aria-label="Main"><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/updates/">Research & Updates</a><a href="/people/">People</a><a href="/support/">Support</a></nav>
+    <a class="btn snav-cta" href="/register/#start">Register your contribution</a>
+    <details class="snav-m"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+      <nav class="snav-mp" aria-label="Mobile"><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/updates/">Research & Updates</a><a href="/people/">People</a><a href="/support/">Support</a><a class="btn" href="/register/#start">Register your contribution</a></nav>
+    </details>
+  </div>
+</header>
+<main>
+<section class="pg-hero cx-hero">
+  <div class="wrap">
+    <span class="eyebrow">The AI training calculator</span>
+    <h1>They charge you for AI. <span class="grad-text">You train it for free.</span></h1>
+    <p class="lead">Every correction, every explanation, every prompt you rewrote taught it something. Find out what that training time is worth.</p>
+  </div>
+</section>
+
+<section class="pg-sec cx-sec">
+  <div class="wrap cx-grid">
+    <div class="card cx-card">
+      <label for="cx-h">Hours a week with AI tools <b id="cx-hv">6 hours</b></label>
+      <input type="range" id="cx-h" min="1" max="40" value="6">
+      <label for="cx-y">Years you've been using them <b id="cx-yv">2 years</b></label>
+      <input type="range" id="cx-y" min="1" max="4" value="2">
+      <label for="cx-r">What an hour of your expertise is worth <b id="cx-rv">$100 / hour</b></label>
+      <input type="range" id="cx-r" min="25" max="350" step="5" value="100">
+      <div class="cx-chips" aria-label="Quick rates"><button type="button" data-r="35">$35</button><button type="button" data-r="75">$75</button><button type="button" data-r="150">$150</button><button type="button" data-r="250">$250</button></div>
+    </div>
+
+    <div class="cx-out" aria-live="polite">
+      <span class="eyebrow">Your result</span>
+      <div class="cx-hours"><b id="cx-tot">624</b> hours of AI training <span id="cx-wk">· 16 full working weeks</span></div>
+      <div class="cx-big"><small>What we believe your training time is worth</small><b id="cx-val">$62,400</b><em id="cx-math">624 hours × $100</em></div>
+      <div class="cx-bars">
+        <div class="cx-bar"><span>What we believe it's worth</span><div class="cx-track"><i id="cx-fill" style="width:100%"></i></div><b id="cx-val2">$62,400</b></div>
+        <div class="cx-bar zero"><span>Paid to you so far</span><div class="cx-track"><i style="width:0.6%"></i></div><b>$0</b></div>
+      </div>
+      <p class="cx-note">You set the rate. This is what we believe your time deserves, not an assessment or a promise of payment.</p>
+      <a class="btn cx-cta" href="/register/#start" id="cx-go">Put my hours on record, free</a>
+      <p class="cx-sm">Unveiled documents contributors and organizes our collective call for compensation. Your first platform and registration are free during founding enrollment.</p>
+      <div class="share-row"><span>Share your number:</span><button type="button" id="cx-share">Share</button><a id="cx-wa" target="_blank" rel="noopener">WhatsApp</a><a id="cx-x" target="_blank" rel="noopener">X</a><button type="button" id="cx-copy">Copy</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap"><div class="box">
+    <h2>Your hours deserve a record.</h2>
+    <p>Build your free contribution report in about 10 minutes and join the people pursuing a share of what they helped build.</p>
+    <a class="btn" href="/register/#start">Start my contribution record</a>
+  </div></div>
+</section>
+
+<script>
+(function(){
+  var h=document.getElementById('cx-h'), y=document.getElementById('cx-y'), r=document.getElementById('cx-r'), last='';
+  function f(n){return n.toLocaleString('en-US')}
+  function msg(v){ return 'They charge you for AI. You train it for free. My AI training time came out to '+v+'. What is yours worth?' }
+  function u(){
+    var hv=+h.value, yv=+y.value, rv=+r.value, tot=hv*52*yv, wk=Math.round(tot/40), val='$'+f(tot*rv);
+    document.getElementById('cx-hv').textContent=hv+(hv===1?' hour':' hours');
+    document.getElementById('cx-yv').textContent=yv+(yv===1?' year':' years');
+    document.getElementById('cx-rv').textContent='$'+rv+' / hour';
+    document.getElementById('cx-tot').textContent=f(tot);
+    document.getElementById('cx-wk').textContent='· '+f(wk)+' full working week'+(wk===1?'':'s');
+    document.getElementById('cx-val').textContent=val; document.getElementById('cx-val2').textContent=val;
+    document.getElementById('cx-math').textContent=f(tot)+' hours × $'+rv;
+    [].forEach.call(document.querySelectorAll('.cx-chips button'),function(b){b.setAttribute('aria-pressed',+b.dataset.r===rv?'true':'false')});
+    var url='https://unveiled.pro/calculator/'; last=msg(val);
+    document.getElementById('cx-wa').href='https://wa.me/?text='+encodeURIComponent(last+' '+url);
+    document.getElementById('cx-x').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(last+' '+url);
+    try{ localStorage.setItem('uv_calc',JSON.stringify({hpw:hv,yrs:yv,rate:rv})) }catch(e){}
+  }
+  [h,y,r].forEach(function(i){i.addEventListener('input',u); i.addEventListener('change',function(){ if(window.UV) UV.ev('calc_use',i.id+'='+i.value) })});
+  [].forEach.call(document.querySelectorAll('.cx-chips button'),function(b){b.addEventListener('click',function(){r.value=b.dataset.r;u(); if(window.UV) UV.ev('calc_use','chip='+b.dataset.r)})});
+  document.getElementById('cx-share').addEventListener('click',function(){ if(window.UV) UV.ev('share_click','calculator'); if(navigator.share){navigator.share({text:last,url:'https://unveiled.pro/calculator/'}).catch(function(){})} else document.getElementById('cx-copy').click() });
+  document.getElementById('cx-copy').addEventListener('click',function(){ var b=this,t=last+' https://unveiled.pro/calculator/'; (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied ✓'},function(){prompt('Copy this:',t)}) });
+  u();
+})();
+</script>
+
+</main>
+<footer class="sfoot">
+  <div class="wrap">
+    <div class="sfoot-join">
+      <div><b>Believe AI prosperity should be shared? Stand with us.</b><p>Get founding updates, research findings and ways to take part. Document your AI experience whenever you're ready.</p></div>
+      <div><form class="join-form" data-source="footer"><input type="email" placeholder="you@example.com" aria-label="Email" required><button class="btn" type="submit">Join the movement</button></form><p class="join-msg" aria-live="polite"></p></div>
+    </div>
+    <div class="sfoot-grid">
+      <div class="sfoot-brand">
+        <img src="/movement/assets/wordmark-light.png" alt="Unveiled" width="130" height="25">
+        <p><b style="color:#fff">Independent Initiative for Shared AI Prosperity.</b> Documenting human contributions. Organizing a collective voice. Pursuing broader participation in AI's economic gains.</p>
+        <a class="btn" href="/register/#start">Register your contribution</a>
+      </div>
+      <div><h4>Explore</h4><a href="/">Home</a><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/updates/">Research & Updates</a><a href="/people/">People</a><a href="/calculator/">AI training calculator</a></div>
+      <div><h4>Participate</h4><a href="/register/#start">Register your contribution</a><a href="/support/">Support the initiative</a><a href="/contact/">Contact us</a><a href="/registry/#faq">FAQ</a></div>
+      <div><h4>Legal</h4><a href="/legal/terms/">Terms of use</a><a href="/legal/privacy/">Registry privacy policy</a><p class="sfoot-mail">hello@unveiled.pro</p></div>
+    </div>
+    <p class="sfoot-fine">Unveiled is independent and not affiliated with OpenAI, Anthropic, Google or any AI company. The Unveiled Contributor Registry is operated by Unveiled. No compensation fund or payout program exists today; we are organizing to pursue one. &copy; 2026 Unveiled.</p>
+  </div>
+</footer>
+<script src="/movement/assets/uv-common.js?v=12b" defer></script>
+</body>
+</html>
