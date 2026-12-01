@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Register your AI contribution · Unveiled</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Unveiled">
+<meta property="og:title" content="You trained AI. Your share: $0.">
+<meta property="og:description" content="AI companies made billions from your hours. See what yours are worth and put them on record, free during founding enrollment.">
+<meta property="og:image" content="https://unveiled.pro/movement/assets/og-share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://unveiled.pro/movement/assets/og-share.jpg">
+
 <meta name="description" content="Put your AI experience on record. Your first AI platform and your founding registration are free for the first 1,000 contributors.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -643,8 +652,17 @@ label[for="q-rate"],#q-rate{display:none!important}
 .bigval small{color:var(--plum)!important}
 .fd small.src{display:block;font-size:12px;color:var(--muted)}
 .fb-help{white-space:nowrap}@media(max-width:520px){.fb-saved{display:none}}
+.calc-home{padding:20px 0 56px}
+.calc-home .calc-grid{display:grid;gap:26px;align-items:center}
+@media(min-width:900px){.calc-home .calc-grid{grid-template-columns:.9fr 1.1fr;gap:56px}}
+.calc-note-s{margin-top:14px;font-size:14px;color:var(--muted)}
+.calc-home .val{font-family:var(--serif);color:var(--plum);font-size:clamp(44px,9vw,68px);background:none;-webkit-text-fill-color:initial}
+.calc-home .result .big{font-family:var(--serif)}
+.val-math{font-size:14px;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
+.calc-cta{width:100%;margin-top:18px}
+.calc-home .calc{border-radius:8px}
 </style>
-<link rel="stylesheet" href="/movement/assets/site-chrome.css?v=15">
+<link rel="stylesheet" href="/movement/assets/site-chrome.css?v=17">
 <link rel="icon" href="/movement/assets/favicon.png">
 </head>
 <body>
@@ -680,6 +698,36 @@ label[for="q-rate"],#q-rate{display:none!important}
         <video id="hv" src="/movement/assets/unveiled-explainer.mp4?v=3b" poster="/movement/assets/explainer-poster.jpg?v=3b" autoplay muted loop playsinline preload="metadata" aria-label="Unveiled explainer video with captions"></video>
       </div>
       <button class="snd" id="snd" type="button" aria-label="Play with sound">🔊 Watch with sound</button>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section id="calc" class="calc-home">
+  <div class="wrap calc-grid">
+    <div class="calc-copy">
+      <span class="eyebrow">The compensation calculator</span>
+      <h2>What are your AI hours worth?</h2>
+      <p class="lead">Every hour you spent correcting, explaining and teaching AI was work the AI companies didn't pay for. Move the sliders and see what that time is worth.</p>
+      <p class="calc-note-s">You set the rate. This is what we believe your time deserves, not an assessment or a promise of payment.</p>
+    </div>
+    <div class="calc" aria-labelledby="calc-h">
+      <h3 id="calc-h" style="position:absolute;left:-9999px">Compensation calculator</h3>
+      <label for="hrs">Hours a week with AI tools <b id="hrs-v">6 hours</b></label>
+      <input type="range" id="hrs" min="1" max="40" value="6">
+      <label for="yrs">Years you've been using them <b id="yrs-v">2 years</b></label>
+      <input type="range" id="yrs" min="1" max="4" value="2">
+      <label for="rate">What an hour of your expertise is worth <b id="rate-v">$100 / hour</b></label>
+      <input type="range" id="rate" min="25" max="350" step="5" value="100">
+      <div class="result" aria-live="polite">
+        <span class="lbl">Your unpaid AI work</span>
+        <div class="big" id="tot">624 hours</div>
+        <div class="weeks" id="wk">That's 16 full working weeks.</div>
+        <div class="val-l">What we believe that time is worth</div>
+        <div class="val" id="val">$62,400</div>
+        <div class="val-math" id="vmath">624 h × $100</div>
+      </div>
+      <a class="btn calc-cta" href="#submit" id="calc-start">Put my hours on record, free</a>
     </div>
   </div>
 </section>
@@ -982,7 +1030,7 @@ label[for="q-rate"],#q-rate{display:none!important}
   var OPEN={chatgpt:'https://chatgpt.com/',claude:'https://claude.ai/new',gemini:'https://gemini.google.com/app',grok:'https://grok.com/'};
   function H(){return {'Content-Type':'application/json',apikey:CFG.key,Authorization:'Bearer '+CFG.key,Prefer:'return=minimal'}}
   function post(url,body){ return fetch(url,{method:'POST',keepalive:true,headers:H(),body:JSON.stringify(body)}) }
-  function track(ev,data){ try{ if(CFG.eventsEndpoint) post(CFG.eventsEndpoint,{event:ev,session:S.sid,tool:S.tools[0]||null,data:data||null}).catch(function(){}) }catch(e){} }
+  function track(ev,data){ try{ if(CFG.eventsEndpoint) post(CFG.eventsEndpoint,{event:ev,session:S.sid,tool:S.tools[0]||null,data:data||null,via:(window.UV&&UV.via())||null,source:(S.srcTag||null)}).catch(function(){}) }catch(e){} }
   function savedPing(){ var el=$('fb-saved'); if(!el) return; el.classList.add('on'); clearTimeout(savedPing.t); savedPing.t=setTimeout(function(){el.classList.remove('on')},1400) }
   var _save=save; save=function(){ _save(); savedPing() };
 
@@ -1030,7 +1078,7 @@ label[for="q-rate"],#q-rate{display:none!important}
     var d=S.details, key=(d.email||'').toLowerCase(); if(!key||S.joined===key) return;
     var src; try{ var q=new URLSearchParams(location.search), u=['utm_source','utm_medium','utm_campaign','utm_content'].map(function(k){return q.get(k)||''}); if(u[0]||q.get('src')){ src=u[0]?u.join('/'):q.get('src'); localStorage.setItem('uv_src',JSON.stringify({v:src.slice(0,180),t:Date.now()})) } else { var o=JSON.parse(localStorage.getItem('uv_src')||'null'); src=o&&o.v?o.v:(document.referrer?document.referrer.split('/')[2]:'direct') } }catch(e){ src='direct' }
     S.srcTag=String(src).slice(0,180);
-    post(CFG.participantsEndpoint,{first_name:d.name,email:d.email,tool:S.tools[0],updates_opt_in:!!$('f-optin').checked,source:String(src).slice(0,200),ref:S.ref||null})
+    post(CFG.participantsEndpoint,{first_name:d.name,email:d.email,tool:S.tools[0],updates_opt_in:!!$('f-optin').checked,source:('register|'+String(src)).slice(0,200),ref:S.ref||null,via:(window.UV&&UV.via())||null})
       .then(function(r){ if(r.ok||r.status===409){ S.joined=key; save() } }).catch(function(){});
     track('identify');
   }
@@ -1275,7 +1323,7 @@ label[for="q-rate"],#q-rate{display:none!important}
     readDetails(); var d=S.details; if(!d.name||!validEmail(d.email)){ $('e4').textContent='Your name and email are missing. Go back to the first step.'; return }
     if(!$('f-true').checked){ $('e4').textContent='Please confirm the history came from your own AI accounts.'; return }
     compute(); var id=S.recNo||(S.recNo=recNo()); save(); busy(true);
-    var rec={record_no:id,name:d.name,email:d.email,job:d.job||null,country:d.country||null,share_identifiable:!!$('share').checked,tools:S.tools,paid_tools:S.paidTools?S.tools.slice(1):[],support_intent:support||0,report:R,source:('unveiled.pro|'+(S.srcTag||'direct')).slice(0,200)};
+    var rec={record_no:id,name:d.name,email:d.email,job:d.job||null,country:d.country||null,share_identifiable:!!$('share').checked,tools:S.tools,paid_tools:S.paidTools?S.tools.slice(1):[],support_intent:support||0,report:R,source:('unveiled.pro|'+(S.srcTag||'direct')).slice(0,200),via:(window.UV&&UV.via())||null};
     fetch(CFG.regEndpoint,{method:'POST',headers:H(),body:JSON.stringify(rec)})
       .then(function(r){ busy(false);
         if(r.ok){ S.submitted={id:id,t:Date.now(),tools:S.tools.slice()}; save(); try{localStorage.setItem('uv_pay',JSON.stringify({k:'register',id:id,a:support||0,t:Date.now()}))}catch(e){} track(support?'contribution_started':'free_registered',{a:support||0}); done(true) }
@@ -1308,7 +1356,7 @@ label[for="q-rate"],#q-rate{display:none!important}
   $('inv-share').addEventListener('click',function(){ track('share',{m:'native'}); navigator.share({text:INV,url:invLink()}).catch(function(){}) });
 
   // ---------- restore ----------
-  load(); if(S.q&&S.q.touched&&!S.submitted&&(S.step||1)<=1){ S.q.fromPrev=true; S.prevAsked=false } if(!S.sid){ S.sid=Math.random().toString(36).slice(2,12); }
+  load(); if(S.q&&S.q.touched&&!S.submitted&&(S.step||1)<=1){ S.q.fromPrev=true; S.prevAsked=false } try{ var _g=localStorage.getItem('uv_sid'); if(!_g){ _g=S.sid||Math.random().toString(36).slice(2,12); localStorage.setItem('uv_sid',_g) } S.sid=_g }catch(e){ if(!S.sid) S.sid=Math.random().toString(36).slice(2,12) }
   var qs=new URLSearchParams(location.search); if(qs.get('ref')&&!S.ref) S.ref=qs.get('ref').slice(0,40); _save();
   S.tools=S.tools.filter(function(t){return FOUR.indexOf(t)>-1});
   [].forEach.call(document.querySelectorAll('#tools input'),function(r){r.checked=S.tools[0]===r.value});
@@ -1319,12 +1367,28 @@ label[for="q-rate"],#q-rate{display:none!important}
     S.tools=S.tools.concat(S.pendingTools.filter(function(t){return S.tools.indexOf(t)<0})); S.paidTools=true; S.pendingTools=null; S.pick=[]; save();
     renderCollect(); S.step=2; save(); show(2); enterFlow(); setTimeout(function(){ $('submit').scrollIntoView() },50);
   } else if(S.submitted){ showDone(0); exitFlow(); }
-  else if(location.hash==='#start' && (S.step||1)<=1){ var rh=document.querySelector('.reg-hero'); if(rh) rh.hidden=true; $('s1-h').textContent='Let\'s start with the AI tool you know best.'; show(1); enterFlow(); setTimeout(function(){ window.scrollTo(0,0) },30) }
+  else if(location.hash==='#start' && (S.step||1)<=1){ var rh=document.querySelector('.reg-hero'); if(rh) rh.hidden=true; var ch=document.querySelector('.calc-home'); if(ch) ch.hidden=true; $('s1-h').textContent='Let\'s start with the AI tool you know best.'; show(1); enterFlow(); setTimeout(function(){ window.scrollTo(0,0) },30) }
   else if(S.step>1){ if(S.tools.length) renderCollect(); if(S.mode) setMode(S.mode); if(S.step>=3){ buildReport(); $('analyze').hidden=true; $('reveal').hidden=false; renderMoreTools() } if(S.step===4) buildMini(); show(S.step); $('resume').hidden=false }
   $('resume-go').addEventListener('click',function(){ $('resume').hidden=true; show(S.step); enterFlow(); $('submit').scrollIntoView() });
   if(CFG.countEndpoint){ fetch(CFG.countEndpoint,{method:'POST',headers:{'Content-Type':'application/json',apikey:CFG.key,Authorization:'Bearer '+CFG.key},body:'{}'}).then(function(r){return r.json()}).then(function(n){ n=+n; if(n>=25){ [].forEach.call(document.querySelectorAll('.f-count'),function(el){el.textContent=n.toLocaleString('en-US')+' of '+CFG.foundingLimit.toLocaleString('en-US')+' founding registrations completed';el.hidden=false}) } }).catch(function(){}) }
 })();
 
+</script>
+<script>
+(function(){
+  var h=document.getElementById('hrs'), y=document.getElementById('yrs'), rt=document.getElementById('rate'); if(!h) return;
+  function f(n){return n.toLocaleString('en-US')}
+  function u(){ var hv=+h.value, yv=+y.value, r=+rt.value, tot=hv*52*yv, wk=Math.round(tot/40);
+    document.getElementById('hrs-v').textContent=hv+(hv===1?' hour':' hours');
+    document.getElementById('yrs-v').textContent=yv+(yv===1?' year':' years');
+    document.getElementById('rate-v').textContent='$'+r+' / hour';
+    document.getElementById('tot').textContent=f(tot)+' hours';
+    document.getElementById('wk').textContent="That's "+f(wk)+' full working week'+(wk===1?'':'s')+'.';
+    document.getElementById('val').textContent='$'+f(tot*r);
+    document.getElementById('vmath').textContent=f(tot)+' h × $'+r;
+    try{ localStorage.setItem('uv_calc',JSON.stringify({hpw:hv,yrs:yv,rate:r})) }catch(e){} }
+  [h,y,rt].forEach(function(i){i.addEventListener('input',u)}); u();
+})();
 </script>
 </body>
 </html>
