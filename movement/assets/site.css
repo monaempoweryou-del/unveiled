@@ -278,3 +278,33 @@ footer.sfoot{background:var(--ink);color:#D9D3F0;padding:64px 0 120px;font-size:
 .share-band p{color:rgba(255,255,255,.88);max-width:680px}
 .share-msg{border-left:3px solid #D9CCFF;padding:8px 0 8px 14px;font-size:15px;color:#fff;font-style:italic;max-width:720px}
 .share-row.big a,.share-row.big button{background:#fff;border-color:#fff;color:var(--plum);padding:11px 16px;font-size:15px}
+
+.cx-hero{padding-bottom:20px}
+.cx-sec{padding-top:10px}
+.cx-grid{display:grid;gap:22px;align-items:start}
+@media(min-width:900px){.cx-grid{grid-template-columns:1fr 1fr;gap:40px}}
+.cx-card{padding:26px;display:grid;gap:4px}
+.cx-card label{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--muted);margin:14px 0 8px}
+.cx-card label b{color:var(--text);white-space:nowrap}
+.cx-card input[type=range]{width:100%;accent-color:var(--plum);height:28px}
+.cx-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cx-chips button{font:600 15px 'Space Grotesk',sans-serif;padding:9px 14px;border-radius:6px;border:1.5px solid var(--rule,#E4DDD0);background:var(--paper);cursor:pointer;color:var(--text)}
+.cx-chips button[aria-pressed="true"]{border-color:var(--plum);background:#F1ECFB;color:var(--plum)}
+.cx-out{display:grid;gap:14px}
+.cx-hours{font-size:18px;color:var(--muted)}
+.cx-hours b{font-family:var(--serif);font-size:30px;color:var(--text)}
+.cx-big{display:grid;gap:2px;padding:20px;border-radius:8px;background:var(--plum);color:#fff}
+.cx-big small{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#D9CCFF}
+.cx-big b{font-family:var(--serif);font-size:clamp(46px,10vw,72px);line-height:1.05}
+.cx-big em{font-style:normal;font-size:14px;color:#D9CCFF}
+.cx-bars{display:grid;gap:12px;padding:16px 18px;border:1px solid var(--rule,#E4DDD0);border-radius:8px;background:var(--paper)}
+.cx-bar{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center}
+.cx-bar span{font-size:14px;color:var(--muted)}
+.cx-bar b{font-size:16px;color:var(--plum);grid-row:1;grid-column:2}
+.cx-track{grid-column:1/-1;height:12px;border-radius:12px;background:#EFEAE0;overflow:hidden}
+.cx-track i{display:block;height:100%;background:var(--plum);border-radius:12px;transition:width .3s}
+.cx-bar.zero b{color:#B42318}
+.cx-bar.zero .cx-track i{background:#B42318}
+.cx-note{font-size:13px;color:var(--muted)}
+.cx-cta{width:100%}
+.cx-sm{font-size:14px;color:var(--muted)}
