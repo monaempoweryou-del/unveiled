@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/movement/assets/site.css?v=5">
+<link rel="stylesheet" href="/movement/assets/site.css?v=6">
 </head>
 <body>
 <header class="snav">
@@ -37,7 +37,7 @@
       <ul class="ctb-proof">
         <li>Independent: zero money from AI companies</li>
         <li>Every number we publish has a source</li>
-        <li>Secure checkout · 14-day refund</li>
+        <li>Secure checkout by Square · 14-day refund</li>
       </ul>
     </div>
 
@@ -105,20 +105,20 @@
 <script>
 (function(){
   /* Paste real checkout links (for example Square payment links) before launch. Key = amount, "custom" = pay-what-you-want link. */
-  var LINKS={once:{10:null,25:null,50:null,100:null,250:null,custom:null}, monthly:{10:null,25:null,50:null,100:null,250:null,custom:null}};
+  var Q='https://square.link/u/', LINKS={once:{10:Q+'W1mi8pgS',25:Q+'5VqjXTvd',50:Q+'zeQl4faD',100:Q+'SGY2HCkY',250:Q+'lz1gKTbq',custom:Q+'Fp4mEqOe'}, monthly:{10:Q+'CcEtwzsm',25:Q+'ZVcCC1yG',50:Q+'cfy0yG0J',100:Q+'qKJFmziV',250:Q+'8c0EsS56',custom:Q+'olHw9UjX'}};
   var IMPACT={10:'Keeps a contributor record stored securely for years.',25:'Covers secure storage for dozens of contributor records.',50:'Helps reach new contributors who don\'t know their work counts.',100:'Funds research that turns records into findings partners take seriously.',250:'Backs the outreach to partners and funders for a compensation program.'};
   var f='once', a=50, other=document.getElementById('ctb-other'), go=document.getElementById('ctb-go'), msg=document.getElementById('ctb-msg'), imp=document.getElementById('ctb-impact');
   function link(){ return LINKS[f][IMPACT[a]?a:'custom']||null }
   function upd(){
     var amt=a||0; go.textContent=amt?('Contribute $'+amt+(f==='monthly'?' a month':'')):'Choose an amount';
     imp.textContent=IMPACT[a]||(amt?'Every dollar goes into documenting contributors and the push for compensation.':'');
-    go.href=link()||'#give'; msg.hidden=true;
+    go.href=link()||'#give'; msg.hidden=true; if(a&&!IMPACT[a]){msg.hidden=false;msg.textContent='You will enter $'+a+' on the secure Square checkout page.'}
   }
   function press(sel,el){document.querySelectorAll(sel).forEach(function(b){b.setAttribute('aria-pressed',b===el?'true':'false')})}
   document.querySelectorAll('.ctb-freq button').forEach(function(b){b.addEventListener('click',function(){f=b.dataset.f;press('.ctb-freq button',b);upd()})});
   document.querySelectorAll('.ctb-amts button').forEach(function(b){b.addEventListener('click',function(){a=+b.dataset.a;other.value='';press('.ctb-amts button',b);upd()})});
   other.addEventListener('input',function(){a=Math.max(0,Math.round(+other.value||0));press('.ctb-amts button',null);upd()});
-  go.addEventListener('click',function(e){ var l=link(); if(!l||!a){ e.preventDefault(); msg.hidden=false; msg.textContent=a?'Online checkout opens with our payment launch. To contribute now, email hello@unveiled.pro and we will send you a secure link.':'Choose an amount first.'; } });
+  go.addEventListener('click',function(e){ var l=link(); try{localStorage.setItem('uv_pay',JSON.stringify({k:'contribution',f:f,a:a,t:Date.now()}))}catch(x){} if(!l||!a){ e.preventDefault(); msg.hidden=false; msg.textContent=a?'Online checkout opens with our payment launch. To contribute now, email hello@unveiled.pro and we will send you a secure link.':'Choose an amount first.'; } });
   upd();
 })();
 </script>
