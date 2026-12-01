@@ -223,14 +223,25 @@ h3{font-size:20px;font-weight:600}
 .stepper li{flex:1;min-width:84px;font-size:13px;font-weight:600;color:var(--faint);padding-top:10px;border-top:3px solid var(--border);white-space:nowrap}
 .stepper li.on{color:var(--violet);border-color:var(--violet)}
 .stepper li.done{color:var(--text);border-color:var(--violet-lll)}
-.panel{padding:28px;box-shadow:var(--shadow)}
+.panel{padding:18px;box-shadow:var(--shadow)}
+@media(min-width:760px){.panel{padding:28px}}
 .panel h3{font-size:clamp(22px,3vw,28px)}
 .hint{color:var(--muted);margin:6px 0 20px}
-.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.tool{display:flex;align-items:center;gap:12px;padding:16px;border:1.5px solid var(--border);border-radius:14px;cursor:pointer;background:var(--cream);font-weight:600}
-.tool input{width:20px;height:20px;accent-color:var(--violet)}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tcat{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:18px 0 8px}
+.tcat:first-child{margin-top:0}
+.tool img{width:26px;height:26px;flex:none;object-fit:contain}
+.tool-ic{width:26px;height:26px;border-radius:8px;background:var(--tint);color:var(--violet);display:grid;place-items:center;font-weight:700;flex:none}
+.tlogo{width:20px;height:20px;vertical-align:-4px;margin-right:8px}
+.csel{width:100%;height:50px;border:1.5px solid var(--border);border-radius:12px;padding:0 12px;font:500 16px 'Space Grotesk',sans-serif;background:var(--paper);margin-top:6px}
+.tool{min-width:0;display:flex;align-items:center;gap:10px;padding:12px;border:1.5px solid var(--border);border-radius:14px;cursor:pointer;background:var(--cream);font-weight:600}
+.tool{position:relative}
+.tool input{position:absolute;opacity:0;width:1px;height:1px}
+.tool:has(input:focus-visible){outline:3px solid var(--violet-lll);outline-offset:2px}
+.tool:has(input:checked):after{content:"✓";position:absolute;top:6px;right:8px;font-size:12px;font-weight:700;color:var(--violet)}
+.tool span{font-size:14px;line-height:1.2;min-width:0}
 .tool:has(input:checked){border-color:var(--violet);background:var(--tint);color:var(--violet)}
-@media(min-width:760px){.tools{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:760px){.tools{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}}
 .nav-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:24px}
 .back{background:none;border:0;font:600 16px 'Space Grotesk',sans-serif;color:var(--muted);cursor:pointer;padding:12px 4px}
 .ctool{padding:20px;border:1px solid var(--border);border-radius:16px;margin-bottom:14px;background:var(--cream)}
@@ -542,15 +553,35 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
       <!-- STEP 1 -->
       <div class="step" data-step="1">
         <h3>Which AI tools have you worked with?</h3>
-        <p class="hint">Pick every tool you've used. Each one gets its own prompt, written for what that tool can see.</p>
-        <div class="tools" id="tools">
-          <label class="tool"><input type="checkbox" value="chatgpt"><span>ChatGPT</span></label>
-          <label class="tool"><input type="checkbox" value="claude"><span>Claude</span></label>
-          <label class="tool"><input type="checkbox" value="gemini"><span>Gemini</span></label>
-          <label class="tool"><input type="checkbox" value="copilot"><span>Microsoft Copilot</span></label>
-          <label class="tool"><input type="checkbox" value="perplexity"><span>Perplexity</span></label>
-          <label class="tool"><input type="checkbox" value="grok"><span>Grok</span></label>
-          <label class="tool"><input type="checkbox" value="other"><span>Another tool</span></label>
+        <p class="hint">Pick every AI tool you've worked with. Each one gets its own instructions, written for what that tool can see.</p>
+        <div id="tools">
+          <p class="tcat">Chat and assistants</p>
+          <div class="tools">
+            <label class="tool"><input type="checkbox" value="chatgpt"><img src="movement/assets/ai-logos/openai.svg" alt="" width="26" height="26"><span>ChatGPT</span></label>
+            <label class="tool"><input type="checkbox" value="claude"><img src="movement/assets/ai-logos/claude.svg" alt="" width="26" height="26"><span>Claude</span></label>
+            <label class="tool"><input type="checkbox" value="gemini"><img src="movement/assets/ai-logos/gemini.svg" alt="" width="26" height="26"><span>Gemini</span></label>
+            <label class="tool"><input type="checkbox" value="copilot"><img src="movement/assets/ai-logos/copilot.svg" alt="" width="26" height="26"><span>Microsoft Copilot</span></label>
+            <label class="tool"><input type="checkbox" value="meta"><img src="movement/assets/ai-logos/meta.svg" alt="" width="26" height="26"><span>Meta AI</span></label>
+            <label class="tool"><input type="checkbox" value="grok"><img src="movement/assets/ai-logos/grok.svg" alt="" width="26" height="26"><span>Grok</span></label>
+            <label class="tool"><input type="checkbox" value="perplexity"><img src="movement/assets/ai-logos/perplexity.svg" alt="" width="26" height="26"><span>Perplexity</span></label>
+            <label class="tool"><input type="checkbox" value="deepseek"><img src="movement/assets/ai-logos/deepseek.svg" alt="" width="26" height="26"><span>DeepSeek</span></label>
+            <label class="tool"><input type="checkbox" value="mistral"><img src="movement/assets/ai-logos/mistral.svg" alt="" width="26" height="26"><span>Le Chat by Mistral</span></label>
+            <label class="tool"><input type="checkbox" value="qwen"><img src="movement/assets/ai-logos/qwen.svg" alt="" width="26" height="26"><span>Qwen</span></label>
+          </div>
+          <p class="tcat">Image and video</p>
+          <div class="tools">
+            <label class="tool"><input type="checkbox" value="midjourney"><img src="movement/assets/ai-logos/midjourney.svg" alt="" width="26" height="26"><span>Midjourney</span></label>
+            <label class="tool"><input type="checkbox" value="runway"><img src="movement/assets/ai-logos/runway.svg" alt="" width="26" height="26"><span>Runway</span></label>
+            <label class="tool"><input type="checkbox" value="kling"><img src="movement/assets/ai-logos/kling.svg" alt="" width="26" height="26"><span>Kling</span></label>
+            <label class="tool"><input type="checkbox" value="pika"><img src="movement/assets/ai-logos/pika.svg" alt="" width="26" height="26"><span>Pika</span></label>
+          </div>
+          <p class="tcat">Voice and music</p>
+          <div class="tools">
+            <label class="tool"><input type="checkbox" value="suno"><img src="movement/assets/ai-logos/suno.svg" alt="" width="26" height="26"><span>Suno</span></label>
+            <label class="tool"><input type="checkbox" value="elevenlabs"><img src="movement/assets/ai-logos/elevenlabs.svg" alt="" width="26" height="26"><span>ElevenLabs</span></label>
+          </div>
+          <p class="tcat">Something else</p>
+          <div class="tools"><label class="tool"><input type="checkbox" value="other"><span class="tool-ic">+</span><span>Another AI tool</span></label></div>
         </div>
         <p class="err" id="e1" aria-live="polite"></p>
         <div class="nav-row"><span></span><button type="button" class="btn" data-next="2">Get my prompts</button></div>
@@ -757,13 +788,15 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
   function $(id){return document.getElementById(id)}
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function fmt(n){return Math.round(n).toLocaleString('en-US')}
-  var NAMES={chatgpt:'ChatGPT',claude:'Claude',gemini:'Gemini',copilot:'Microsoft Copilot',perplexity:'Perplexity',grok:'Grok',other:'Your AI tool'};
+  var NAMES={chatgpt:'ChatGPT',claude:'Claude',gemini:'Gemini',copilot:'Microsoft Copilot',meta:'Meta AI',grok:'Grok',perplexity:'Perplexity',deepseek:'DeepSeek',mistral:'Le Chat',qwen:'Qwen',midjourney:'Midjourney',runway:'Runway',kling:'Kling',pika:'Pika',suno:'Suno',elevenlabs:'ElevenLabs',other:'Your AI tool'};
+  var LOGO={chatgpt:'openai',claude:'claude',gemini:'gemini',copilot:'copilot',meta:'meta',grok:'grok',perplexity:'perplexity',deepseek:'deepseek',mistral:'mistral',qwen:'qwen',midjourney:'midjourney',runway:'runway',kling:'kling',pika:'pika',suno:'suno',elevenlabs:'elevenlabs'};
+  var CREATIVE={midjourney:1,runway:1,kling:1,pika:1,suno:1,elevenlabs:1};
   var EXPORT={
     chatgpt:'In ChatGPT, open Settings, then Data controls, then Export data. You\'ll get an email with a zip file. Upload the zip (or the conversations.json inside it) here.',
     claude:'In Claude, open Settings, then Privacy, then Export data. You\'ll get an email with a zip file. Upload the zip (or the conversations.json inside it) here.',
     gemini:'Go to takeout.google.com, select only My Activity, choose Gemini Apps and the JSON format, then export. Upload the zip (or the MyActivity.json file) here.'
   };
-  var HINT={chatgpt:'Use your memory of me and any past conversations you can reference.',claude:'Use any past chats and projects you can search or remember.',gemini:'Use my saved info and any past conversations you can reference.',copilot:'Use any past conversations and saved information you can reference.',perplexity:'Use my past threads and any saved preferences you can reference.',grok:'Use any past conversations and saved memory you can reference.',other:'Use any memory, saved information or past conversations you can access.'};
+  var HINT={chatgpt:'Use your memory of me and any past conversations you can reference.',claude:'Use any past chats and projects you can search or remember.',gemini:'Use my saved info and any past conversations you can reference.',copilot:'Use any past conversations and saved information you can reference.',perplexity:'Use my past threads and any saved preferences you can reference.',grok:'Use any past conversations and saved memory you can reference.',meta:'Use any past chats and saved memory you can reference.',deepseek:'Use any past conversations you can reference.',mistral:'Use any past chats and memories you can reference.',qwen:'Use any past conversations you can reference.',other:'Use any memory, saved information or past conversations you can access.'};
   function prompt(t){
     return "I'm documenting my history of working with you for the Unveiled Contributor Registry. "+HINT[t]+" Summarize how I've worked with you using only what you can actually access. Do not invent anything: write \"unknown\" for anything you can't see.\n\nReply in exactly this format, one item per line:\n\nUNVEILED SUMMARY\ntool: "+NAMES[t]+"\nfirst_use: (month and year, or unknown)\nactive_months: (number, or unknown)\nconversations: (approximate number, or unknown)\nhours: (approximate total hours, or unknown)\nplan: (free or paid plan name, or unknown)\npaid_months: (number, or unknown)\nfields: (fields and industries I work in, separated by ;)\ntasks: (main kinds of tasks I bring you, separated by ;)\nexpertise: (professional knowledge I supplied to you, separated by ;)\ncorrections: (times I corrected or redirected you, separated by ;)\nworkflows: (methods I built or refined with you, separated by ;)\nprojects: (projects we worked on, separated by ;)\nhighlights: (one to three moments that best show what I contributed, separated by ;)\nlimits: (what you cannot see about my history)\nEND";
   }
@@ -785,7 +818,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
     if(step===1){ if(!S.tools.length){$('e1').textContent='Pick at least one AI tool.';return false} $('e1').textContent=''; renderCollect(); prefillQ(); }
     if(step===2){
       var anyExp=S.tools.some(function(t){return S.exp[t]&&S.exp[t].conversations>0});
-      var anySum=S.tools.some(function(t){return knownCount(parse(S.paste[t]||''))>=3});
+      var anySum=S.tools.some(function(t){return knownCount(parse(S.paste[t]||''))>=3}) || S.tools.some(function(t){return CREATIVE[t]&&(S.created||{})[t]});
       if(!anyExp && !anySum && !hasQ()){ $('e2').textContent='Add a data export, an AI answer with real details, or answer the quick questions.'; return false }
       $('e2').textContent='';
     }
@@ -803,15 +836,16 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
   function renderCollect(){
     var html='';
     S.tools.forEach(function(t,i){
+      if(CREATIVE[t]){ html+='<div class="ctool" data-t="'+t+'"><div class="ctool-h"><b>'+(i+1)+'. '+logoImg(t)+NAMES[t]+'</b><span class="st ok" id="st-'+t+'">Added ✓</span></div><p class="how">Creative tools don\'t keep a chat history we can read. Open your '+NAMES[t]+' account and look at your library or history, then use the quick questions below to describe how much you\'ve made with it.</p><label for="c-'+t+'">Roughly how many things have you created with '+NAMES[t]+'?</label><select id="c-'+t+'" class="csel"><option value="">Choose</option><option>1 to 50</option><option>50 to 200</option><option>200 to 1,000</option><option>1,000 to 5,000</option><option>5,000+</option></select></div>'; return; }
       var canExp=!!EXPORT[t]; var m=S.method[t]||(canExp?'export':'ask'); S.method[t]=m;
-      html+='<div class="ctool" data-t="'+t+'"><div class="ctool-h"><b>'+(i+1)+'. '+NAMES[t]+'</b><span class="st" id="st-'+t+'"></span></div>'+
+      html+='<div class="ctool" data-t="'+t+'"><div class="ctool-h"><b>'+(i+1)+'. '+logoImg(t)+NAMES[t]+'</b><span class="st" id="st-'+t+'"></span></div>'+
         '<div class="mtabs" role="tablist">'+(canExp?'<button type="button" role="tab" data-m="export" class="'+(m==='export'?'on':'')+'">Upload data export <small>Most accurate</small></button>':'')+
         '<button type="button" role="tab" data-m="ask" class="'+(m==='ask'?'on':'')+'">Ask '+NAMES[t]+'</button></div>'+
         (canExp?'<div class="mpanel" data-p="export"'+(m==='export'?'':' hidden')+'><p class="how">'+esc(EXPORT[t])+'</p><label class="drop"><input type="file" accept=".zip,.json,application/json,application/zip" data-t="'+t+'"><span>Choose your export file</span></label><p class="xres" id="x-'+t+'"></p><p class="note">Your file is analyzed right here in your browser. Only the summary numbers go into your report.</p></div>':'')+
         '<div class="mpanel" data-p="ask"'+(m==='ask'?'':' hidden')+'><p class="how">Copy this prompt into a new '+NAMES[t]+' chat, then paste the full answer below. Works best if '+NAMES[t]+' has memory or chat history turned on.</p><div class="pbox"><pre id="p-'+t+'">'+esc(prompt(t))+'</pre><button type="button" class="copy" data-t="'+t+'">Copy prompt</button></div><label for="a-'+t+'">Paste '+NAMES[t]+'\'s answer</label><textarea id="a-'+t+'" rows="5" placeholder="Paste the full answer, starting with UNVEILED SUMMARY">'+esc(S.paste[t]||'')+'</textarea><p class="xres" id="ax-'+t+'"></p></div></div>';
     });
     $('collect').innerHTML=html;
-    S.tools.forEach(function(t){status(t)});
+    S.tools.forEach(function(t){ if(CREATIVE[t]){ var c=$('c-'+t); if(c){ c.value=(S.created||{})[t]||''; c.addEventListener('change',function(){S.created=S.created||{}; S.created[t]=c.value; save()}) } return } status(t)});
     [].forEach.call(document.querySelectorAll('.mtabs button'),function(b){b.addEventListener('click',function(){
       var box=b.closest('.ctool'), t=box.dataset.t; S.method[t]=b.dataset.m; save();
       [].forEach.call(box.querySelectorAll('.mtabs button'),function(x){x.className=x===b?'on':''});
@@ -821,9 +855,10 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
       var t=b.dataset.t, txt=prompt(t); function ok(){b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy prompt'},1800)}
       if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,function(){sel(t)})}else sel(t);
     })});
-    S.tools.forEach(function(t){var a=$('a-'+t); if(a) a.addEventListener('input',function(e){S.paste[t]=e.target.value;save();status(t)})});
+    S.tools.forEach(function(t){if(CREATIVE[t])return; var a=$('a-'+t); if(a) a.addEventListener('input',function(e){S.paste[t]=e.target.value;save();status(t)})});
     [].forEach.call(document.querySelectorAll('.drop input'),function(inp){inp.addEventListener('change',function(){ if(inp.files[0]) readExport(inp.dataset.t, inp.files[0]) })});
   }
+  function logoImg(t){return LOGO[t]?'<img class="tlogo" src="movement/assets/ai-logos/'+LOGO[t]+'.svg" alt="" width="20" height="20">':''}
   function sel(t){var r=document.createRange();r.selectNodeContents($('p-'+t));var s=window.getSelection();s.removeAllRanges();s.addRange(r)}
   function status(t){
     var st=$('st-'+t), ex=S.exp[t], p=parse(S.paste[t]||''), k=knownCount(p), ax=$('ax-'+t);
@@ -911,6 +946,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
       if(p.limits) sum.limits.push({t:p.limits,s:NAMES[t]});
     });
     activeMonths=Object.keys(months).length;
+    var creative=S.tools.filter(function(t){return CREATIVE[t]}).map(function(t){return {t:NAMES[t]+((S.created||{})[t]?': '+S.created[t]+' creations':''),s:'your answer'}});
+    if(creative.length) src.push('Creative tools you listed');
     var hasExp=conv>0, self=hasQ();
     if(self){ src.push('Your answers'); evid=Math.max(evid,3) }
     // combine
@@ -964,6 +1001,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
         '<div><h4>Fields and topics you brought</h4><div class="chips">'+((fields.concat(topics)).slice(0,14).map(function(f){return '<span class="pchip">'+esc(f)+'</span>'}).join('')||'<span class="unk">Not available</span>')+'</div>'+(sum.expertise.length?'<ul class="r-list">'+li(sum.expertise.slice(0,5))+'</ul>':'')+'</div>'+
         '<div><h4>What you use AI for</h4>'+(tasks.length?'<ul class="r-list">'+li(tasks.slice(0,8))+'</ul>':'<p class="unk">Not available</p>')+'</div>'+
         '<div><h4>Times you corrected and taught AI</h4>'+(corrList.length?'<ul class="r-list">'+li(corrList)+'</ul>':'<p class="unk">Not available</p>')+'</div>'+
+        (creative.length?'<div><h4>Creative AI tools you used</h4><ul class="r-list">'+li(creative)+'</ul></div>':'')+
         '<div><h4>What you built</h4>'+(builtList.length?'<ul class="r-list">'+li(builtList)+'</ul>':'<p class="unk">Not available</p>')+'</div>'+
       '</div>'+
       '<div class="lim"><h4>Sources</h4><p>'+esc(src.join(' · ')||'None')+'. '+(sum.limits.length?'Limits reported: '+esc(sum.limits.map(function(x){return x.s+': '+x.t}).join(' ')):'')+' "Not available" means we had no data for it, not that it didn\'t happen. Score v1 weighs time invested, volume, teaching, breadth and evidence strength.</p></div>'+
