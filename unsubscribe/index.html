@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unsubscribe · Unveiled</title>
+<meta name="description" content="Stop receiving Unveiled updates.">
+<meta property="og:title" content="Unsubscribe · Unveiled">
+<meta property="og:description" content="Stop receiving Unveiled updates.">
+<meta property="og:image" content="https://unveiled.pro/movement/assets/explainer-poster.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/movement/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/movement/assets/site.css?v=16">
+</head>
+<body>
+<header class="snav">
+  <div class="wrap">
+    <a class="snav-logo" href="/" aria-label="Unveiled home"><img src="/movement/assets/wordmark-dark.png" alt="Unveiled" width="120" height="23"></a>
+    <nav class="snav-links" aria-label="Main"><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/updates/">Research & Updates</a><a href="/people/">People</a><a href="/support/">Support</a></nav>
+    <a class="btn snav-cta" href="/register/#start">Register your contribution</a>
+    <details class="snav-m"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+      <nav class="snav-mp" aria-label="Mobile"><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/updates/">Research & Updates</a><a href="/people/">People</a><a href="/support/">Support</a><a class="btn" href="/register/#start">Register your contribution</a></nav>
+    </details>
+  </div>
+</header>
+<main>
+<section class="pg-hero">
+  <div class="wrap" style="max-width:720px">
+    <span class="eyebrow">Email updates</span>
+    <h1 id="un-h">Unsubscribing you…</h1>
+    <p class="lead" id="un-p">One moment.</p>
+    <p style="margin-top:22px"><a class="btn" href="/">Back to unveiled.pro</a></p>
+  </div>
+</section>
+<script>
+(function(){
+  var K='sb_publishable_BYxqF1ViwTrfaI4RGhciVw_kgbt-pSA', t=new URLSearchParams(location.search).get('t'), h=document.getElementById('un-h'), p=document.getElementById('un-p');
+  function done(ok){
+    if(ok){ h.textContent='You\'re unsubscribed.'; p.textContent='You won\'t receive Unveiled updates anymore. If you registered a contribution record, it stays on record. To delete it, email hello@unveiled.pro.'; }
+    else { h.textContent='We couldn\'t find that link.'; p.textContent='It may have expired or been copied incompletely. Reply to any Unveiled email with the word unsubscribe and we\'ll remove you by hand.'; }
+  }
+  if(!t||!/^[0-9a-f-]{36}$/i.test(t)) return done(false);
+  fetch('https://eosvftmiwndmctrqprtz.supabase.co/rest/v1/rpc/uv_unsubscribe',{method:'POST',headers:{'Content-Type':'application/json',apikey:K,Authorization:'Bearer '+K},body:JSON.stringify({p_token:t})})
+    .then(function(r){return r.json()}).then(function(ok){done(ok===true)},function(){done(false)});
+})();
+</script>
+
+</main>
+<footer class="sfoot">
+  <div class="wrap">
+    <div class="sfoot-join">
+      <div><b>Believe AI prosperity should be shared? Stand with us.</b><p>Get founding updates, research findings and ways to take part. Document your AI experience whenever you're ready.</p></div>
+      <div><form class="join-form" data-source="footer"><input type="email" placeholder="you@example.com" aria-label="Email" required><button class="btn" type="submit">Join the movement</button></form><p class="join-msg" aria-live="polite"></p></div>
+    </div>
+    <div class="sfoot-grid">
+      <div class="sfoot-brand">
+        <img src="/movement/assets/wordmark-light.png" alt="Unveiled" width="130" height="25">
+        <p><b style="color:#fff">Independent Initiative for Shared AI Prosperity.</b> Documenting human contributions. Organizing a collective voice. Pursuing broader participation in AI's economic gains.</p>
+        <a class="btn" href="/register/#start">Register your contribution</a>
+      </div>
+      <div><h4>Explore</h4><a href="/">Home</a><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/updates/">Research & Updates</a><a href="/people/">People</a></div>
+      <div><h4>Participate</h4><a href="/register/#start">Register your contribution</a><a href="/support/">Support the initiative</a><a href="/contact/">Contact us</a><a href="/registry/#faq">FAQ</a></div>
+      <div><h4>Legal</h4><a href="/legal/terms/">Terms of use</a><a href="/legal/privacy/">Registry privacy policy</a><p class="sfoot-mail">hello@unveiled.pro</p></div>
+    </div>
+    <p class="sfoot-fine">Unveiled is independent and not affiliated with OpenAI, Anthropic, Google or any AI company. The Unveiled Contributor Registry is operated by Unveiled. No compensation fund or payout program exists today; we are organizing to pursue one. &copy; 2026 Unveiled.</p>
+  </div>
+</footer>
+<script src="/movement/assets/uv-common.js?v=12b" defer></script>
+</body>
+</html>
