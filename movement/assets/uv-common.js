@@ -6,6 +6,28 @@
     if(u[0]||q.get('src')){ var prev=JSON.parse(localStorage.getItem('uv_src')||'null'); if(!prev||Date.now()-prev.t>2592e6) localStorage.setItem('uv_src',JSON.stringify({v:(u[0]?u.join('/'):q.get('src')).slice(0,180),t:Date.now()})) } }catch(e){}
   function srcTag(){ try{ var o=JSON.parse(localStorage.getItem('uv_src')||'null'); return o&&o.v?o.v:(document.referrer?document.referrer.split('/')[2]:'direct') }catch(e){ return 'direct' } }
   function post(t,b){ return fetch(SB+t,{method:'POST',headers:H,body:JSON.stringify(b)}) }
+
+  // ---- affiliate (?via=code), first touch, 30 days ----
+  try{ var vq=(new URLSearchParams(location.search).get('via')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,40);
+    if(vq){ var pv=JSON.parse(localStorage.getItem('uv_via')||'null'); if(!pv||Date.now()-pv.t>2592e6) localStorage.setItem('uv_via',JSON.stringify({v:vq,t:Date.now()})) } }catch(e){}
+  function viaTag(){ try{ var o=JSON.parse(localStorage.getItem('uv_via')||'null'); return o&&o.v&&Date.now()-o.t<2592e6?o.v:null }catch(e){ return null } }
+  function sid(){ try{ var x=localStorage.getItem('uv_sid'); if(!x){ x=Math.random().toString(36).slice(2,12); localStorage.setItem('uv_sid',x) } return x }catch(e){ return 'nostore' } }
+  window.UV={srcTag:function(){return srcTag()},via:viaTag,sid:sid};
+
+  // ---- activity tracking (first-party, anonymous) ----
+  var dev=innerWidth<768?'mobile':(innerWidth<1100?'tablet':'desktop'), ref=(document.referrer&&document.referrer.indexOf(location.host)<0)?document.referrer.split('/')[2]:null;
+  function ev(e,label){ try{ fetch(SB+'page_events',{method:'POST',keepalive:true,headers:H,body:JSON.stringify({session:sid(),event:e,path:location.pathname.slice(0,200),label:label?String(label).slice(0,120):null,source:srcTag(),via:viaTag(),referrer:ref,device:dev})}).catch(function(){}) }catch(x){} }
+  window.UV.ev=ev;
+  ev('page_view');
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a,button'); if(!a) return;
+    if(a.matches('[data-share],[data-wa],[data-x],[data-sms],[data-mail],[data-copy]')) return ev('share_click',(a.dataset.where||a.textContent||'').trim());
+    if(a.classList.contains('btn')||a.closest('.snav')) return ev('cta_click',(a.textContent||'').trim()+' > '+(a.getAttribute('href')||''));
+    if(a.tagName==='A'&&a.host&&a.host!==location.host) ev('outbound',a.host);
+  },true);
+  var s50=0,s90=0; window.addEventListener('scroll',function(){ var h=document.documentElement, f=(h.scrollTop+innerHeight)/h.scrollHeight; if(!s50&&f>.5){s50=1;ev('scroll_50')} if(!s90&&f>.9){s90=1;ev('scroll_90')} },{passive:true});
+  var hv=document.getElementById('snd'); if(hv) hv.addEventListener('click',function(){ev('video_play','sound on')});
+  [].forEach.call(document.querySelectorAll('#hrs,#yrs,#rate'),function(i){ i.addEventListener('change',function(){ ev('calc_use',i.id+'='+i.value) },{once:true}) });
   function okEmail(e){ return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e||'') }
   function ls(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v) }catch(e){ return null } }
 
@@ -17,10 +39,10 @@
       function say(t){ if(msg) msg.textContent=t }
       if(!okEmail(em)){ say('Please enter a valid email.'); return }
       var btn=f.querySelector('button'); if(btn) btn.disabled=true; say('Saving…');
-      post('participants',{email:em,updates_opt_in:true,source:((f.dataset.source||'join')+':'+location.pathname+'|'+srcTag()).slice(0,200)}).then(function(r){
+      post('participants',{email:em,updates_opt_in:true,via:viaTag(),source:((f.dataset.source||'join')+':'+location.pathname+'|'+srcTag()).slice(0,200)}).then(function(r){
         if(btn) btn.disabled=false;
         if(r.ok||r.status===409){ say('You\'re in. Thank you for standing with us. Watch your inbox for founding updates.'); inp.value=''; ls('uv_joined','1'); var si=document.getElementById('uv-slide'); if(si) si.remove();
-          post('funnel_events',{event:'join',session:'web',data:{src:f.dataset.source||'join',path:location.pathname}}).catch(function(){}) }
+          ev('join_submit',f.dataset.source||'join'); post('funnel_events',{event:'join',session:sid(),data:{src:f.dataset.source||'join',path:location.pathname}}).catch(function(){}) }
         else say('Something went wrong. Please try again.');
       },function(){ if(btn) btn.disabled=false; say('Connection problem. Please try again.') });
     });
