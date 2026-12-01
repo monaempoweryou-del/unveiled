@@ -288,6 +288,11 @@ h3{font-size:20px;font-weight:600}
 .qchips label{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--border);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;background:var(--cream)}
 .qchips label:has(input:checked){border-color:var(--violet);background:var(--tint);color:var(--violet)}
 .qchips input{accent-color:var(--violet)}
+.qsl label{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted);margin:14px 0 6px}
+.qsl label b{color:var(--text);white-space:nowrap;font-variant-numeric:tabular-nums}
+.qsl input[type=range]{width:100%;accent-color:var(--violet);height:28px}
+.qest{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--tint);color:var(--violet);font-weight:600;font-size:15px}
+.r-val2{background:var(--cream)}
 .qq textarea{width:100%;border:1.5px solid var(--border);border-radius:12px;padding:12px;font:14px/1.5 'Space Grotesk',sans-serif;background:var(--cream);resize:vertical}
 .form-grid select,.qq select{width:100%;height:50px;border:1.5px solid var(--border);border-radius:12px;padding:0 12px;font:500 16px 'Space Grotesk',sans-serif;background:var(--cream);color:var(--text)}
 .two-sel{display:grid;grid-template-columns:1.3fr 1fr;gap:10px}
@@ -559,9 +564,17 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
         <div class="qq card">
           <h4>Quick questions <span class="tag">Recommended</span></h4>
           <p class="hint" style="margin:4px 0 14px">Add your own view of how you use AI. It fills any gaps your tools can't see, and it's marked as self-reported in your report.</p>
-          <div class="form-grid">
-            <div><label for="q-hpw">Hours a week with AI tools</label><select id="q-hpw"></select></div>
-            <div><label for="q-fields">Your fields or industries</label><input id="q-fields" placeholder="e.g. Real estate, marketing"></div>
+          <div class="qsl">
+            <label for="q-hpw">Hours a week with AI tools <b id="q-hpw-v">6 hours</b></label>
+            <input type="range" id="q-hpw" min="1" max="40" value="6">
+            <label for="q-yrs">Years you've been using them <b id="q-yrs-v">2 years</b></label>
+            <input type="range" id="q-yrs" min="1" max="4" value="2">
+            <label for="q-rate">Suggested fair compensation per hour <b id="q-rate-v">$200 / hour</b></label>
+            <input type="range" id="q-rate" min="150" max="350" step="10" value="200">
+            <p class="qest" id="q-est">Your estimate: 624 hours · $124,800 suggested fair compensation</p>
+          </div>
+          <div class="form-grid" style="margin-top:14px">
+            <div style="grid-column:1/-1"><label for="q-fields">Your fields or industries</label><input id="q-fields" placeholder="e.g. Real estate, marketing"></div>
           </div>
           <p class="qlab">What do you use AI for?</p>
           <div class="qchips" id="q-tasks">
@@ -767,13 +780,13 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
     [].forEach.call(document.querySelectorAll('#app .step'),function(el){el.hidden=+el.dataset.step!==n});
     [].forEach.call(document.querySelectorAll('#stepper li'),function(li){var s=+li.dataset.s;li.className=s===n?'on':(s<n?'done':'')});
   }
-  function hasQ(){return S.q.hpw>0 && (S.q.tasks.length||S.q.fields||S.q.corr||S.q.built)}
+  function hasQ(){return !!(S.q.touched||S.q.tasks.length||S.q.fields||S.q.corr||S.q.built)}
   function valid(step){
-    if(step===1){ if(!S.tools.length){$('e1').textContent='Pick at least one AI tool.';return false} $('e1').textContent=''; renderCollect(); }
+    if(step===1){ if(!S.tools.length){$('e1').textContent='Pick at least one AI tool.';return false} $('e1').textContent=''; renderCollect(); prefillQ(); }
     if(step===2){
       var anyExp=S.tools.some(function(t){return S.exp[t]&&S.exp[t].conversations>0});
       var anySum=S.tools.some(function(t){return knownCount(parse(S.paste[t]||''))>=3});
-      if(!anyExp && !anySum && !hasQ()){ $('e2').textContent='Add a data export, an AI answer with real details, or answer the quick questions (hours a week plus at least one other answer).'; return false }
+      if(!anyExp && !anySum && !hasQ()){ $('e2').textContent='Add a data export, an AI answer with real details, or answer the quick questions.'; return false }
       $('e2').textContent='';
     }
     if(step===3){ readDetails(); var d=S.details; if(!d.name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email||'')){$('e3').textContent='Add your name and a valid email.';return false} if(!$('f-true').checked){$('e3').textContent='Please confirm the history came from your own accounts.';return false} $('e3').textContent=''; }
@@ -859,9 +872,14 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
   }
 
   // ---------- quick questions ----------
-  var hpw=$('q-hpw'); hpw.innerHTML='<option value="0">Choose</option>'+[1,2,3,5,8,10,15,20,30,40].map(function(v){return '<option value="'+v+'">'+v+(v===40?'+':'')+' hours</option>'}).join('');
-  function readQ(){ S.q.hpw=+hpw.value; S.q.fields=$('q-fields').value.trim(); S.q.corr=$('q-corr').value.trim(); S.q.built=$('q-built').value.trim(); S.q.tasks=[].filter.call(document.querySelectorAll('#q-tasks input'),function(x){return x.checked}).map(function(x){return x.value}); save() }
-  ['q-hpw','q-fields','q-corr','q-built'].forEach(function(id){$(id).addEventListener('input',readQ);$(id).addEventListener('change',readQ)});
+  var hpw=$('q-hpw'), qy=$('q-yrs'), qr=$('q-rate');
+  function qLabels(){ var h=+hpw.value, y=+qy.value, r=+qr.value, tot=h*52*y;
+    $('q-hpw-v').textContent=h+(h===1?' hour':' hours'); $('q-yrs-v').textContent=y+(y===1?' year':' years'); $('q-rate-v').textContent='$'+r+' / hour';
+    $('q-est').textContent='Your estimate: '+fmt(tot)+' hours · $'+fmt(tot*r)+' suggested fair compensation'; }
+  function readQ(){ S.q.hpw=+hpw.value; S.q.yrs=+qy.value; S.q.rate=+qr.value; S.q.fields=$('q-fields').value.trim(); S.q.corr=$('q-corr').value.trim(); S.q.built=$('q-built').value.trim(); S.q.tasks=[].filter.call(document.querySelectorAll('#q-tasks input'),function(x){return x.checked}).map(function(x){return x.value}); qLabels(); save() }
+  function prefillQ(){ if(S.q.hpw) return; var c=function(id,d){var e=$(id);return e?+e.value:d}; hpw.value=c('hrs',6); qy.value=c('yrs',2); qr.value=c('rate',200); readQ(); }
+  [hpw,qy,qr].forEach(function(el){el.addEventListener('input',function(){S.q.touched=true;readQ()})});
+  ['q-fields','q-corr','q-built'].forEach(function(id){$(id).addEventListener('input',readQ);$(id).addEventListener('change',readQ)});
   [].forEach.call(document.querySelectorAll('#q-tasks input'),function(x){x.addEventListener('change',readQ)});
 
   // ---------- step 3 ----------
@@ -899,7 +917,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
     var startMs = d.year ? Date.parse(d.year+'-'+String(d.month||1).padStart(2,'0')+'-01') : null;
     var monthsUsing = startMs ? Math.max(1,Math.round((Date.now()-startMs)/(30.4*864e5))) : null;
     var H = hasExp ? hours : (sumHours||null), Hsrc = hasExp ? 'from your export timestamps' : (sumHours?'from your AI summary':'');
-    var selfH = self && monthsUsing ? S.q.hpw*4.33*monthsUsing : null;
+    var selfH = (S.q.hpw&&S.q.yrs) ? S.q.hpw*52*S.q.yrs : null;
     var C = hasExp ? conv : (sumConv||null);
     var AM = hasExp ? activeMonths : (sumMonths||monthsUsing||null), AMsrc = hasExp?'from your export':(sumMonths?'from your AI summary':(monthsUsing?'since you started':''));
     var fields=[].concat(S.q.fields?S.q.fields.split(/,|;/).map(function(x){return x.trim()}).filter(Boolean):[], sum.fields.map(function(x){return x.t}));
@@ -911,7 +929,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
     var mPts=Math.min((AM||0)/24,1)*25, vPts=Math.min(Math.log10((C||0)+1)/3,1)*25, tPts=Math.min(corrCount/(hasExp?100:6),1)*25, bPts=Math.min((fields.length+tasks.length+topics.length)/12,1)*15;
     var score=Math.round(mPts+vPts+tPts+bPts+evid);
     var parts=[['Time invested',mPts,'#6C3CE0'],['Volume of work',vPts,'#8B5CF6'],['Teaching and corrections',tPts,'#4338CA'],['Breadth of expertise',bPts,'#A78BFA'],['Evidence strength',evid,'#10B981']];
-    var rate=+(($('rate')||{}).value||200);
+    var rate=S.q.rate||+(($('rate')||{}).value||200);
     var Hval = H || selfH, Hlabel = H ? Hsrc : (selfH?'self-reported estimate':'');
     var today=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
     R={date:today,tools:src.join(', '),score:score};
@@ -929,7 +947,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
     var mk=Object.keys(months).sort(), last=mk.slice(-24), mx=Math.max.apply(null,last.map(function(k){return months[k]}).concat([1]));
     var bars=last.length?('<div class="mbars">'+last.map(function(k){return '<span style="height:'+Math.max(4,months[k]/mx*100)+'%" title="'+k+': '+months[k]+' conversations"></span>'}).join('')+'</div><div class="mbars-l"><span>'+esc(last[0])+'</span><span>'+esc(last[last.length-1])+'</span></div>'):'';
     function tile(lbl,val,sub){return '<div><small>'+lbl+'</small><b>'+val+'</b>'+(sub?'<em>'+sub+'</em>':'')+'</div>'}
-    var tiles=tile('Hours with AI',Hval?fmt(Hval):'Not available',Hlabel)+tile('Conversations',C?fmt(C):'Not available',C?(hasExp?'from your export':'from your AI summary'):'')+tile('Active months',AM?fmt(AM):'Not available',AMsrc)+
+    var tiles=tile('Hours with AI',Hval?fmt(Hval):'Not available',Hlabel)+(H&&selfH?tile('Your own estimate',fmt(selfH),'hours, self-reported'):'')+tile('Conversations',C?fmt(C):'Not available',C?(hasExp?'from your export':'from your AI summary'):'')+tile('Active months',AM?fmt(AM):'Not available',AMsrc)+
       (hasExp?tile('Words you wrote',fmt(words),'instructions and feedback'):'')+tile('Correction moments',corrCount?fmt(corrCount):'Not available',corrCount?(hasExp?'detected in your messages':'reported'):'')+tile('Paid subscription months',d.paid!==''&&d.paid!=null?fmt(+d.paid):'Not given',d.paid?'self-reported':'');
     function li(arr){return arr.map(function(x){return '<li>'+esc(x.t||x)+(x.s?' <small>'+esc(x.s)+'</small>':'')+'</li>'}).join('')}
     var corrList=[].concat(corrEx.map(function(x){return {t:'"'+x+'"',s:'your export'}}), sum.corrections, S.q.corr?[{t:S.q.corr,s:'your answer'}]:[]).slice(0,6);
@@ -939,6 +957,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
       '<p class="narr">'+narrative+'</p>'+
       '<div class="sc-row"><div class="donut" style="background:conic-gradient('+grad+')"><div><b>'+score+'</b><small>of 100</small></div></div><div><h4>Contribution score <span class="ver">v1</span></h4><ul class="legend">'+legend+'</ul></div></div>'+
       '<div class="tiles">'+tiles+'</div>'+
+      (H&&selfH?'<div class="r-val r-val2"><small>Suggested fair compensation using your own estimate at $'+fmt(rate)+' per hour</small><b>$'+fmt(selfH*rate)+'</b><p>Based on '+fmt(selfH)+' self-reported hours.</p></div>':'')+
       (Hval?'<div class="r-val"><small>Suggested fair compensation for these hours at $'+fmt(rate)+' per hour</small><b>$'+fmt(Hval*rate)+'</b><p>Based on '+esc(Hlabel)+' and the rate you set in the calculator. A suggestion we are pursuing, not a promise of payment.</p></div>':'')+
       (bars?'<div class="act"><h4>Your activity, month by month</h4>'+bars+'</div>':'')+
       '<div class="r-grid">'+
@@ -972,7 +991,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
   load();
   [].forEach.call(document.querySelectorAll('#tools input'),function(cb){cb.checked=S.tools.indexOf(cb.value)>-1});
   F.forEach(function(k){ if(S.details[k]!=null) $('f-'+k).value=S.details[k] });
-  if(S.q){ hpw.value=S.q.hpw||0; $('q-fields').value=S.q.fields||''; $('q-corr').value=S.q.corr||''; $('q-built').value=S.q.built||''; [].forEach.call(document.querySelectorAll('#q-tasks input'),function(x){x.checked=(S.q.tasks||[]).indexOf(x.value)>-1}) }
+  if(S.q){ if(S.q.hpw){hpw.value=S.q.hpw; qy.value=S.q.yrs||2; qr.value=S.q.rate||200; qLabels();} $('q-fields').value=S.q.fields||''; $('q-corr').value=S.q.corr||''; $('q-built').value=S.q.built||''; [].forEach.call(document.querySelectorAll('#q-tasks input'),function(x){x.checked=(S.q.tasks||[]).indexOf(x.value)>-1}) }
   setAmt(S.amt||10,'restore');
   if(S.step>1){ if(S.tools.length) renderCollect(); if(S.step>=4) buildReport(); if(S.step===5) buildStored(); show(S.step) }
 })();
