@@ -14,16 +14,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/movement/assets/site.css?v=11">
+<link rel="stylesheet" href="/movement/assets/site.css?v=14">
 </head>
 <body>
 <header class="snav">
   <div class="wrap">
     <a class="snav-logo" href="/" aria-label="Unveiled home"><img src="/movement/assets/wordmark-dark.png" alt="Unveiled" width="120" height="23"></a>
     <nav class="snav-links" aria-label="Main"><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/updates/">Research & Updates</a><a href="/people/">People</a><a href="/support/">Support</a></nav>
-    <a class="btn snav-cta" href="/register/">Register your contribution</a>
+    <a class="btn snav-cta" href="/register/#start">Register your contribution</a>
     <details class="snav-m"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
-      <nav class="snav-mp" aria-label="Mobile"><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/updates/">Research & Updates</a><a href="/people/">People</a><a href="/support/">Support</a><a class="btn" href="/register/">Register your contribution</a></nav>
+      <nav class="snav-mp" aria-label="Mobile"><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/updates/">Research & Updates</a><a href="/people/">People</a><a href="/support/">Support</a><a class="btn" href="/register/#start">Register your contribution</a></nav>
     </details>
   </div>
 </header>
@@ -39,12 +39,26 @@
       <span class="eyebrow">Email us</span>
       <span class="addr" id="addr">hello@unveiled.pro</span>
       <button type="button" class="btn copy-btn" id="copy">Copy address</button>
-      <p style="color:var(--muted);font-size:15px">For your record, include the email you used so we can find it. To export or delete your record, use the secure link in your receipt email.</p>
+      <p style="color:var(--muted);font-size:15px">For your record, include the email you registered with so we can find it, plus your record reference if you have it.</p>
     </div>
   </div>
 </section>
 <section class="pg-sec" style="padding-top:10px">
-  <div class="wrap cards3" style="margin-top:0">
+  <div class="wrap">
+    <form class="card cform" id="contact-form">
+      <h2 style="font-size:clamp(24px,3.4vw,32px);margin:0 0 6px">Send us a message</h2>
+      <div class="cf-grid">
+        <div><label for="cf-name">Name</label><input id="cf-name" autocomplete="name"></div>
+        <div><label for="cf-email">Email</label><input id="cf-email" type="email" autocomplete="email" required></div>
+        <div><label for="cf-topic">Topic</label><select id="cf-topic"><option value="contributor">My record</option><option value="partner">Partnership or funding</option><option value="press">Press</option><option value="other">Something else</option></select></div>
+      </div>
+      <label for="cf-text">Message</label><textarea id="cf-text" rows="5" required></textarea>
+      <label class="perm"><input type="checkbox" id="cf-optin"> Also send me founding updates.</label>
+      <button class="btn" type="submit" style="justify-self:start">Send message</button>
+      <p class="join-msg" id="cf-msg" aria-live="polite"></p>
+    </form>
+  </div>
+  <div class="wrap cards3">
     <div class="card c"><h3>Contributors</h3><p>Help with your report, your record, exports or deletion.</p></div>
     <div class="card c"><h3>Partners and funders</h3><p>Interested in supporting contributor recognition or a compensation program? We'd like to talk.</p></div>
     <div class="card c"><h3>Press</h3><p>Interviews, data requests and background on the movement.</p></div>
@@ -58,18 +72,23 @@ document.getElementById('copy').addEventListener('click',function(){var b=this,t
 </main>
 <footer class="sfoot">
   <div class="wrap">
+    <div class="sfoot-join">
+      <div><b>Believe AI prosperity should be shared? Stand with us.</b><p>Get founding updates, research findings and ways to take part. Document your AI experience whenever you're ready.</p></div>
+      <div><form class="join-form" data-source="footer"><input type="email" placeholder="you@example.com" aria-label="Email" required><button class="btn" type="submit">Join the movement</button></form><p class="join-msg" aria-live="polite"></p></div>
+    </div>
     <div class="sfoot-grid">
       <div class="sfoot-brand">
         <img src="/movement/assets/wordmark-light.png" alt="Unveiled" width="130" height="25">
         <p><b style="color:#fff">Independent Initiative for Shared AI Prosperity.</b> Documenting human contributions. Organizing a collective voice. Pursuing broader participation in AI's economic gains.</p>
-        <a class="btn" href="/register/">Register your contribution</a>
+        <a class="btn" href="/register/#start">Register your contribution</a>
       </div>
       <div><h4>Explore</h4><a href="/">Home</a><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/updates/">Research & Updates</a><a href="/people/">People</a></div>
-      <div><h4>Participate</h4><a href="/register/">Register your contribution</a><a href="/support/">Support the initiative</a><a href="/contact/">Contact us</a><a href="/registry/#faq">FAQ</a></div>
+      <div><h4>Participate</h4><a href="/register/#start">Register your contribution</a><a href="/support/">Support the initiative</a><a href="/contact/">Contact us</a><a href="/registry/#faq">FAQ</a></div>
       <div><h4>Legal</h4><a href="/legal/terms/">Terms of use</a><a href="/legal/privacy/">Registry privacy policy</a><p class="sfoot-mail">hello@unveiled.pro</p></div>
     </div>
     <p class="sfoot-fine">Unveiled is independent and not affiliated with OpenAI, Anthropic, Google or any AI company. The Unveiled Contributor Registry is operated by Unveiled. No compensation fund or payout program exists today; we are organizing to pursue one. &copy; 2026 Unveiled.</p>
   </div>
 </footer>
+<script src="/movement/assets/uv-common.js?v=12b" defer></script>
 </body>
 </html>
