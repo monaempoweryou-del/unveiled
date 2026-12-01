@@ -644,7 +644,7 @@ label[for="q-rate"],#q-rate{display:none!important}
 .fd small.src{display:block;font-size:12px;color:var(--muted)}
 .fb-help{white-space:nowrap}@media(max-width:520px){.fb-saved{display:none}}
 </style>
-<link rel="stylesheet" href="/movement/assets/site-chrome.css?v=14">
+<link rel="stylesheet" href="/movement/assets/site-chrome.css?v=15">
 <link rel="icon" href="/movement/assets/favicon.png">
 </head>
 <body>
@@ -891,6 +891,7 @@ label[for="q-rate"],#q-rate{display:none!important}
       <details><summary>What happens after the first 1,000?</summary><p>Registration will become paid once the founding allocation closes. The price hasn't been set yet, and it never applies to founding contributors.</p></details>
       <details><summary>Can I add more AI tools?</summary><p>Yes. After your first report, you can add ChatGPT, Claude, Gemini or Grok activity for a one-time processing fee per tool. Each addition is analyzed, checked for duplicates and merged into your report. More tools broaden your record; they don't automatically raise your score or establish compensation eligibility.</p></details>
       <details><summary>What is the optional contribution for?</summary><p>It helps develop the reporting tools, maintain contributor records and organize outreach toward future funding. It's optional, it doesn't change your score or priority, and you can register free without it.</p></details>
+      <details><summary>Is Unveiled pursuing legal action?</summary><p>With the right funding, our goal is to pursue legal action, including a possible class action, aimed at securing compensation for contributors. No lawsuit has been filed today. Unveiled is not a law firm: any legal action would be brought by licensed counsel. Registering a record does not make you a party to a lawsuit or a client of a law firm, and nothing on this site is legal advice.</p></details>
       <details><summary>Will I get paid?</summary><p>Not yet, and we won't pretend otherwise. No compensation fund or payout program exists today, and we can't promise one. That's exactly what we're working to change. Every founding contributor on the record makes the case stronger.</p></details>
       <details><summary>Do I need an account?</summary><p>No password. We use your email to confirm your record and to let you update, export or delete it.</p></details>
       <details><summary>What happens to my data?</summary><p>We store only what you reviewed and approved. Data exports are analyzed in your browser. Identifiable records are never shared with external partners unless you opt in separately. You can export or delete your record anytime.</p></details>
@@ -1027,7 +1028,8 @@ label[for="q-rate"],#q-rate{display:none!important}
   // email list: every person who starts is added, once
   function joinList(){
     var d=S.details, key=(d.email||'').toLowerCase(); if(!key||S.joined===key) return;
-    var src=(new URLSearchParams(location.search)).get('src')||(document.referrer?document.referrer.split('/')[2]:'direct');
+    var src; try{ var q=new URLSearchParams(location.search), u=['utm_source','utm_medium','utm_campaign','utm_content'].map(function(k){return q.get(k)||''}); if(u[0]||q.get('src')){ src=u[0]?u.join('/'):q.get('src'); localStorage.setItem('uv_src',JSON.stringify({v:src.slice(0,180),t:Date.now()})) } else { var o=JSON.parse(localStorage.getItem('uv_src')||'null'); src=o&&o.v?o.v:(document.referrer?document.referrer.split('/')[2]:'direct') } }catch(e){ src='direct' }
+    S.srcTag=String(src).slice(0,180);
     post(CFG.participantsEndpoint,{first_name:d.name,email:d.email,tool:S.tools[0],updates_opt_in:!!$('f-optin').checked,source:String(src).slice(0,200),ref:S.ref||null})
       .then(function(r){ if(r.ok||r.status===409){ S.joined=key; save() } }).catch(function(){});
     track('identify');
@@ -1273,7 +1275,7 @@ label[for="q-rate"],#q-rate{display:none!important}
     readDetails(); var d=S.details; if(!d.name||!validEmail(d.email)){ $('e4').textContent='Your name and email are missing. Go back to the first step.'; return }
     if(!$('f-true').checked){ $('e4').textContent='Please confirm the history came from your own AI accounts.'; return }
     compute(); var id=S.recNo||(S.recNo=recNo()); save(); busy(true);
-    var rec={record_no:id,name:d.name,email:d.email,job:d.job||null,country:d.country||null,share_identifiable:!!$('share').checked,tools:S.tools,paid_tools:S.paidTools?S.tools.slice(1):[],support_intent:support||0,report:R,source:'unveiled.pro'};
+    var rec={record_no:id,name:d.name,email:d.email,job:d.job||null,country:d.country||null,share_identifiable:!!$('share').checked,tools:S.tools,paid_tools:S.paidTools?S.tools.slice(1):[],support_intent:support||0,report:R,source:('unveiled.pro|'+(S.srcTag||'direct')).slice(0,200)};
     fetch(CFG.regEndpoint,{method:'POST',headers:H(),body:JSON.stringify(rec)})
       .then(function(r){ busy(false);
         if(r.ok){ S.submitted={id:id,t:Date.now(),tools:S.tools.slice()}; save(); try{localStorage.setItem('uv_pay',JSON.stringify({k:'register',id:id,a:support||0,t:Date.now()}))}catch(e){} track(support?'contribution_started':'free_registered',{a:support||0}); done(true) }
