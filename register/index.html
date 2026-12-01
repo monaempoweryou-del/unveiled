@@ -518,7 +518,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
 label small{font-weight:400;color:var(--faint)}
 .support-wrap{margin-top:22px;border-color:var(--violet-lll)}
 .support-wrap[open]{padding-bottom:18px}
-.supvid{border-radius:16px;overflow:hidden;margin-bottom:12px;background:#15102a;max-width:420px}
+.supvid{position:relative;border-radius:16px;overflow:hidden;margin-bottom:12px;background:#15102a;max-width:420px}
+.supsnd{position:absolute;top:12px;right:12px;border:0;cursor:pointer;font:600 14px 'Space Grotesk',sans-serif;color:#fff;background:rgba(21,16,42,.82);padding:10px 16px;border-radius:999px}
 .supvid video{width:100%;display:block;aspect-ratio:9/16;max-height:520px;object-fit:cover}
 .sup-amts{margin-top:12px}
 .sup-amts .chip{min-width:72px;min-height:48px}
@@ -869,7 +870,7 @@ label[for="q-rate"],#q-rate{display:none!important}
 
         <details class="support-wrap" id="support-wrap" open>
           <summary id="support-sum">If you can, help build the initiative.</summary>
-          <div class="supvid" id="supvid" hidden><video id="supvideo" controls playsinline preload="none" aria-label="Why support Unveiled, with captions"></video></div>
+          <div class="supvid" id="supvid" hidden><video id="supvideo" controls playsinline preload="auto" poster="/movement/assets/support-video-poster.jpg" aria-label="Why support Unveiled, with captions"></video><button type="button" class="supsnd" id="supsnd" hidden>🔊 Tap for sound</button></div>
           <p class="hint">A voluntary contribution helps us reach more contributors, keep records secure and carry our collective call for compensation to partners and funders.</p>
           <div class="chipset sup-amts" role="group" aria-label="Contribution amount">
             <button type="button" class="chip" data-v="10" aria-pressed="false">$10</button>
@@ -939,7 +940,7 @@ label[for="q-rate"],#q-rate{display:none!important}
       <details><summary>What happens after the first 1,000?</summary><p>Registration will become paid once the founding allocation closes. The price hasn't been set yet, and it never applies to founding contributors.</p></details>
       <details><summary>Can I add more AI tools?</summary><p>Yes. After your first report, you can add ChatGPT, Claude, Gemini or Grok activity for a one-time processing fee per tool. Each addition is analyzed, checked for duplicates and merged into your report. More tools broaden your record; they don't automatically raise your score or establish compensation eligibility.</p></details>
       <details><summary>What is the optional contribution for?</summary><p>It helps develop the reporting tools, maintain contributor records and organize outreach toward future funding. It's optional, it doesn't change your score or priority, and you can register free without it.</p></details>
-      <details><summary>Is Unveiled pursuing legal action?</summary><p>With the right funding, our goal is to pursue legal action, including a possible class action, aimed at securing compensation for contributors. No lawsuit has been filed today. Unveiled is not a law firm: any legal action would be brought by licensed counsel. Registering a record does not make you a party to a lawsuit or a client of a law firm, and nothing on this site is legal advice.</p></details>
+      <details><summary>Is Unveiled pursuing legal action?</summary><p>With the right funding, our goal is to pursue every path toward compensation for contributors, which may include legal action. No lawsuit has been filed today. Unveiled is not a law firm: any legal action would be brought by licensed counsel. Registering a record does not make you a party to a lawsuit or a client of a law firm, and nothing on this site is legal advice.</p></details>
       <details><summary>Will I get paid?</summary><p>Not yet, and we won't pretend otherwise. No compensation fund or payout program exists today, and we can't promise one. That's exactly what we're working to change. Every founding contributor on the record makes the case stronger.</p></details>
       <details><summary>Do I need an account?</summary><p>No password. We use your email to confirm your record and to let you update, export or delete it.</p></details>
       <details><summary>What happens to my data?</summary><p>We store only what you reviewed and approved. Data exports are analyzed in your browser. Identifiable records are never shared with external partners unless you opt in separately. You can export or delete your record anytime.</p></details>
@@ -1023,7 +1024,7 @@ label[for="q-rate"],#q-rate{display:none!important}
     supportLinks:{10:'https://square.link/u/W1mi8pgS',25:'https://square.link/u/5VqjXTvd',50:'https://square.link/u/zeQl4faD',100:'https://square.link/u/SGY2HCkY',custom:'https://square.link/u/Fp4mEqOe'},
     key:'sb_publishable_BYxqF1ViwTrfaI4RGhciVw_kgbt-pSA',
     participantsEndpoint:SB+'participants', regEndpoint:SB+'registry_records', eventsEndpoint:SB+'funnel_events', countEndpoint:SB+'rpc/founding_registrations_count',
-    supportVideo:null
+    supportVideo:'/movement/assets/support-video.mp4'
   };
   try{var _o=JSON.parse(localStorage.getItem('uv_cfg_test')||'null'); if(_o) Object.keys(_o).forEach(function(k){CFG[k]=_o[k]})}catch(e){}
   var FOUR=['chatgpt','claude','gemini','grok'];
@@ -1040,6 +1041,7 @@ label[for="q-rate"],#q-rate{display:none!important}
     S.step=n; save(); show(n); enterFlow();
     if(n===3) runAnalyze();
     if(n===4){ buildReport(); buildMini(); track('support_view'); }
+    else { var sv=$('supvideo'); if(sv&&!sv.paused) sv.pause() }
     var top=$('submit').getBoundingClientRect().top+window.scrollY-10; window.scrollTo({top:top,behavior:'smooth'});
   }
   function show(n){
@@ -1305,12 +1307,21 @@ label[for="q-rate"],#q-rate{display:none!important}
   });
   $('rebuild').addEventListener('click',function(){ buildReport(); $('more-rec').open=false; $('myreport').scrollIntoView({behavior:'smooth'}) });
 
+  function uvAutoplay(v,btn){
+    v.loop=false; v.muted=false;
+    function fallback(){ v.muted=true; var q=v.play(); if(q&&q.catch) q.catch(function(){}); btn.hidden=false }
+    try{ var p=v.play(); if(p&&p.catch) p.catch(fallback) }catch(e){ fallback() }
+    btn.onclick=function(){ v.muted=false; v.currentTime=0; v.play(); btn.hidden=true; if(window.UV) UV.ev('video_play','support-sound') };
+    v.addEventListener('volumechange',function(){ if(!v.muted) btn.hidden=true });
+  }
   // ---------- register ----------
   function buildMini(){
     var d=S.details; $('mini').innerHTML='<div><span class="tag">Your contribution record</span><b>'+esc(d.name?d.name+'\'s':'Your')+' AI contribution profile</b><small>'+esc(S.tools.map(function(t){return NAMES[t]}).join(', '))+(R&&R.hours?' · about '+fmt(R.hours)+' hours':'')+' · '+(R?R.date:'')+'</small></div>';
     var paid=!!S.paidTools; $('support-wrap').open=!paid; $('support-sum').textContent=paid?'Optional: support the initiative':'If you can, help build the initiative.';
-    if(CFG.supportVideo){ var v=$('supvideo'); if(!v.src){ v.src=CFG.supportVideo } $('supvid').hidden=false }
+    if(CFG.supportVideo && !$('support-wrap').hidden){ var v=$('supvideo'); var first=!v.getAttribute('src'); if(first){ v.src=CFG.supportVideo } $('supvid').hidden=false; if(first && $('support-wrap').open) uvAutoplay(v,$('supsnd')) }
   }
+  $('support-wrap').addEventListener('toggle',function(){ var v=$('supvideo'); if(!v.getAttribute('src')) return; if(this.open && v.paused && v.currentTime===0) uvAutoplay(v,$('supsnd')); else if(!this.open) v.pause() });
+  $('supvideo').addEventListener('play',function(){ if(window.UV) UV.ev('video_play','support') },{once:true});
   var MIN=5, cust=$('cust'), chips=[].slice.call(document.querySelectorAll('#app .sup-amts .chip[data-v]'));
   function money(v){return '$'+(v%1?v.toFixed(2):String(v))}
   function setAmt(v){ S.amt=v||0; save(); chips.forEach(function(c){c.setAttribute('aria-pressed',+c.dataset.v===v?'true':'false')}); var pb=$('paybtn'); pb.hidden=!v; if(v) pb.textContent='Contribute '+money(v)+' and register' }
