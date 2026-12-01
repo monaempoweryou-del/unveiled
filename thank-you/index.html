@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thank you · Unveiled</title>
+<meta name="description" content="Thank you for standing with the people who taught AI.">
+<meta property="og:title" content="Thank you · Unveiled">
+<meta property="og:description" content="Thank you for standing with the people who taught AI.">
+<meta property="og:image" content="https://unveiled.pro/movement/assets/explainer-poster.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/movement/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/movement/assets/site.css?v=6">
+</head>
+<body>
+<header class="snav">
+  <div class="wrap">
+    <a class="snav-logo" href="/" aria-label="Unveiled home"><img src="/movement/assets/wordmark-dark.png" alt="Unveiled" width="120" height="23"></a>
+    <nav class="snav-links" aria-label="Main"><a href="/about/">About</a><a href="/how-it-works/">How it works</a><a href="/beliefs/">Our beliefs</a><a href="/blog/">Blog</a><a href="/contribute/">Contribute</a></nav>
+    <a class="btn snav-cta" href="/#submit">Get started</a>
+    <details class="snav-m"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+      <nav class="snav-mp" aria-label="Mobile"><a href="/about/">About</a><a href="/how-it-works/">How it works</a><a href="/beliefs/">Our beliefs</a><a href="/blog/">Blog</a><a href="/contribute/">Contribute</a><a class="btn" href="/#submit">Make my contribution count</a></nav>
+    </details>
+  </div>
+</header>
+<main>
+<section class="pg-hero" style="padding-bottom:30px">
+  <div class="wrap" style="max-width:820px">
+    <span class="eyebrow" id="ty-eyebrow">Thank you</span>
+    <h1 id="ty-h">You just made the fight <span class="grad-text">stronger.</span></h1>
+    <p class="lead" id="ty-p">Your contribution is in. A receipt from Square is on its way to your email. Every dollar goes into documenting contributors and pushing for the compensation we believe they deserve.</p>
+    <div class="card c" id="ty-rec" hidden style="margin-top:26px;padding:26px">
+      <span class="eyebrow">Your record</span>
+      <h3 id="ty-id" style="font-size:26px"></h3>
+      <p id="ty-rec-p"></p>
+    </div>
+  </div>
+</section>
+<section class="pg-sec" style="padding-top:10px">
+  <div class="wrap">
+    <h2>What you can do next</h2>
+    <div class="cards3">
+      <div class="card c" id="ty-next-record"><h3>Put your own hours on the record</h3><p>Get your free contribution report in about 15 minutes and register it to be counted.</p><a class="btn" href="/#submit" style="justify-self:start;min-height:46px;font-size:15px">Make my contribution count</a></div>
+      <div class="card c"><h3>Tell one person who taught AI</h3><p>The movement grows one contributor at a time. Copy the link and send it to someone who spends hours with AI.</p><button type="button" class="btn btn-ghost" id="ty-share" style="justify-self:start;min-height:46px;font-size:15px">Copy unveiled.pro</button></div>
+      <div class="card c"><h3>Read why we're doing this</h3><p>Our beliefs, the numbers behind the AI boom and the plan from here.</p><a class="btn btn-ghost" href="/blog/" style="justify-self:start;min-height:46px;font-size:15px">Read the blog</a></div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search), t=q.get('t'), pay=null;
+  try{pay=JSON.parse(localStorage.getItem('uv_pay')||'null')}catch(e){}
+  var reg=(t==='register')||(pay&&pay.k==='register'&&Date.now()-pay.t<86400000);
+  if(t==='monthly'){document.getElementById('ty-p').textContent='Your monthly contribution is set up. A receipt from Square is on its way to your email. You can cancel anytime by emailing hello@unveiled.pro.';}
+  if(reg){
+    document.getElementById('ty-eyebrow').textContent='You are on the record';
+    document.getElementById('ty-h').innerHTML='Welcome, founding contributor. <span class="grad-text">Your hours count now.</span>';
+    document.getElementById('ty-p').textContent='Your founding contribution is in and your record is registered. A receipt from Square is on its way to your email, and we will send a confirmation with a secure link to view, export or delete your record.';
+    if(pay&&pay.id){var r=document.getElementById('ty-rec');r.hidden=false;document.getElementById('ty-id').textContent=pay.id;document.getElementById('ty-rec-p').textContent='Keep this record number. Registered '+new Date(pay.t).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+'.';}
+    document.getElementById('ty-next-record').hidden=true;
+  }
+  document.getElementById('ty-share').addEventListener('click',function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText('https://unveiled.pro'):Promise.reject()).then(function(){b.textContent='Copied ✓'},function(){b.textContent='unveiled.pro'})});
+})();
+</script>
+
+</main>
+<footer class="sfoot">
+  <div class="wrap">
+    <div class="sfoot-grid">
+      <div class="sfoot-brand">
+        <img src="/movement/assets/wordmark-light.png" alt="Unveiled" width="130" height="25">
+        <p>Organizing the people who taught AI to pursue recognition and a share of what they helped build.</p>
+        <a class="btn" href="/#submit">Make my contribution count</a>
+      </div>
+      <div><h4>Explore</h4><a href="/">Home</a><a href="/about/">About Unveiled</a><a href="/how-it-works/">How it works</a><a href="/beliefs/">Our beliefs</a><a href="/blog/">Blog</a></div>
+      <div><h4>Get involved</h4><a href="/#submit">Build your record</a><a href="/contribute/">Contribute</a><a href="/contact/">Contact us</a><a href="/how-it-works/#faq">FAQ</a></div>
+      <div><h4>Legal</h4><a href="/legal/terms/">Terms of use</a><a href="/legal/privacy/">Registry privacy policy</a><p class="sfoot-mail">hello@unveiled.pro</p></div>
+    </div>
+    <p class="sfoot-fine">Unveiled is independent and not affiliated with OpenAI, Anthropic, Google or any AI company. The Unveiled Contributor Registry is operated by Unveiled. No compensation fund or payout program exists today; we are organizing to pursue one. &copy; 2026 Unveiled.</p>
+  </div>
+</footer>
+</body>
+</html>
