@@ -217,6 +217,56 @@ h3{font-size:20px;font-weight:600}
 .transp{margin-top:16px;padding:22px 24px;border-radius:16px;background:var(--cream);border:1px dashed #D8D0C4;font-size:14px;color:var(--muted)}
 .transp b{color:var(--text)}
 
+/* growth */
+.growth{background:var(--ink);color:#F4F1FF}
+.growth .eyebrow{color:var(--violet-lll)}
+.growth .lead{color:#BDB4DA}
+.growth h2{font-size:clamp(34px,6vw,58px)}
+.g-hl{color:var(--violet-lll)}
+.g-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0 16px}
+.g-tabs button{display:inline-flex;align-items:center;gap:8px;border:1.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:#F4F1FF;border-radius:999px;padding:10px 16px;font:600 15px 'Space Grotesk',sans-serif;cursor:pointer}
+.g-tabs button img{width:20px;height:20px;background:#fff;border-radius:6px;padding:2px}
+.g-tabs button[aria-selected="true"]{background:#fff;color:var(--ink);border-color:#fff}
+.g-panel{position:relative;padding:22px;border-radius:24px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
+.g-stats{display:grid;gap:10px;margin-bottom:18px}
+.g-stats div{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.06)}
+.g-stats small{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#9C93BC}
+.g-stats b{display:block;font-size:22px;color:#fff;margin-top:4px;font-variant-numeric:tabular-nums}
+.g-stats em{font-style:normal;font-size:14px;color:var(--violet-lll);font-weight:600}
+@media(min-width:760px){.g-stats{grid-template-columns:repeat(3,1fr)}}
+.g-chart{width:100%;overflow:hidden}
+.g-chart svg{display:block}
+.g-chart .gg{stroke:rgba(255,255,255,.08);stroke-width:1}
+.g-chart .gy{fill:#9C93BC;font:12px 'Space Grotesk',sans-serif;text-anchor:end;font-variant-numeric:tabular-nums}
+.g-chart .gx{fill:#9C93BC;font:12px 'Space Grotesk',sans-serif;text-anchor:middle}
+.g-chart .gt{fill:#F4F1FF;font:600 13px 'Space Grotesk',sans-serif}
+.g-chart .ge{fill:#fff;font:700 14px 'Space Grotesk',sans-serif;text-anchor:end}
+.g-chart .gtick{stroke:rgba(255,255,255,.25)}
+.g-chart .gr{stroke:rgba(110,231,183,.55);stroke-width:1;stroke-dasharray:3 4}
+.g-chart .gr.on{stroke:#6EE7B7;stroke-width:2;stroke-dasharray:none}
+.g-chart .grd{fill:#6EE7B7;stroke:var(--ink);stroke-width:2}
+.g-chart .su-l{fill:none;stroke:#A78BFA;stroke-width:2.5;stroke-linejoin:round}
+.g-chart .su-a{fill:rgba(167,139,250,.16)}
+.g-chart .su-d{fill:#A78BFA;stroke:var(--ink);stroke-width:2}
+.g-chart .sv-l{fill:none;stroke:#F5C26B;stroke-width:2.5;stroke-linejoin:round}
+.g-chart .sv-a{fill:rgba(245,194,107,.14)}
+.g-chart .sv-d{fill:#F5C26B;stroke:var(--ink);stroke-width:2}
+.g-chart .hit{fill:transparent;cursor:pointer}
+.g-tip{position:absolute;z-index:5;pointer-events:none;background:#fff;color:var(--ink);border-radius:12px;padding:10px 12px;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);min-width:150px}
+.g-tip b{display:block;font-size:18px}
+.g-tip span{font-size:13px;color:var(--muted)}
+.g-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:10px;font-size:13px;color:#BDB4DA}
+.g-legend span[class^="lg"]{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:-8px}
+.lg-u{background:#A78BFA}.lg-v{background:#F5C26B}.lg-r{background:#6EE7B7;height:10px!important;width:10px!important;border-radius:50%!important}
+.g-note{font-size:13px;color:#9C93BC;margin-top:10px}
+.g-src{margin-top:12px;font-size:13px;color:#BDB4DA;background:transparent!important;border:0!important;padding:0!important}
+.g-src summary{padding:8px 0!important;font-size:14px!important}
+.g-src summary:after{color:var(--violet-lll)!important}
+.g-src summary{cursor:pointer;font-weight:600;color:#D9D3F0}
+.g-src ol{margin:10px 0 0 18px;display:grid;gap:4px}
+.g-src a{color:var(--violet-lll)}
+.g-close{margin-top:30px;font-size:clamp(20px,3vw,26px);font-weight:500;color:#D9D3F0;max-width:820px;line-height:1.4}
+.g-close b{color:#fff}
 /* app */
 .app-sec{background:linear-gradient(180deg,var(--cream),#F3EEFF 60%,var(--cream))}
 .stepper{list-style:none;display:flex;gap:6px;margin:34px 0 14px;overflow-x:auto;padding-bottom:4px}
@@ -439,6 +489,30 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
       <h3>That experience deserves to be visible.</h3>
       <p>Unveiled turns the activity you submit into an organized record of your expertise, corrections and problem-solving, and brings your voice into a collective effort pursuing recognition and future compensation.</p>
     </div>
+  </div>
+</section>
+
+<section id="growth" class="growth">
+  <div class="wrap">
+    <span class="eyebrow">Here's how you helped</span>
+    <h2>You trained it. <span class="g-hl">They cashed in.</span></h2>
+    <p class="lead">Every new model followed millions of people using, correcting and teaching the last one. Watch the users, the models and the valuations climb together.</p>
+
+    <div class="g-tabs" role="tablist" aria-label="Company">
+      <button type="button" role="tab" data-co="openai" aria-selected="true"><img src="movement/assets/ai-logos/openai.svg" alt="" width="20" height="20">OpenAI</button>
+      <button type="button" role="tab" data-co="anthropic" aria-selected="false"><img src="movement/assets/ai-logos/claude.svg" alt="" width="20" height="20">Anthropic</button>
+      <button type="button" role="tab" data-co="google" aria-selected="false"><img src="movement/assets/ai-logos/gemini.svg" alt="" width="20" height="20">Google</button>
+    </div>
+
+    <div class="g-panel">
+      <div class="g-stats" id="g-stats"></div>
+      <div class="g-chart" id="g-chart" aria-live="polite"></div>
+      <div class="g-tip" id="g-tip" hidden></div>
+      <p class="g-legend"><span class="lg-u"></span><span id="g-ulab">Users</span><span class="lg-v"></span><span id="g-vlab">Valuation</span><span class="lg-r"></span>New model release</p>
+      <p class="g-note" id="g-note"></p>
+      <details class="g-src"><summary>Sources for every data point</summary><ol id="g-srclist"></ol></details>
+    </div>
+    <p class="g-close">More people taught it. Better models followed. The value went to the companies. <b>We think a share belongs to the people who made it happen.</b></p>
   </div>
 </section>
 
@@ -1032,6 +1106,91 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
   if(S.q){ if(S.q.hpw){hpw.value=S.q.hpw; qy.value=S.q.yrs||2; qr.value=S.q.rate||200; qLabels();} $('q-fields').value=S.q.fields||''; $('q-corr').value=S.q.corr||''; $('q-built').value=S.q.built||''; [].forEach.call(document.querySelectorAll('#q-tasks input'),function(x){x.checked=(S.q.tasks||[]).indexOf(x.value)>-1}) }
   setAmt(S.amt||10,'restore');
   if(S.step>1){ if(S.tools.length) renderCollect(); if(S.step>=4) buildReport(); if(S.step===5) buildStored(); show(S.step) }
+})();
+
+</script>
+<script>
+(function(){
+  var D={
+  openai:{name:'OpenAI',uLabel:'ChatGPT weekly active users',uUnit:'M',vLabel:'OpenAI valuation',
+    users:[['2023-11',100,'https://techcrunch.com/2023/11/06/openais-chatgpt-now-has-100-million-weekly-active-users/'],['2024-08',200,'https://www.axios.com/2024/08/29/openai-chatgpt-200-million-weekly-active-users'],['2024-12',300,'https://www.theverge.com/2024/12/4/24313097/chatgpt-300-million-weekly-users'],['2025-02',400,'https://www.cnbc.com/2025/02/20/openai-tops-400-million-users-despite-deepseeks-emergence.html'],['2025-03',500,'https://www.cnbc.com/2025/03/31/openai-closes-40-billion-in-funding-the-largest-private-fundraise-in-history-softbank-chatgpt.html'],['2025-08',700,'https://www.cnbc.com/2025/08/04/openai-chatgpt-700-million-users.html'],['2025-10',800,'https://techcrunch.com/2025/10/06/sam-altman-says-chatgpt-has-hit-800m-weekly-active-users/'],['2026-02',900,'https://techcrunch.com/2026/02/27/chatgpt-reaches-900m-weekly-active-users'],['2026-07',1000,'https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/07/31/openai-says-has-more-than-1-billion-active-users/']],
+    val:[['2023-04',29,'https://techcrunch.com/2023/04/28/openai-funding-valuation-chatgpt/'],['2024-02',86,'https://www.nytimes.com/2024/02/16/technology/openai-artificial-intelligence-deal-valuation.html'],['2024-10',157,'https://www.cnbc.com/2024/10/02/openai-raises-at-157-billion-valuation-microsoft-nvidia-join-round.html'],['2025-03',300,'https://www.cnbc.com/2025/03/31/openai-closes-40-billion-in-funding-the-largest-private-fundraise-in-history-softbank-chatgpt.html'],['2025-10',500,'https://www.cnbc.com/2025/10/02/openai-share-sale-500-billion-valuation.html'],['2026-03',852,'https://openai.com/index/accelerating-the-next-phase-ai/'],['2026-08',852,'https://dealroom.co/news/144253-openai-closes-7b-share-sale-at-852b-valuation-ahead-of-ipo/']],
+    rel:[['2022-11','ChatGPT'],['2023-03','GPT-4'],['2024-05','GPT-4o'],['2024-09','o1'],['2025-02','GPT-4.5'],['2025-08','GPT-5'],['2025-12','GPT-5.2'],['2026-04','GPT-5.5'],['2026-07','GPT-5.6'],['2026-09','GPT-6'],['2026-11','GPT-6.2']],
+    note:'The July 2026 user figure is OpenAI\'s "more than 1 billion active users" across its products. Valuations are funding rounds and share sales.'},
+  anthropic:{name:'Anthropic',uLabel:'Claude revenue run-rate',uUnit:'$B',vLabel:'Anthropic valuation',
+    users:[['2025-01',1,'https://www.anthropic.com/news/anthropic-raises-series-f-at-usd183b-post-money-valuation'],['2025-05',3,'https://www.reuters.com/business/anthropic-hits-3-billion-annualized-revenue-business-demand-ai-2025-05-30/'],['2025-08',5,'https://www.anthropic.com/news/anthropic-raises-series-f-at-usd183b-post-money-valuation'],['2025-12',9,'https://www.bloomberg.com/news/articles/2026-01-21/anthropic-s-revenue-run-rate-tops-9-billion-as-vcs-pile-in'],['2026-02',14,'https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation'],['2026-03',20,'https://www.bloomberg.com/news/articles/2026-03-03/anthropic-nears-20-billion-revenue-run-rate-amid-pentagon-feud'],['2026-04',30,'https://www.bloomberg.com/news/articles/2026-04-06/broadcom-confirms-deal-to-ship-google-tpu-chips-to-anthropic'],['2026-05',47,'https://www.anthropic.com/news/series-h'],['2026-10',81,'https://247wallst.com/investing/2026/11/11/anthropic-says-its-revenue-run-rate-jumped-to-an-81-billion-run-rate/']],
+    val:[['2023-05',4.1,'https://techcrunch.com/2023/05/23/anthropic-raises-350m-to-build-next-gen-ai-assistants'],['2023-12',18.4,'https://www.theinformation.com/articles/anthropic-to-raise-750-million-in-menlo-ventures-led-deal'],['2025-03',61.5,'https://www.anthropic.com/news/anthropic-raises-series-e-at-usd61-5b-post-money-valuation'],['2025-09',183,'https://www.anthropic.com/news/anthropic-raises-series-f-at-usd183b-post-money-valuation'],['2025-11',350,'https://www.nasdaq.com/articles/microsoft-and-nvidia-deals-push-anthropic-toward-350-bln-valuation'],['2026-02',380,'https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation'],['2026-05',965,'https://www.anthropic.com/news/series-h'],['2026-11',1500,'https://abcnews.com/Business/anthropic-announces-price-83-share-ipo/story?id=138245320']],
+    rel:[['2023-03','Claude'],['2023-07','Claude 2'],['2024-03','Claude 3'],['2024-06','Claude 3.5'],['2025-02','Claude 3.7'],['2025-05','Claude 4'],['2025-11','Opus 4.5'],['2026-02','Opus 4.6'],['2026-06','Claude 5'],['2026-09','Opus 5.5'],['2026-11','Fable 5.2']],
+    note:'Anthropic has published no Claude user count, so the top chart shows its annualized revenue run-rate as the usage measure. The November 2026 valuation is the IPO price.'},
+  google:{name:'Google',uLabel:'Gemini monthly active users',uUnit:'M',vLabel:'Alphabet market value',
+    users:[['2025-03',350,'https://techcrunch.com/2025/04/23/googles-gemini-has-350m-monthly-users-reveal-court-hearing/'],['2025-05',400,'https://blog.google/technology/ai/io-2025-keynote/'],['2025-07',450,'https://blog.google/inside-google/message-ceo/alphabet-earnings-q2-2025/'],['2025-10',650,'https://blog.google/inside-google/message-ceo/alphabet-earnings-q3-2025/'],['2026-02',750,'https://www.androidheadlines.com/2026/02/google-gemini-750-million-monthly-active-users.html'],['2026-05',900,'https://blog.google/innovation-and-ai/sundar-pichai-io-2026/'],['2026-07',950,'https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q2-2026/'],['2026-08',1000,'https://blog.google/innovation-and-ai/products/gemini-app/one-billion-monthly-users/']],
+    val:[['2023-02',1270,'https://fortune.com/2023/02/08/google-bard-ai-mistake-ad-stock-price-market-cap/'],['2024-04',2000,'https://BNN.ca/alphabet-joins-2-trillion-club-as-results-show-ai-strength-1.2065777'],['2025-09',3040,'https://news.bloomberglaw.com/antitrust/alphabet-joins-3-trillion-club-with-key-risks-seen-easing-1'],['2026-01',4000,'https://wtop.com/national/2026/01/googles-corporate-parent-joins-4-trillion-club-as-investors-continue-to-bet-on-ai-breakthroughs/'],['2026-05',4800,'https://fortune.com/2026/05/10/ai-alphabet-stock-market-capitalization-nvidia-google-gemini/']],
+    rel:[['2023-02','Bard'],['2023-12','Gemini 1'],['2024-02','Gemini 1.5'],['2024-12','Gemini 2'],['2025-03','Gemini 2.5'],['2025-11','Gemini 3'],['2026-02','Gemini 3.1'],['2026-05','Gemini 3.5'],['2026-09','Gemini 4']],
+    note:'Google has no separate value for its AI business, so the bottom chart shows Alphabet\'s total market value. Google has published Gemini user counts only since March 2025.'}
+  };
+  var X0=Date.UTC(2022,9,1), X1=Date.UTC(2026,11,1);
+  function t(s){var p=s.split('-');return Date.UTC(+p[0],+p[1]-1,15)}
+  function lab(s){var p=s.split('-');return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+p[1]-1]+' '+p[0]}
+  function money(v){return v>=1000?'$'+(v/1000).toFixed(v%1000?1:0).replace('.0','')+'T':'$'+(v<10?v:Math.round(v))+'B'}
+  function uf(co,v){return co.uUnit==='$B'?'$'+v+'B':(v>=1000?(v/1000).toFixed(1).replace('.0','')+'B':v+'M')}
+  var cur='openai', el=document.getElementById('g-chart'), tip=document.getElementById('g-tip');
+  function nice(max){var p=Math.pow(10,Math.floor(Math.log10(max))), n=max/p; var s=n<=1?1:n<=2?2:n<=5?5:10; return s*p}
+  function render(){
+    var co=D[cur], W=Math.max(320,el.clientWidth), mob=W<600, L=mob?44:56, R=12, Hc=mob?150:190, gap=mob?48:52, top=26;
+    var H=top+Hc+gap+Hc+56;
+    var x=function(ms){return L+(ms-X0)/(X1-X0)*(W-L-R)};
+    var ymax1=nice(Math.max.apply(null,co.users.map(function(d){return d[1]}))*1.08), ymax2=nice(Math.max.apply(null,co.val.map(function(d){return d[1]}))*1.08);
+    var y1=function(v){return top+Hc-(v/ymax1)*Hc}, y2=function(v){return top+Hc+gap+Hc-(v/ymax2)*Hc};
+    var s='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+co.name+': '+co.uLabel+' and '+co.vLabel+' over time with model releases">';
+    // grid + axes
+    function grid(yf,ymax,base,fmt){var o='';for(var i=0;i<=4;i++){var v=ymax*i/4,yy=yf(v);o+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yy+'" y2="'+yy+'" class="gg"/><text x="'+(L-8)+'" y="'+(yy+4)+'" class="gy">'+fmt(v)+'</text>'}return o}
+    s+='<text x="'+L+'" y="16" class="gt">'+co.uLabel+'</text>';
+    s+=grid(y1,ymax1,0,function(v){return v?uf(co,+v.toFixed(0)):'0'});
+    s+='<text x="'+L+'" y="'+(top+Hc+gap-18)+'" class="gt">'+co.vLabel+'</text>';
+    s+=grid(y2,ymax2,0,function(v){return v?money(v):'0'});
+    // release lines
+    co.rel.forEach(function(r,i){var xx=x(t(r[0]));s+='<line x1="'+xx+'" x2="'+xx+'" y1="'+top+'" y2="'+(top+Hc*2+gap)+'" class="gr"/><circle cx="'+xx+'" cy="'+(top+Hc*2+gap+12)+'" r="5" class="grd"/><rect x="'+(xx-10)+'" y="'+top+'" width="20" height="'+(Hc*2+gap+24)+'" class="hit" data-rel="'+i+'"/>'});
+    // series
+    function series(arr,yf,cls,base){var pts=arr.map(function(d){return [x(t(d[0])),yf(d[1])]}); var line=pts.map(function(p,i){return (i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}).join(' ');
+      var area=line+' L'+pts[pts.length-1][0].toFixed(1)+' '+base+' L'+pts[0][0].toFixed(1)+' '+base+' Z';
+      return '<path d="'+area+'" class="'+cls+'-a"/><path d="'+line+'" class="'+cls+'-l"/>'+pts.map(function(p,i){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(i===pts.length-1?5:3.5)+'" class="'+cls+'-d"/>'}).join('')}
+    s+=series(co.users,y1,'su',top+Hc); s+=series(co.val,y2,'sv',top+Hc*2+gap);
+    // end labels
+    var lu=co.users[co.users.length-1], lv=co.val[co.val.length-1];
+    s+='<text x="'+(x(t(lu[0]))-8)+'" y="'+(y1(lu[1])-10)+'" class="ge">'+uf(co,lu[1])+'</text>';
+    s+='<text x="'+(x(t(lv[0]))-8)+'" y="'+(y2(lv[1])-10)+'" class="ge">'+money(lv[1])+'</text>';
+    // x axis years
+    for(var yr=2023;yr<=2026;yr++){var xx=x(Date.UTC(yr,0,1));s+='<text x="'+xx+'" y="'+(H-10)+'" class="gx">'+yr+'</text><line x1="'+xx+'" x2="'+xx+'" y1="'+(top+Hc*2+gap+20)+'" y2="'+(top+Hc*2+gap+26)+'" class="gtick"/>'}
+    // hover points
+    co.users.forEach(function(d,i){s+='<circle cx="'+x(t(d[0]))+'" cy="'+y1(d[1])+'" r="14" class="hit" data-u="'+i+'"/>'});
+    co.val.forEach(function(d,i){s+='<circle cx="'+x(t(d[0]))+'" cy="'+y2(d[1])+'" r="14" class="hit" data-v="'+i+'"/>'});
+    s+='</svg>';
+    el.innerHTML=s;
+    [].forEach.call(el.querySelectorAll('.hit'),function(h){
+      function showTip(e){var html='';
+        if(h.dataset.rel!=null){var r=co.rel[+h.dataset.rel];html='<b>'+r[1]+'</b><span>New model · '+lab(r[0])+'</span>'}
+        else if(h.dataset.u!=null){var d=co.users[+h.dataset.u];html='<b>'+uf(co,d[1])+'</b><span>'+co.uLabel+' · '+lab(d[0])+'</span>'}
+        else {var d2=co.val[+h.dataset.v];html='<b>'+money(d2[1])+'</b><span>'+co.vLabel+' · '+lab(d2[0])+'</span>'}
+        tip.innerHTML=html; tip.hidden=false; var b=el.parentElement.getBoundingClientRect(), cx=(e.touches?e.touches[0].clientX:e.clientX)-b.left, cy=(e.touches?e.touches[0].clientY:e.clientY)-b.top;
+        tip.style.left=Math.min(Math.max(cx-80,0),b.width-170)+'px'; tip.style.top=Math.max(cy-70,0)+'px'; if(h.dataset.rel!=null) h.previousElementSibling.previousElementSibling.classList.add('on'); }
+      function hideTip(){tip.hidden=true; [].forEach.call(el.querySelectorAll('.gr.on'),function(x){x.classList.remove('on')})}
+      h.addEventListener('mouseenter',showTip); h.addEventListener('mousemove',showTip); h.addEventListener('mouseleave',hideTip); h.addEventListener('touchstart',showTip,{passive:true});
+    });
+    // stats
+    var u0=co.users[0], v0=co.val[0];
+    function mult(a,b){var m=b/a;return (m>=10?Math.round(m):m.toFixed(1))+'×'}
+    document.getElementById('g-stats').innerHTML=
+      '<div><small>'+co.uLabel+'</small><b>'+uf(co,u0[1])+' → '+uf(co,lu[1])+'</b><em>'+mult(u0[1],lu[1])+' since '+lab(u0[0])+'</em></div>'+
+      '<div><small>'+co.vLabel+'</small><b>'+money(v0[1])+' → '+money(lv[1])+'</b><em>'+mult(v0[1],lv[1])+' since '+lab(v0[0])+'</em></div>'+
+      '<div><small>New models released</small><b>'+co.rel.length+'</b><em>since '+lab(co.rel[0][0])+'</em></div>';
+    document.getElementById('g-ulab').textContent=co.uLabel; document.getElementById('g-vlab').textContent=co.vLabel;
+    document.getElementById('g-note').textContent=co.note;
+    var src=co.users.map(function(d){return [co.uLabel+', '+lab(d[0])+': '+uf(co,d[1]),d[2]]}).concat(co.val.map(function(d){return [co.vLabel+', '+lab(d[0])+': '+money(d[1]),d[2]]}));
+    document.getElementById('g-srclist').innerHTML=src.map(function(s){return '<li>'+s[0]+' · <a href="'+s[1]+'" target="_blank" rel="noopener">source</a></li>'}).join('');
+  }
+  [].forEach.call(document.querySelectorAll('.g-tabs button'),function(b){b.addEventListener('click',function(){cur=b.dataset.co;[].forEach.call(document.querySelectorAll('.g-tabs button'),function(x){x.setAttribute('aria-selected',x===b?'true':'false')});render()})});
+  var rt; window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(render,120)});
+  render();
 })();
 
 </script>
