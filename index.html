@@ -651,8 +651,23 @@ h2{font-size:clamp(28px,4.4vw,42px)}
 .upd-form{display:flex;flex-wrap:wrap;gap:8px}
 .upd-form input{flex:1;min-width:180px;padding:12px;border:1px solid var(--rule);border-radius:6px;font:inherit}
 .ex-wrap .profile{max-width:440px}
+
+.stand{padding:0 0 40px}
+.stand-in{display:grid;gap:14px;padding:22px;border:1px solid var(--rule);border-left:3px solid var(--plum);border-radius:8px;background:var(--paper)}
+.stand-in b{font-family:var(--serif);font-size:clamp(20px,2.6vw,24px);font-weight:600}
+.stand-in p{color:var(--muted);margin-top:4px}
+@media(min-width:900px){.stand-in{grid-template-columns:1.1fr 1fr;align-items:center}}
+
+.share-sec{padding:0 0 56px}
+.share-band{padding:26px;border-radius:10px;background:var(--plum);color:#fff;display:grid;gap:12px}
+.share-band .eyebrow{color:#D9CCFF}.share-band h2{color:#fff;margin:0}.share-band p{color:rgba(255,255,255,.88);max-width:680px}
+.share-msg{border-left:3px solid #D9CCFF;padding:8px 0 8px 14px;font-size:15px;color:#fff;font-style:italic;max-width:720px}
+.share-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.share-row span{font-size:14px;color:var(--muted)}
+.share-row a,.share-row button{font:600 14px 'Space Grotesk',sans-serif;padding:9px 14px;border-radius:6px;border:1.5px solid var(--plum);background:var(--paper);color:var(--plum);text-decoration:none;cursor:pointer}
+.share-row.big a,.share-row.big button{background:#fff;border-color:#fff;color:var(--plum);padding:11px 16px;font-size:15px}
 </style>
-<link rel="stylesheet" href="/movement/assets/site-chrome.css?v=11">
+<link rel="stylesheet" href="/movement/assets/site-chrome.css?v=14">
 <link rel="icon" href="/movement/assets/favicon.png">
 </head>
 <body>
@@ -661,9 +676,9 @@ h2{font-size:clamp(28px,4.4vw,42px)}
   <div class="wrap">
     <a class="snav-logo" href="/" aria-label="Unveiled home"><img src="/movement/assets/wordmark-dark.png" alt="Unveiled" width="120" height="23"></a>
     <nav class="snav-links" aria-label="Main"><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/updates/">Research & Updates</a><a href="/people/">People</a><a href="/support/">Support</a></nav>
-    <a class="btn snav-cta" href="/register/">Register your contribution</a>
+    <a class="btn snav-cta" href="/register/#start">Register your contribution</a>
     <details class="snav-m"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
-      <nav class="snav-mp" aria-label="Mobile"><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/updates/">Research & Updates</a><a href="/people/">People</a><a href="/support/">Support</a><a class="btn" href="/register/">Register your contribution</a></nav>
+      <nav class="snav-mp" aria-label="Mobile"><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/updates/">Research & Updates</a><a href="/people/">People</a><a href="/support/">Support</a><a class="btn" href="/register/#start">Register your contribution</a></nav>
     </details>
   </div>
 </header>
@@ -678,7 +693,7 @@ h2{font-size:clamp(28px,4.4vw,42px)}
       <h1>AI prosperity should reach the people <span class="grad-text">who built it.</span></h1>
       <p class="lead">The economic gains of artificial intelligence are among the largest in history. We believe they should reach society broadly, starting with the people whose knowledge, corrections and experience taught AI what it knows.</p>
       <p class="lead lead2">Unveiled is an independent initiative documenting those contributors and organizing to win them a share.</p>
-      <div class="actions inst-actions"><a class="btn btn-xl" href="/register/">Register your contribution</a><a class="txtlink" href="/mission/">Read our mission →</a></div>
+      <div class="actions inst-actions"><a class="btn btn-xl" href="/register/#start">Register your contribution</a><a class="txtlink" href="/mission/">Read our mission →</a></div>
     </div>
     <div class="vwrap">
       <div class="video">
@@ -689,6 +704,14 @@ h2{font-size:clamp(28px,4.4vw,42px)}
   </div>
 </section>
 
+<!-- STAND WITH US -->
+<section class="stand">
+  <div class="wrap"><div class="stand-in">
+    <div><b>Believe AI prosperity should be shared? Stand with us.</b><p>Receive founding updates, research findings and opportunities to participate. Document your AI experience whenever you're ready.</p></div>
+    <div><form class="join-form" data-source="home-top"><input type="email" placeholder="you@example.com" aria-label="Email" required><button class="btn" type="submit">Join the movement</button></form><p class="join-msg" aria-live="polite"></p></div>
+  </div></div>
+</section>
+
 <!-- 2. FIRST INITIATIVE -->
 <section class="inst-sec" id="registry-intro">
   <div class="wrap two-col">
@@ -697,7 +720,7 @@ h2{font-size:clamp(28px,4.4vw,42px)}
       <h2>You put in the hours. We believe you deserve a share.</h2>
       <p class="lead">The late nights. The repeated corrections. The expertise you kept explaining. You invested more than a subscription fee. The Contributor Registry puts that effort on record, in your name, and adds you to the people we represent.</p>
       <div class="notice"><b>Founding enrollment: the first 1,000 registrations are free.</b><span>Your first AI platform (ChatGPT, Claude, Gemini or Grok) and your registration cost nothing. Add other platforms anytime for a one-time $10 processing fee.</span><span class="f-count" hidden></span></div>
-      <div class="actions"><a class="btn" href="/register/">Register your contribution</a></div>
+      <div class="actions"><a class="btn" href="/register/#start">Register your contribution</a></div>
       <p class="cta-promise">About 10 minutes · No password · No payment required</p>
     </div>
     <div class="ex-wrap"><div class="card profile" aria-label="Example contribution report">
@@ -729,6 +752,18 @@ h2{font-size:clamp(28px,4.4vw,42px)}
       <li><span class="pill goal">Next</span><h3>Organize</h3><p>Thousands of records become one voice that is hard to ignore.</p></li>
       <li><span class="pill goal">Goal</span><h3>Pursue funding</h3><p>We take those findings to partners, funders and decision makers to build a real contributor reward program.</p></li>
     </ol>
+    <div class="prio">
+      <span class="eyebrow">Current priority</span>
+      <h3>Our first goal: 1,000 documented contributors.</h3>
+      <p>We're building our first picture of the expertise and effort people bring to AI. <span class="f-count" hidden></span></p>
+      <ul>
+        <li><em class="now">Now</em><span>Founding enrollment: the first 1,000 contributor records</span></li>
+        <li><em>Planned</em><span>Our first contributor findings brief</span></li>
+        <li><em>Planned</em><span>A public budget update: what support paid for</span></li>
+        <li><em>Planned</em><span>A partner briefing built on the findings</span></li>
+      </ul>
+      <a class="btn" href="/register/#start" style="justify-self:start">Become a founding contributor</a>
+    </div>
   </div>
 </section>
 
@@ -738,6 +773,7 @@ h2{font-size:clamp(28px,4.4vw,42px)}
     <span class="eyebrow">Why participation matters</span>
     <h2>AI didn't get smart in a lab. It got smart with us.</h2>
     <p class="lead wide">Before November 2022, AI learned from text in research labs. Then it met the public. Within a year, 100 million people a week were asking it questions, correcting it and explaining how their work really gets done. By 2026, more than a billion. In the same years, OpenAI's value went from $29 billion to $852 billion. The people who did the teaching got a monthly bill.</p>
+    <div class="share-row"><span>Share this:</span><button type="button" data-share="OpenAI's value went up 29 times in three years. The people who taught AI got a monthly bill. Unveiled is organizing to change that." data-url="https://unveiled.pro/" data-where="home-29x">Share</button><a data-wa="OpenAI's value went up 29 times in three years. The people who taught AI got a monthly bill. https://unveiled.pro/" target="_blank" rel="noopener">WhatsApp</a><a data-x="OpenAI's value went up 29 times in three years. The people who taught AI got a monthly bill. https://unveiled.pro/" target="_blank" rel="noopener">X</a></div>
     <details class="g-data" id="g-data"><summary>See the data, with sources <small>Users, valuations and model releases</small></summary>
 <section id="story" class="story">
   <div class="wrap story-head">
@@ -762,7 +798,7 @@ h2{font-size:clamp(28px,4.4vw,42px)}
       <div class="sstep" data-s="4"><span class="sdate">2026</span><p><b>More than 1 billion people.</b> The biggest human experiment in history, and most of us never knew we were in it.</p></div>
       <div class="sstep" data-s="5"><span class="sdate">Meanwhile</span><p>OpenAI went from <b>$29 billion to $852 billion.</b> That's 29 times more, in three years.</p></div>
       <div class="sstep" data-s="6"><span class="sdate">Everywhere</span><p>Same story at the others. <b>Anthropic: $4.1 billion to $1.5 trillion.</b> <b>Alphabet: $1.27 trillion to $4.8 trillion</b> as Gemini passed 1 billion users.</p></div>
-      <div class="sstep last" data-s="7"><span class="sdate">And you?</span><p><b>You're one of those dots.</b> Their value went up 29 times. Your share is still zero. Let's change that, starting with proof of what you gave.</p><a class="btn" href="#submit">Make my contribution count</a></div>
+      <div class="sstep last" data-s="7"><span class="sdate">And you?</span><p><b>You're one of those dots.</b> Their value went up 29 times. Your share is still zero. Let's change that, starting with proof of what you gave.</p><a class="btn" href="/register/#start">Register your contribution</a></div>
     </div>
   </div>
 </section>
@@ -821,17 +857,27 @@ h2{font-size:clamp(28px,4.4vw,42px)}
   </div>
 </section>
 
+<section class="pg-sec share-sec">
+  <div class="wrap"><div class="share-band">
+    <span class="eyebrow">Spread the word</span>
+    <h2>Know someone who puts serious hours into AI?</h2>
+    <p>Send them Unveiled. Their hours deserve a record too, and every new contributor makes our collective call for compensation louder.</p>
+    <blockquote class="share-msg">You've put serious hours into AI. Unveiled is putting contributors like us on record and organizing to pursue a share of the value we helped create. Your first platform is free during founding enrollment: https://unveiled.pro/register/</blockquote>
+    <div class="share-row big"><button type="button" data-share="You've put serious hours into AI. Unveiled is putting contributors like us on record and organizing to pursue a share of the value we helped create. Your first platform is free during founding enrollment:" data-url="https://unveiled.pro/register/" data-where="share-band">Share</button><a data-wa="You've put serious hours into AI. Unveiled is putting contributors like us on record and organizing to pursue a share of the value we helped create. Your first platform is free during founding enrollment: https://unveiled.pro/register/" target="_blank" rel="noopener">WhatsApp</a><a data-sms="You've put serious hours into AI. Unveiled is putting contributors like us on record and organizing to pursue a share of the value we helped create. Your first platform is free during founding enrollment: https://unveiled.pro/register/">Text message</a><a data-mail="You've put serious hours into AI. Unveiled is putting contributors like us on record and organizing to pursue a share of the value we helped create. Your first platform is free during founding enrollment: https://unveiled.pro/register/">Email</a><button type="button" data-copy="You've put serious hours into AI. Unveiled is putting contributors like us on record and organizing to pursue a share of the value we helped create. Your first platform is free during founding enrollment: https://unveiled.pro/register/">Copy message</button></div>
+  </div></div>
+</section>
+
 <!-- 7. PARTICIPATE -->
 <section class="inst-sec rule-top" id="participate">
   <div class="wrap">
     <span class="eyebrow">Participate</span>
     <h2>Three ways to stand with us.</h2>
     <div class="part3">
-      <div><h3>Register your contribution</h3><p>Put your AI experience on record. Free during founding enrollment.</p><a class="btn" href="/register/">Register your contribution</a></div>
+      <div><h3>Register your contribution</h3><p>Put your AI experience on record. Free during founding enrollment.</p><a class="btn" href="/register/#start">Register your contribution</a></div>
       <div><h3>Support the initiative</h3><p>A one-time or monthly contribution funds the registry, research and outreach.</p><a class="btn btn-quiet" href="/support/">Support the initiative</a></div>
-      <div><h3>Get updates</h3><p>Not ready to register? Hear about our progress.</p>
-        <form class="upd-form" id="upd-form"><input type="email" id="upd-email" placeholder="you@example.com" required aria-label="Email"><button class="btn btn-quiet" type="submit">Keep me informed</button></form>
-        <p class="note" id="upd-msg" aria-live="polite"></p></div>
+      <div><h3>Join the movement</h3><p>Not ready to register? Get founding updates, findings and ways to take part.</p>
+        <form class="join-form" data-source="home-participate"><input type="email" placeholder="you@example.com" required aria-label="Email"><button class="btn btn-quiet" type="submit">Join the movement</button></form>
+        <p class="join-msg" aria-live="polite"></p></div>
     </div>
   </div>
 </section>
@@ -840,24 +886,29 @@ h2{font-size:clamp(28px,4.4vw,42px)}
 
 <div class="mcta" id="mcta" aria-hidden="true">
   <small>Free founding registration.</small>
-  <a class="btn" href="/register/" tabindex="-1">Register</a>
+  <a class="btn" href="/register/#start" tabindex="-1">Register</a>
 </div>
 
 <footer class="sfoot">
   <div class="wrap">
+    <div class="sfoot-join">
+      <div><b>Believe AI prosperity should be shared? Stand with us.</b><p>Get founding updates, research findings and ways to take part. Document your AI experience whenever you're ready.</p></div>
+      <div><form class="join-form" data-source="footer"><input type="email" placeholder="you@example.com" aria-label="Email" required><button class="btn" type="submit">Join the movement</button></form><p class="join-msg" aria-live="polite"></p></div>
+    </div>
     <div class="sfoot-grid">
       <div class="sfoot-brand">
         <img src="/movement/assets/wordmark-light.png" alt="Unveiled" width="130" height="25">
         <p><b style="color:#fff">Independent Initiative for Shared AI Prosperity.</b> Documenting human contributions. Organizing a collective voice. Pursuing broader participation in AI's economic gains.</p>
-        <a class="btn" href="/register/">Register your contribution</a>
+        <a class="btn" href="/register/#start">Register your contribution</a>
       </div>
       <div><h4>Explore</h4><a href="/">Home</a><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/updates/">Research & Updates</a><a href="/people/">People</a></div>
-      <div><h4>Participate</h4><a href="/register/">Register your contribution</a><a href="/support/">Support the initiative</a><a href="/contact/">Contact us</a><a href="/registry/#faq">FAQ</a></div>
+      <div><h4>Participate</h4><a href="/register/#start">Register your contribution</a><a href="/support/">Support the initiative</a><a href="/contact/">Contact us</a><a href="/registry/#faq">FAQ</a></div>
       <div><h4>Legal</h4><a href="/legal/terms/">Terms of use</a><a href="/legal/privacy/">Registry privacy policy</a><p class="sfoot-mail">hello@unveiled.pro</p></div>
     </div>
     <p class="sfoot-fine">Unveiled is independent and not affiliated with OpenAI, Anthropic, Google or any AI company. The Unveiled Contributor Registry is operated by Unveiled. No compensation fund or payout program exists today; we are organizing to pursue one. &copy; 2026 Unveiled.</p>
   </div>
 </footer>
+<script src="/movement/assets/uv-common.js?v=12b" defer></script>
 
 
 
@@ -1025,12 +1076,6 @@ document.getElementById("g-more").addEventListener("toggle",function(){window.di
   if(hv&&snd){ snd.addEventListener('click',function(){ if(hv.muted){hv.muted=false;hv.currentTime=0;hv.loop=false;hv.play();snd.textContent='🔇 Mute'} else {hv.muted=true;snd.textContent='🔊 Watch with sound'} });
     hv.addEventListener('ended',function(){hv.muted=true;hv.loop=true;hv.play();snd.textContent='🔊 Watch with sound'});
     if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){hv.removeAttribute('autoplay');hv.pause()} }
-  var K='sb_publishable_BYxqF1ViwTrfaI4RGhciVw_kgbt-pSA', SB='https://eosvftmiwndmctrqprtz.supabase.co/rest/v1/', H={'Content-Type':'application/json',apikey:K,Authorization:'Bearer '+K,Prefer:'return=minimal'};
-  var f=document.getElementById('upd-form');
-  if(f) f.addEventListener('submit',function(e){ e.preventDefault(); var em=document.getElementById('upd-email').value.trim(), m=document.getElementById('upd-msg');
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){m.textContent='Please enter a valid email.';return}
-    m.textContent='Saving…'; fetch(SB+'participants',{method:'POST',headers:H,body:JSON.stringify({email:em,updates_opt_in:true,source:'home-updates'})}).then(function(r){ m.textContent=(r.ok||r.status===409)?'Thank you. You\'re on the list.':'Something went wrong. Please try again.' },function(){m.textContent='Connection problem. Please try again.'}) });
-  fetch(SB+'rpc/founding_registrations_count',{method:'POST',headers:{'Content-Type':'application/json',apikey:K,Authorization:'Bearer '+K},body:'{}'}).then(function(r){return r.json()}).then(function(n){ n=+n; if(n>=25){ [].forEach.call(document.querySelectorAll('.f-count'),function(el){el.textContent=n.toLocaleString('en-US')+' of 1,000 founding registrations completed';el.hidden=false}) } }).catch(function(){});
 })();
 </script>
 </body>
