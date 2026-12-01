@@ -464,7 +464,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
 @media(max-width:859px){.nav .wrap{height:54px}.nav img{height:19px}.nav .btn{display:none}.hero{padding:30px 0 56px}.hero h1{margin:12px 0 14px}}
 .home-back{padding:0 0 70px}.home-back .inner{display:grid;gap:16px;padding:28px;border-radius:22px;background:var(--paper);border:1px solid var(--border)}.home-back .inner p{color:var(--muted)}@media(min-width:860px){.home-back .inner{grid-template-columns:1fr auto;align-items:center}}
 </style>
-<link rel="stylesheet" href="/movement/assets/site-chrome.css?v=5">
+<link rel="stylesheet" href="/movement/assets/site-chrome.css?v=6">
 <link rel="icon" href="/movement/assets/favicon.png">
 </head>
 <body>
@@ -1224,7 +1224,19 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
   sl.addEventListener('input',function(){err.textContent='';setAmt(+sl.value,'slider')});
   chips.forEach(function(c){c.addEventListener('click',function(){err.textContent='';setAmt(+c.dataset.v,'chip')})});
   cust.addEventListener('input',function(){var v=parseFloat(cust.value.replace(/[^0-9.]/g,''));if(isNaN(v)){err.textContent='';return}if(v<MIN){err.textContent='The minimum founding contribution is $10.';return}err.textContent='';setAmt(Math.round(v*100)/100,'custom')});
-  $('paybtn').addEventListener('click',function(){ $('form-msg').textContent='Secure payment opens with the founding pilot. Your report and choices are saved on this device, so nothing is lost.' });
+  /* Square checkout links (UNVEILED location). REG_ENDPOINT: set to the registry insert URL once the database is approved. */
+  var SQ='https://square.link/u/', PAY={10:SQ+'W1mi8pgS',25:SQ+'5VqjXTvd',50:SQ+'zeQl4faD',100:SQ+'SGY2HCkY',custom:SQ+'Fp4mEqOe'}, REG_ENDPOINT=null, REG_KEY=null;
+  function recNo(){var c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',o='';for(var i=0;i<8;i++)o+=c[Math.floor(Math.random()*c.length)];return 'UVR-'+o}
+  $('paybtn').addEventListener('click',function(){
+    var v=S.amt||10; if(v<MIN){err.textContent='The minimum founding contribution is $10.';return}
+    var d=S.details, id=S.recNo||(S.recNo=recNo()); save();
+    var rec={record_no:id,name:d.name||null,email:d.email||null,job:d.job||null,country:d.country||null,amount:v,share_identifiable:!!$('share').checked,tools:S.tools,report:R||null,source:'unveiled.pro'};
+    try{localStorage.setItem('uv_pay',JSON.stringify({k:'register',id:id,a:v,t:Date.now()}));localStorage.setItem('uv_record_'+id,JSON.stringify(rec))}catch(e){}
+    var link=PAY[v]||PAY.custom, btn=this; btn.disabled=true;
+    $('form-msg').textContent=(PAY[v]?'Opening secure Square checkout…':'Opening secure Square checkout. Enter $'+v+' as your contribution.')+' Your record number is '+id+'.';
+    var go=function(){location.href=link};
+    if(REG_ENDPOINT){ try{fetch(REG_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',apikey:REG_KEY,Authorization:'Bearer '+REG_KEY,Prefer:'return=minimal'},body:JSON.stringify(rec),keepalive:true}).then(go,go)}catch(e){go()} setTimeout(go,2500) } else go();
+  });
 
   // ---------- restore ----------
   load();
