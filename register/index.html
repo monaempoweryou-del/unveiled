@@ -616,8 +616,35 @@ h2{font-size:clamp(28px,4.4vw,42px)}
 .quiet-ask{font-size:15px;color:var(--muted)}.quiet-ask a{color:var(--plum);font-weight:600}
 .inv-btns{display:flex;flex-wrap:wrap;gap:10px}
 .invite textarea{width:100%;font:inherit;font-size:14px;padding:10px;border:1px solid var(--rule);border-radius:6px}
+
+/* v12b */
+label[for="q-rate"],#q-rate{display:none!important}
+.modes{display:grid;gap:10px;margin:14px 0 6px}
+@media(min-width:640px){.modes{grid-template-columns:1fr 1fr}}
+.mode{display:grid;gap:4px;text-align:left;padding:18px;border:1.5px solid var(--rule);border-radius:8px;background:var(--paper);cursor:pointer;font:inherit;color:var(--text)}
+.mode b{font-family:var(--serif);font-size:21px;font-weight:600}
+.mode span{color:var(--muted);font-size:14px}
+.mode[aria-pressed="true"]{border-color:var(--plum);background:#F6F2FC;box-shadow:0 0 0 3px rgba(61,31,122,.12)}
+#quick-panel .qq{margin-top:14px}
+.prev-est{margin:12px 0;padding:14px 16px;border-color:var(--plum);display:grid;gap:10px}
+.pe-btns{display:flex;gap:8px;flex-wrap:wrap}
+.ready{margin:22px 0 10px;padding:22px;display:grid;gap:10px;border:1.5px solid var(--plum);background:#F6F2FC}
+.ready h3{font-family:var(--serif);font-size:clamp(23px,3.2vw,30px);font-weight:600}
+.ready .btn{justify-self:start}
+.dontstop{margin:8px 0 6px;padding:18px;display:grid;gap:10px;border:1px solid var(--rule);border-radius:8px;background:var(--paper)}
+.dontstop>b{font-size:16px}
+.post-sup{margin-top:6px;padding:20px;display:grid;gap:10px;border:1.5px solid var(--plum);background:#F6F2FC}
+.post-sup>b{font-family:var(--serif);font-size:22px;font-weight:600}
+.post-sup .btn{justify-self:start}
+.ps-amts a.chip{text-decoration:none;display:inline-flex;align-items:center}
+.rate-pick{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.rate-pick .chip{min-height:44px}
+.rate-pick .other-chip input{width:80px}
+.bigval small{color:var(--plum)!important}
+.fd small.src{display:block;font-size:12px;color:var(--muted)}
+.fb-help{white-space:nowrap}@media(max-width:520px){.fb-saved{display:none}}
 </style>
-<link rel="stylesheet" href="/movement/assets/site-chrome.css?v=11">
+<link rel="stylesheet" href="/movement/assets/site-chrome.css?v=14">
 <link rel="icon" href="/movement/assets/favicon.png">
 </head>
 <body>
@@ -625,9 +652,9 @@ h2{font-size:clamp(28px,4.4vw,42px)}
   <div class="wrap">
     <a class="snav-logo" href="/" aria-label="Unveiled home"><img src="/movement/assets/wordmark-dark.png" alt="Unveiled" width="120" height="23"></a>
     <nav class="snav-links" aria-label="Main"><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/updates/">Research & Updates</a><a href="/people/">People</a><a href="/support/">Support</a></nav>
-    <a class="btn snav-cta" href="/register/">Register your contribution</a>
+    <a class="btn snav-cta" href="/register/#start">Register your contribution</a>
     <details class="snav-m"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
-      <nav class="snav-mp" aria-label="Mobile"><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/updates/">Research & Updates</a><a href="/people/">People</a><a href="/support/">Support</a><a class="btn" href="/register/">Register your contribution</a></nav>
+      <nav class="snav-mp" aria-label="Mobile"><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/updates/">Research & Updates</a><a href="/people/">People</a><a href="/support/">Support</a><a class="btn" href="/register/#start">Register your contribution</a></nav>
     </details>
   </div>
 </header>
@@ -679,7 +706,7 @@ h2{font-size:clamp(28px,4.4vw,42px)}
 
       <!-- 1 IDENTIFY -->
       <div class="step" data-step="1">
-        <h3>Where did you put your expertise to work?</h3>
+        <h3 id="s1-h">Where did you put your expertise to work?</h3>
         <p class="hint">Choose the AI tool you've used most. Your first platform is free during founding enrollment.</p>
         <div class="tools four" id="tools" role="radiogroup" aria-label="AI tool">
           <label class="tool"><input type="radio" name="tool" value="chatgpt"><img src="/movement/assets/ai-logos/openai.svg" alt="" width="30" height="30"><span>ChatGPT<small>OpenAI</small></span></label>
@@ -699,10 +726,14 @@ h2{font-size:clamp(28px,4.4vw,42px)}
       <!-- 2 DOCUMENT -->
       <div class="step" data-step="2" hidden>
         <h3 id="collect-h">Let's bring your experience into view.</h3>
-        <p class="hint">Three quick actions. Each one is checked off as you go.</p>
-        <div id="collect"></div>
-        <details class="qq-alt" id="qq-alt">
-          <summary>Prefer to answer a few questions instead?</summary>
+        <p class="hint">Choose how you want to build your record. Both count, and you can add detail later.</p>
+        <div class="modes" role="radiogroup" aria-label="How to build your record">
+          <button type="button" class="mode" data-mode="quick" aria-pressed="false"><b>Quick record</b><span>About 1 minute · answer three questions</span></button>
+          <button type="button" class="mode" data-mode="detail" aria-pressed="false"><b>Detailed record</b><span>About 3 minutes · let your AI summarize your history</span></button>
+        </div>
+        <div class="prev-est card" id="prev-est" hidden><p>We have a previous estimate saved on this device. Use it for this report?</p><div class="pe-btns"><button type="button" class="ghostbtn" id="pe-yes">Use it</button><button type="button" class="ghostbtn" id="pe-no">Start fresh</button></div></div>
+        <div id="detail-panel" hidden><div id="collect"></div></div>
+        <div id="quick-panel" hidden>
           <div id="qq-slot1"><div class="qq" id="qq">
           <h4>Quick questions</h4>
           <p class="hint" style="margin:4px 0 14px">Add your own view of how you use AI. It fills any gaps your tools can't see, and it's marked as self-reported in your report.</p>
@@ -736,7 +767,7 @@ h2{font-size:clamp(28px,4.4vw,42px)}
           </div>
         </div>
 </div>
-        </details>
+        </div>
         <p class="err" id="e2" aria-live="polite"></p>
         <div class="nav-row"><button type="button" class="back" data-next="1">Back</button><button type="button" class="btn" data-next="3">Build my contribution profile</button></div>
       </div>
@@ -750,15 +781,18 @@ h2{font-size:clamp(28px,4.4vw,42px)}
         <div id="reveal" hidden>
           <div id="myreport"></div>
 
-          <div class="dontstop card" id="dontstop">
-            <span class="eyebrow">Don't stop here</span>
-            <h3>Your record isn't on file yet, and it covers only <span id="ds-tool">one platform</span>.</h3>
-            <p>Most people work across more than one AI. Add every platform you've used so your full contribution is counted, then register it. Once it's registered, you're not on your own: your record is part of our collective call for compensation.</p>
+          <div class="ready card" id="ready">
+            <span class="eyebrow">Your first contribution profile is ready</span>
+            <h3>Review it and register free.</h3>
+            <p>Once it's registered, you're not on your own: your record is counted among the contributors Unveiled represents and carried into our collective call for compensation. You can add other platforms whenever you choose.</p>
+            <button type="button" class="btn" data-next="4">Review and register free</button>
+          </div>
+
+          <div class="dontstop" id="dontstop">
+            <b>Make it complete: add your other platforms</b>
+            <p class="mt-note">Most people work across more than one AI. Each added platform is a one-time $10 processing fee: instructions for that platform, analysis, merging into your profile and duplicate review. It broadens your record; it doesn't by itself change your score or establish compensation eligibility.</p>
             <div class="mt-list" id="mt-list"></div>
-            <p class="mt-note">Each added platform is a one-time $10 processing fee: platform instructions, analysis, merging into your profile, duplicate review and an updated profile. It broadens your record; it doesn't by itself change your score or establish compensation eligibility.</p>
-            <div class="mt-actions">
-              <button type="button" class="btn btn-quiet" id="addtools" disabled>Choose platforms to add</button>
-            </div>
+            <div class="mt-actions"><button type="button" class="btn btn-quiet" id="addtools" disabled>Choose platforms to add</button></div>
             <p class="note" id="mt-msg" aria-live="polite"></p>
           </div>
 
@@ -774,9 +808,8 @@ h2{font-size:clamp(28px,4.4vw,42px)}
             <button type="button" class="ghostbtn" id="rebuild">Update my profile</button>
           </details>
 
-          <label class="perm"><input type="checkbox" id="f-true"> I confirm this history came from my own AI accounts and I reviewed it.</label>
           <p class="err" id="e3" aria-live="polite"></p>
-          <div class="report-actions"><button type="button" class="ghostbtn" id="dl">Download my report</button><button type="button" class="btn" data-next="4">Review and register my record</button></div>
+          <div class="report-actions"><button type="button" class="ghostbtn" id="dl">Download my report</button></div>
         </div>
       </div>
 
@@ -800,6 +833,7 @@ h2{font-size:clamp(28px,4.4vw,42px)}
           <button type="button" class="btn sup-pay" id="paybtn" hidden>Contribute $10 and register</button>
         </details>
 
+        <label class="perm"><input type="checkbox" id="f-true"> I confirm this history came from my own AI accounts and I reviewed it.</label>
         <label class="perm"><input type="checkbox" id="share"> Optional: allow Unveiled to share my identifiable record with partners. Without this, only aggregated, anonymous findings are shared.</label>
         <div class="free-sub">
           <button type="button" class="btn btn-free" id="freebtn">Register for free</button>
@@ -824,12 +858,23 @@ h2{font-size:clamp(28px,4.4vw,42px)}
           </dl>
           <div class="next-box"><b>What happens next?</b><p>Access your report anytime, add further platforms when you're ready, and receive updates about the initiative's progress and any future funded opportunities.</p><p><b>There's nothing else you need to submit today.</b></p></div>
           <div class="report-actions" style="justify-content:flex-start"><button type="button" class="ghostbtn" id="dl2">Download my report</button><button type="button" class="ghostbtn" id="addmore">Add another platform</button></div>
-          <p class="quiet-ask" id="quiet-ask">Want to help us reach the next contributor? <a href="/support/">Support the initiative</a></p>
+          <div class="post-sup card" id="post-sup">
+            <b>Your record is in. Now help it carry weight.</b>
+            <p>Records don't move companies on their own; funding the work does. We have no other funder, by design. If you can, support the initiative. Registering stays free either way.</p>
+            <div class="chipset ps-amts" role="group" aria-label="Support amount">
+              <button type="button" class="chip" data-v="10" aria-pressed="false">$10</button>
+              <button type="button" class="chip" data-v="25" aria-pressed="true">$25</button>
+              <button type="button" class="chip" data-v="50" aria-pressed="false">$50</button>
+              <button type="button" class="chip" data-v="100" aria-pressed="false">$100</button>
+              <a class="chip" href="/support/">Other or monthly</a>
+            </div>
+            <button type="button" class="btn" id="ps-go">Support with $25</button>
+          </div>
           <div class="invite card">
-            <b>You know someone whose AI experience deserves a record.</b>
-            <p>Invite a friend who spends hours creating, testing, correcting or building with AI.</p>
+            <b>Who do you know who puts serious time into AI?</b>
+            <p>Send them Unveiled. Their hours deserve a record too, and every contributor who joins makes our collective call for compensation louder.</p>
             <textarea id="inv-msg" rows="4"></textarea>
-            <div class="inv-btns"><button type="button" class="btn" id="inv-copy">Copy message</button><a class="ghostbtn" id="inv-wa" href="#" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="ghostbtn" id="inv-share" hidden>Share</button></div>
+            <div class="inv-btns"><button type="button" class="btn" id="inv-copy">Copy message</button><a class="ghostbtn" id="inv-wa" href="#" target="_blank" rel="noopener">WhatsApp</a><a class="ghostbtn" id="inv-sms" href="#">Text message</a><button type="button" class="ghostbtn" id="inv-share" hidden>Share</button></div>
           </div>
           <p class="note">To update, export or delete your record, email hello@unveiled.pro from the address you registered with.</p>
         </div>
@@ -842,14 +887,14 @@ h2{font-size:clamp(28px,4.4vw,42px)}
   <div class="wrap">
     <div class="center"><span class="eyebrow">Questions</span><h2>Straight answers.</h2></div>
     <div class="faq">
-      <details><summary>Is it really free?</summary><p>Yes. During the founding launch, your contribution report from one AI tool and your registration are free for the first 1,000 completed founding registrations. No payment is required. Founding members will never be charged later for that registration.</p></details>
-      <details><summary>What happens after the first 1,000?</summary><p>Registration will become paid once the founding allocation closes. The price hasn't been set yet, and it never applies to founding members.</p></details>
+      <details><summary>Is it really free?</summary><p>Yes. During founding enrollment, your contribution report from one AI tool and your registration are free for the first 1,000 completed founding registrations. No payment is required. Founding members will never be charged later for that registration.</p></details>
+      <details><summary>What happens after the first 1,000?</summary><p>Registration will become paid once the founding allocation closes. The price hasn't been set yet, and it never applies to founding contributors.</p></details>
       <details><summary>Can I add more AI tools?</summary><p>Yes. After your first report, you can add ChatGPT, Claude, Gemini or Grok activity for a one-time processing fee per tool. Each addition is analyzed, checked for duplicates and merged into your report. More tools broaden your record; they don't automatically raise your score or establish compensation eligibility.</p></details>
       <details><summary>What is the optional contribution for?</summary><p>It helps develop the reporting tools, maintain contributor records and organize outreach toward future funding. It's optional, it doesn't change your score or priority, and you can register free without it.</p></details>
       <details><summary>Will I get paid?</summary><p>Not yet, and we won't pretend otherwise. No compensation fund or payout program exists today, and we can't promise one. That's exactly what we're working to change. Every founding contributor on the record makes the case stronger.</p></details>
       <details><summary>Do I need an account?</summary><p>No password. We use your email to confirm your record and to let you update, export or delete it.</p></details>
       <details><summary>What happens to my data?</summary><p>We store only what you reviewed and approved. Data exports are analyzed in your browser. Identifiable records are never shared with external partners unless you opt in separately. You can export or delete your record anytime.</p></details>
-      <details><summary>How long does it take?</summary><p>About 15 minutes. Your report is created on the spot, and you can download it right away.</p></details>
+      <details><summary>How long does it take?</summary><p>About 10 minutes. Your report is created on the spot, and you can download it right away.</p></details>
     </div>
   </div>
 </section>
@@ -859,8 +904,8 @@ h2{font-size:clamp(28px,4.4vw,42px)}
     <div class="box">
       <h2>Your experience belongs in this conversation.</h2>
       <p class="lead">You brought the knowledge. You worked through the mistakes. You know what it took to make these tools useful. We believe contributors deserve a share in AI's success, and we're organizing to fight for it.</p>
-      <a class="btn" href="#submit">Make my contribution count</a>
-      <p class="fine">Free report + free founding registration · No payment required</p>
+      <a class="btn" href="#submit">Start my contribution record</a>
+      <p class="fine">Free during founding enrollment · No payment required</p>
     </div>
   </div>
 </section>
@@ -871,19 +916,24 @@ h2{font-size:clamp(28px,4.4vw,42px)}
 </div>
 <footer class="sfoot">
   <div class="wrap">
+    <div class="sfoot-join">
+      <div><b>Believe AI prosperity should be shared? Stand with us.</b><p>Get founding updates, research findings and ways to take part. Document your AI experience whenever you're ready.</p></div>
+      <div><form class="join-form" data-source="footer"><input type="email" placeholder="you@example.com" aria-label="Email" required><button class="btn" type="submit">Join the movement</button></form><p class="join-msg" aria-live="polite"></p></div>
+    </div>
     <div class="sfoot-grid">
       <div class="sfoot-brand">
         <img src="/movement/assets/wordmark-light.png" alt="Unveiled" width="130" height="25">
         <p><b style="color:#fff">Independent Initiative for Shared AI Prosperity.</b> Documenting human contributions. Organizing a collective voice. Pursuing broader participation in AI's economic gains.</p>
-        <a class="btn" href="/register/">Register your contribution</a>
+        <a class="btn" href="/register/#start">Register your contribution</a>
       </div>
       <div><h4>Explore</h4><a href="/">Home</a><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/updates/">Research & Updates</a><a href="/people/">People</a></div>
-      <div><h4>Participate</h4><a href="/register/">Register your contribution</a><a href="/support/">Support the initiative</a><a href="/contact/">Contact us</a><a href="/registry/#faq">FAQ</a></div>
+      <div><h4>Participate</h4><a href="/register/#start">Register your contribution</a><a href="/support/">Support the initiative</a><a href="/contact/">Contact us</a><a href="/registry/#faq">FAQ</a></div>
       <div><h4>Legal</h4><a href="/legal/terms/">Terms of use</a><a href="/legal/privacy/">Registry privacy policy</a><p class="sfoot-mail">hello@unveiled.pro</p></div>
     </div>
     <p class="sfoot-fine">Unveiled is independent and not affiliated with OpenAI, Anthropic, Google or any AI company. The Unveiled Contributor Registry is operated by Unveiled. No compensation fund or payout program exists today; we are organizing to pursue one. &copy; 2026 Unveiled.</p>
   </div>
 </footer>
+<script src="/movement/assets/uv-common.js?v=12b" defer></script>
 <script>
 (function(){
   var hv=document.getElementById('hv'), snd=document.getElementById('snd');
@@ -946,13 +996,13 @@ h2{font-size:clamp(28px,4.4vw,42px)}
   function show(n){
     [].forEach.call(document.querySelectorAll('#app .step'),function(el){el.hidden=+el.dataset.step!==n});
     [].forEach.call(document.querySelectorAll('#stepper li'),function(li){var s=+li.dataset.s;li.className=s===n?'on':(s<n||n===5?'done':'')});
-    var qq=$('qq'); if(qq){ (n===3?$('qq-slot2'):$('qq-slot1')).appendChild(qq) }
+    var qq=$('qq'); if(qq){ (n===3?$('qq-slot2'):$('quick-panel')).appendChild(qq) }
     $('resume').hidden=true;
   }
   function enterFlow(){ document.body.classList.add('in-flow') }
   function exitFlow(){ document.body.classList.remove('in-flow'); window.scrollTo({top:0}) }
   $('fb-exit').addEventListener('click',exitFlow);
-  function hasQ(){return !!(S.q.touched||S.q.tasks.length||S.q.fields||S.q.corr||S.q.built)}
+  function hasQ(){return !!(S.q.touched||(S.q.tasks&&S.q.tasks.length)||S.q.fields||S.q.corr||S.q.built)}
   function validEmail(e){return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e||'')}
   function valid(step){
     if(step===1){
@@ -964,10 +1014,12 @@ h2{font-size:clamp(28px,4.4vw,42px)}
     if(step===2){
       var anyExp=S.tools.some(function(t){return S.exp[t]&&S.exp[t].conversations>0});
       var anySum=S.tools.some(function(t){return knownCount(parse(S.paste[t]||''))>=3});
-      if(!anyExp && !anySum && !hasQ()){ $('e2').textContent='Paste your AI\'s answer, or answer the quick questions below.'; $('qq-alt').open=true; return false }
+      if(S.mode==='quick'){ S.q.touched=true; readQ(); save() }
+      if(!S.mode){ $('e2').textContent='Choose a quick or a detailed record.'; return false }
+      if(!anyExp && !anySum && !hasQ()){ $('e2').textContent=S.mode==='detail'?'Paste your AI\'s answer, or switch to the quick record.':'Answer the three questions.'; return false }
       $('e2').textContent=''; track('summary_submitted',{exp:anyExp,sum:anySum,q:hasQ()});
     }
-    if(step===3){ if(!$('f-true').checked){$('e3').textContent='Please confirm the history came from your own AI accounts.';return false} $('e3').textContent=''; readDetails(); track('review') }
+    if(step===3){ readDetails(); track('review') }
     return true;
   }
   [].forEach.call(document.querySelectorAll('#app [data-next]'),function(b){b.addEventListener('click',function(){go(+b.dataset.next)})});
@@ -980,6 +1032,13 @@ h2{font-size:clamp(28px,4.4vw,42px)}
       .then(function(r){ if(r.ok||r.status===409){ S.joined=key; save() } }).catch(function(){});
     track('identify');
   }
+
+  // ---------- document: two modes ----------
+  function setMode(m){ S.mode=m; save(); [].forEach.call(document.querySelectorAll('.mode'),function(b){b.setAttribute('aria-pressed',b.dataset.mode===m?'true':'false')}); $('detail-panel').hidden=m!=='detail'; $('quick-panel').hidden=m!=='quick'; if(m==='quick'){ var qq=$('qq'); if(qq) $('quick-panel').appendChild(qq); maybePrev() } }
+  [].forEach.call(document.querySelectorAll('.mode'),function(b){b.addEventListener('click',function(){setMode(b.dataset.mode)})});
+  function maybePrev(){ if(S.q.touched && !S.prevAsked && S.q.fromPrev){ $('prev-est').hidden=false } }
+  $('pe-yes').addEventListener('click',function(){ S.prevAsked=true; S.q.fromPrev=false; save(); $('prev-est').hidden=true });
+  $('pe-no').addEventListener('click',function(){ S.prevAsked=true; S.q={tasks:[]}; save(); hpw.value=6; qy.value=2; $('q-fields').value=''; $('q-corr').value=''; $('q-built').value=''; [].forEach.call(document.querySelectorAll('#q-tasks input'),function(x){x.checked=false}); qLabels(); $('prev-est').hidden=true });
 
   // ---------- identify ----------
   [].forEach.call(document.querySelectorAll('#tools input'),function(r){
@@ -1071,7 +1130,7 @@ h2{font-size:clamp(28px,4.4vw,42px)}
   var hpw=$('q-hpw'), qy=$('q-yrs'), qr=$('q-rate');
   function qLabels(){ var h=+hpw.value, y=+qy.value, r=+qr.value, tot=h*52*y;
     $('q-hpw-v').textContent=h+(h===1?' hour':' hours'); $('q-yrs-v').textContent=y+(y===1?' year':' years'); $('q-rate-v').textContent='$'+r+' / hour';
-    $('q-est').textContent='Your estimate: '+fmt(tot)+' hours · $'+fmt(tot*r)+' suggested fair compensation'; }
+    $('q-est').textContent='Your estimate: about '+fmt(tot)+' hours with AI'; }
   function readQ(){ S.q.hpw=+hpw.value; S.q.yrs=+qy.value; S.q.rate=+qr.value; S.q.fields=$('q-fields').value.trim(); S.q.corr=$('q-corr').value.trim(); S.q.built=$('q-built').value.trim(); S.q.tasks=[].filter.call(document.querySelectorAll('#q-tasks input'),function(x){return x.checked}).map(function(x){return x.value}); qLabels(); save() }
   function prefillQ(){ if(S.q.hpw) return; var c=function(id,d){var e=$(id);return e?+e.value:d}; hpw.value=c('hrs',6); qy.value=c('yrs',2); qr.value=c('rate',200); readQ(); }
   [hpw,qy,qr].forEach(function(el){el.addEventListener('input',function(){S.q.touched=true;readQ()})});
@@ -1115,10 +1174,11 @@ h2{font-size:clamp(28px,4.4vw,42px)}
     var hasExp=conv>0, self=hasQ(); if(self){ src.push('Your answers'); evid=Math.max(evid,3) }
     var startMs=d.year?Date.parse(d.year+'-'+String(d.month||1).padStart(2,'0')+'-01'):null;
     var monthsUsing=startMs?Math.max(1,Math.round((Date.now()-startMs)/(30.4*864e5))):null;
-    var selfH=(S.q.hpw&&S.q.yrs)?S.q.hpw*52*S.q.yrs:null;
+    var selfH=(S.q.touched&&S.q.hpw&&S.q.yrs)?S.q.hpw*52*S.q.yrs:null;
     var Hrs=hasExp?hours:(sumHours||selfH||null), Hsrc=hasExp?'from your export timestamps':(sumHours?'from your AI\'s summary':(selfH?'from your own estimate':''));
     var C=hasExp?conv:(sumConv||null);
-    var AM=hasExp?Object.keys(months).length:(sumMonths||monthsUsing||(S.q.yrs?S.q.yrs*12:null)||null);
+    var AM=hasExp?Object.keys(months).length:(sumMonths||monthsUsing||(S.q.touched&&S.q.yrs?S.q.yrs*12:null)||null);
+    var AMsrc=hasExp?'from your export':(sumMonths?'from your AI\'s summary':(monthsUsing?'since you said you started':(S.q.touched&&S.q.yrs?'your own estimate':'')));
     var uniq=function(a){var o={},r=[];a.forEach(function(x){var k=String(x).toLowerCase();if(x&&!o[k]){o[k]=1;r.push(x)}});return r};
     var fields=uniq([].concat(S.q.fields?S.q.fields.split(/,|;/).map(function(x){return x.trim()}).filter(Boolean):[], sum.fields.map(function(x){return x.t}), sum.expertise.map(function(x){return x.t})));
     topics=uniq(topics); var tasks=uniq(S.q.tasks.concat(sum.tasks.map(function(x){return x.t})));
@@ -1127,8 +1187,8 @@ h2{font-size:clamp(28px,4.4vw,42px)}
     var built=[].concat(sum.workflows.map(function(x){return x.t}), sum.projects.map(function(x){return x.t}), S.q.built?[S.q.built]:[]);
     var mPts=Math.min((AM||0)/24,1)*25, vPts=Math.min(Math.log10((C||0)+1)/3,1)*25, tPts=Math.min(corrCount/(hasExp?100:6),1)*25, bPts=Math.min((fields.length+tasks.length+topics.length)/12,1)*15;
     var score=Math.round(mPts+vPts+tPts+bPts+evid);
-    var rate=S.q.rate||200;
-    P={hasExp:hasExp,src:src,H:Hrs,Hsrc:Hsrc,C:C,AM:AM,words:words,fields:fields,topics:topics,tasks:tasks,corrList:corrList,corrCount:corrCount,built:built,score:score,rate:rate,months:months,first:first};
+    var rate=S.rate||null;
+    P={hasExp:hasExp,src:src,H:Hrs,Hsrc:Hsrc,C:C,AM:AM,AMsrc:AMsrc,Csrc:hasExp?'from your export':(sumConv?'from your AI\'s summary':''),words:words,fields:fields,topics:topics,tasks:tasks,corrList:corrList,corrCount:corrCount,built:built,score:score,rate:rate,months:months,first:first};
     R={date:new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}),tools:src.join(', '),score:score,hours:Hrs?Math.round(Hrs):null,conversations:C,activeMonths:AM,corrections:corrCount,fields:fields.slice(0,10),built:built.slice(0,8),rate:rate,platforms:S.tools.slice()};
     return P;
   }
@@ -1162,16 +1222,19 @@ h2{font-size:clamp(28px,4.4vw,42px)}
     if(p.corrCount) fds+=finding('You taught AI what good looks like', p.corrCount>=10?'You corrected, rejected and redirected it at least '+fmt(p.corrCount)+' times. That is training, done by you.':'You corrected and redirected it '+fmt(p.corrCount)+' time'+(p.corrCount===1?'':'s')+', teaching it what you actually needed.', p.corrList);
     if(p.fields.length) fds+=finding('You brought knowledge AI didn\'t have', 'Real professional expertise in '+esc(p.fields.slice(0,4).join(', '))+'.', p.fields.concat(p.topics).slice(0,10));
     if(p.built.length) fds+=finding('You built methods you rely on', fmt(p.built.length)+' workflow'+(p.built.length===1?'':'s')+' and project'+(p.built.length===1?'':'s')+' shaped through trial and error.', p.built);
-    if(p.C||p.AM) fds+=finding('You kept showing up', (p.C?fmt(p.C)+' conversations':'')+(p.C&&p.AM?' across ':'')+(p.AM?fmt(p.AM)+' active months':'')+'.', p.tasks);
+    if(p.C||p.AM) fds+=finding('You kept showing up', (p.C?fmt(p.C)+' conversations':'')+(p.C&&p.AM?' across ':'')+(p.AM?fmt(p.AM)+' active months':'')+'. <small class="src">'+esc([p.Csrc,p.AMsrc].filter(Boolean).join(' · '))+'</small>', p.tasks);
     var html='<div class="rep" id="rep-doc">'+
       '<div class="rep-h"><span class="tag">Your contribution profile</span><h3>'+(first?esc(first)+', here':'Here')+'\'s the experience you brought.</h3><p class="meta">'+esc(S.tools.map(function(t){return NAMES[t]}).join(', '))+' · '+R.date+'</p></div>'+
       '<p class="narr">'+summary+'</p>'+
-      (p.H?'<div class="bigrow"><div><small>Your time invested</small><b>'+fmt(p.H)+' hours</b><em>'+esc(p.Hsrc)+'</em></div><div class="bigval"><small>What we believe that time is worth</small><b>$'+fmt(val)+'</b><em>at $'+fmt(p.rate)+' an hour, the rate you chose</em></div></div><p class="intens">'+intensity+'</p>':'<p class="intens">This is your starting record. You can add more detail anytime.</p>')+
+      (p.H?'<div class="bigrow"><div><small>Your time invested</small><b>'+fmt(p.H)+' hours</b><em>'+esc(p.Hsrc)+'</em></div><div class="bigval">'+(p.rate?'<small>What we believe that time is worth</small><b>$'+fmt(val)+'</b><em>at $'+fmt(p.rate)+' an hour, the rate you chose · <button type="button" class="linkbtn rate-change">change</button></em>':'<small>What is an hour of your expertise worth?</small><div class="rate-pick"><button type="button" class="chip" data-rate="35">$35</button><button type="button" class="chip" data-rate="75">$75</button><button type="button" class="chip" data-rate="150">$150</button><label class="chip other-chip"><span>$</span><input class="rate-other" inputmode="numeric" placeholder="Other" aria-label="Other hourly rate"></label></div><em>Choose a rate to see what we believe your time is worth.</em>')+'</div></div><p class="intens">'+intensity+'</p>':'<p class="intens">This is your starting record. You can add more detail anytime.</p>')+
       '<div class="fds">'+(fds||'<p class="intens">Add a few details below and your profile will fill in.</p>')+'</div>'+
       '<p class="onrec">This is the experience you can now put on record.</p>'+
-      '<details class="scoreinfo"><summary>Contribution profile score: '+p.score+' of 100 <small>v1</small></summary><p>Score v1 weighs time invested, volume of work, teaching and corrections, breadth of expertise, and how strong your evidence is ('+esc(p.src.join(', ')||'your answers')+'). "Not available" means we had no data for it, not that it didn\'t happen. The value figure is your own valuation at the rate you chose, a suggestion of what we believe that time deserves, not a promise of payment.</p></details>'+
+      '<details class="scoreinfo"><summary>Contribution profile score: '+p.score+' of 100 <small>v1</small></summary><p>Score v1 weighs time invested, volume of work, teaching and corrections, breadth of expertise, and how strong your evidence is ('+esc(p.src.join(', ')||'your answers')+'). "Not available" means we had no data for it, not that it didn\'t happen. The value figure is your hours at the rate you chose, a suggestion of what we believe that time deserves, not a promise of payment.</p></details>'+
       '</div>';
-    $('myreport').innerHTML=html; $('ds-tool').textContent=S.tools.length>1?S.tools.length+' platforms':NAMES[S.tools[0]]; save();
+    $('myreport').innerHTML=html; save();
+    [].forEach.call(document.querySelectorAll('#myreport [data-rate]'),function(b){b.addEventListener('click',function(){S.rate=+b.dataset.rate;save();buildReport()})});
+    var ro=document.querySelector('#myreport .rate-other'); if(ro) ro.addEventListener('change',function(){var v=Math.round(parseFloat(ro.value)||0); if(v>=5&&v<=2000){S.rate=v;save();buildReport()}});
+    var rc=document.querySelector('#myreport .rate-change'); if(rc) rc.addEventListener('click',function(){S.rate=null;save();buildReport()});
   }
 
   // ---------- don't stop here: add platforms ($10 each) ----------
@@ -1208,6 +1271,7 @@ h2{font-size:clamp(28px,4.4vw,42px)}
   function register(support,done){
     if(S.submitted) return done(true);
     readDetails(); var d=S.details; if(!d.name||!validEmail(d.email)){ $('e4').textContent='Your name and email are missing. Go back to the first step.'; return }
+    if(!$('f-true').checked){ $('e4').textContent='Please confirm the history came from your own AI accounts.'; return }
     compute(); var id=S.recNo||(S.recNo=recNo()); save(); busy(true);
     var rec={record_no:id,name:d.name,email:d.email,job:d.job||null,country:d.country||null,share_identifiable:!!$('share').checked,tools:S.tools,paid_tools:S.paidTools?S.tools.slice(1):[],support_intent:support||0,report:R,source:'unveiled.pro'};
     fetch(CFG.regEndpoint,{method:'POST',headers:H(),body:JSON.stringify(rec)})
@@ -1227,19 +1291,22 @@ h2{font-size:clamp(28px,4.4vw,42px)}
     var s=S.submitted; if(!s) return;
     $('d-ref').textContent=s.id; $('d-date').textContent=new Date(s.t).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}); $('d-tools').textContent=s.tools.map(function(t){return NAMES[t]}).join(', ');
     var ta=$('thanks-amt'); if(amount){ta.hidden=false;ta.textContent='Thank you for contributing $'+amount+' to help build the initiative.'} else ta.hidden=true;
-    $('quiet-ask').hidden=!!amount;
-    $('inv-msg').value=INV+invLink(); $('inv-wa').href='https://wa.me/?text='+encodeURIComponent(INV+invLink());
+    $('post-sup').hidden=!!amount;
+    $('inv-msg').value=INV+invLink(); $('inv-wa').href='https://wa.me/?text='+encodeURIComponent(INV+invLink()); $('inv-sms').href='sms:?&body='+encodeURIComponent(INV+invLink());
     if(navigator.share) $('inv-share').hidden=false;
     S.step=5; save(); show(5); enterFlow(); var top=$('submit').getBoundingClientRect().top+window.scrollY-10; window.scrollTo({top:top});
   }
   $('dl2').addEventListener('click',function(){ $('dl').click() });
+  var psAmt=25, psChips=[].slice.call(document.querySelectorAll('.ps-amts .chip[data-v]'));
+  psChips.forEach(function(c){c.addEventListener('click',function(){psAmt=+c.dataset.v; psChips.forEach(function(o){o.setAttribute('aria-pressed',o===c?'true':'false')}); $('ps-go').textContent='Support with $'+psAmt})});
+  $('ps-go').addEventListener('click',function(){ track('post_support_click',{a:psAmt}); try{localStorage.setItem('uv_pay',JSON.stringify({k:'register',id:(S.submitted||{}).id,a:psAmt,t:Date.now()}))}catch(e){} location.href=CFG.supportLinks[psAmt]||CFG.supportLinks.custom });
   $('addmore').addEventListener('click',function(){ S.step=3; save(); show(3); buildReport(); $('analyze').hidden=true; $('reveal').hidden=false; renderMoreTools(); $('dontstop').scrollIntoView({behavior:'smooth'}) });
   $('inv-copy').addEventListener('click',function(){ var b=this, t=$('inv-msg').value; track('share',{m:'copy'}); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied ✓'},function(){$('inv-msg').select();b.textContent='Selected, press copy'}) });
   $('inv-wa').addEventListener('click',function(){ track('share',{m:'whatsapp'}) });
   $('inv-share').addEventListener('click',function(){ track('share',{m:'native'}); navigator.share({text:INV,url:invLink()}).catch(function(){}) });
 
   // ---------- restore ----------
-  load(); if(!S.sid){ S.sid=Math.random().toString(36).slice(2,12); }
+  load(); if(S.q&&S.q.touched&&!S.submitted&&(S.step||1)<=1){ S.q.fromPrev=true; S.prevAsked=false } if(!S.sid){ S.sid=Math.random().toString(36).slice(2,12); }
   var qs=new URLSearchParams(location.search); if(qs.get('ref')&&!S.ref) S.ref=qs.get('ref').slice(0,40); _save();
   S.tools=S.tools.filter(function(t){return FOUR.indexOf(t)>-1});
   [].forEach.call(document.querySelectorAll('#tools input'),function(r){r.checked=S.tools[0]===r.value});
@@ -1250,7 +1317,8 @@ h2{font-size:clamp(28px,4.4vw,42px)}
     S.tools=S.tools.concat(S.pendingTools.filter(function(t){return S.tools.indexOf(t)<0})); S.paidTools=true; S.pendingTools=null; S.pick=[]; save();
     renderCollect(); S.step=2; save(); show(2); enterFlow(); setTimeout(function(){ $('submit').scrollIntoView() },50);
   } else if(S.submitted){ showDone(0); exitFlow(); }
-  else if(S.step>1){ if(S.tools.length) renderCollect(); if(S.step>=3){ buildReport(); $('analyze').hidden=true; $('reveal').hidden=false; renderMoreTools() } if(S.step===4) buildMini(); show(S.step); $('resume').hidden=false }
+  else if(location.hash==='#start' && (S.step||1)<=1){ var rh=document.querySelector('.reg-hero'); if(rh) rh.hidden=true; $('s1-h').textContent='Let\'s start with the AI tool you know best.'; show(1); enterFlow(); setTimeout(function(){ window.scrollTo(0,0) },30) }
+  else if(S.step>1){ if(S.tools.length) renderCollect(); if(S.mode) setMode(S.mode); if(S.step>=3){ buildReport(); $('analyze').hidden=true; $('reveal').hidden=false; renderMoreTools() } if(S.step===4) buildMini(); show(S.step); $('resume').hidden=false }
   $('resume-go').addEventListener('click',function(){ $('resume').hidden=true; show(S.step); enterFlow(); $('submit').scrollIntoView() });
   if(CFG.countEndpoint){ fetch(CFG.countEndpoint,{method:'POST',headers:{'Content-Type':'application/json',apikey:CFG.key,Authorization:'Bearer '+CFG.key},body:'{}'}).then(function(r){return r.json()}).then(function(n){ n=+n; if(n>=25){ [].forEach.call(document.querySelectorAll('.f-count'),function(el){el.textContent=n.toLocaleString('en-US')+' of '+CFG.foundingLimit.toLocaleString('en-US')+' founding registrations completed';el.hidden=false}) } }).catch(function(){}) }
 })();
