@@ -776,7 +776,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
 
       <!-- STEP 4 -->
       <div class="step" data-step="4" hidden>
-        <div id="report"></div>
+        <div id="myreport"></div>
         <div class="report-actions">
           <button type="button" class="ghostbtn" id="dl">Download my report</button>
           <button type="button" class="btn" data-next="5">Register my record</button>
@@ -1085,7 +1085,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
     var H = hasExp ? hours : (sumHours||null), Hsrc = hasExp ? 'from your export timestamps' : (sumHours?'from your AI summary':'');
     var selfH = (S.q.hpw&&S.q.yrs) ? S.q.hpw*52*S.q.yrs : null;
     var C = hasExp ? conv : (sumConv||null);
-    var AM = hasExp ? activeMonths : (sumMonths||monthsUsing||null), AMsrc = hasExp?'from your export':(sumMonths?'from your AI summary':(monthsUsing?'since you started':''));
+    var AM = hasExp ? activeMonths : (sumMonths||monthsUsing||(S.q.yrs?S.q.yrs*12:null)||null), AMsrc = hasExp?'from your export':(sumMonths?'from your AI summary':(monthsUsing?'since you started':(S.q.yrs?'self-reported':'')));
     var fields=[].concat(S.q.fields?S.q.fields.split(/,|;/).map(function(x){return x.trim()}).filter(Boolean):[], sum.fields.map(function(x){return x.t}));
     var uniq=function(a){var o={},r=[];a.forEach(function(x){var k=x.toLowerCase();if(!o[k]){o[k]=1;r.push(x)}});return r};
     fields=uniq(fields); topics=uniq(topics);
@@ -1135,7 +1135,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
       '</div>'+
       '<div class="lim"><h4>Sources</h4><p>'+esc(src.join(' · ')||'None')+'. '+(sum.limits.length?'Limits reported: '+esc(sum.limits.map(function(x){return x.s+': '+x.t}).join(' ')):'')+' "Not available" means we had no data for it, not that it didn\'t happen. Score v1 weighs time invested, volume, teaching, breadth and evidence strength.</p></div>'+
       '</div>';
-    $('report').innerHTML=html; save();
+    $('myreport').innerHTML=html; save();
   }
   $('dl').addEventListener('click',function(){
     var doc=$('rep-doc'); if(!doc) return;
