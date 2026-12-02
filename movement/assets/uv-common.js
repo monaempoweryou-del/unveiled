@@ -11,12 +11,16 @@
   try{ var vq=(new URLSearchParams(location.search).get('via')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,40);
     if(vq){ var pv=JSON.parse(localStorage.getItem('uv_via')||'null'); if(!pv||Date.now()-pv.t>2592e6) localStorage.setItem('uv_via',JSON.stringify({v:vq,t:Date.now()})) } }catch(e){}
   function viaTag(){ try{ var o=JSON.parse(localStorage.getItem('uv_via')||'null'); return o&&o.v&&Date.now()-o.t<2592e6?o.v:null }catch(e){ return null } }
+  // ---- person-to-person invite (?ref=UVR-XXXX), first touch, 30 days ----
+  try{ var rq=(new URLSearchParams(location.search).get('ref')||'').toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,40);
+    if(rq){ var pr=JSON.parse(localStorage.getItem('uv_ref')||'null'); if(!pr||Date.now()-pr.t>2592e6) localStorage.setItem('uv_ref',JSON.stringify({v:rq,t:Date.now()})) } }catch(e){}
+  function refTag(){ try{ var o=JSON.parse(localStorage.getItem('uv_ref')||'null'); return o&&o.v&&Date.now()-o.t<2592e6?o.v:null }catch(e){ return null } }
   function sid(){ try{ var x=localStorage.getItem('uv_sid'); if(!x){ x=Math.random().toString(36).slice(2,12); localStorage.setItem('uv_sid',x) } return x }catch(e){ return 'nostore' } }
-  window.UV={srcTag:function(){return srcTag()},via:viaTag,sid:sid};
+  window.UV={srcTag:function(){return srcTag()},via:viaTag,ref:refTag,sid:sid};
 
   // ---- activity tracking (first-party, anonymous) ----
   var dev=innerWidth<768?'mobile':(innerWidth<1100?'tablet':'desktop'), ref=(document.referrer&&document.referrer.indexOf(location.host)<0)?document.referrer.split('/')[2]:null;
-  function ev(e,label){ try{ fetch(SB+'page_events',{method:'POST',keepalive:true,headers:H,body:JSON.stringify({session:sid(),event:e,path:location.pathname.slice(0,200),label:label?String(label).slice(0,120):null,source:srcTag(),via:viaTag(),referrer:ref,device:dev})}).catch(function(){}) }catch(x){} }
+  function ev(e,label){ try{ fetch(SB+'page_events',{method:'POST',keepalive:true,headers:H,body:JSON.stringify({session:sid(),event:e,path:location.pathname.slice(0,200),label:label?String(label).slice(0,120):null,source:srcTag(),via:viaTag(),ref:refTag(),referrer:ref,device:dev})}).catch(function(){}) }catch(x){} }
   window.UV.ev=ev;
   ev('page_view');
   document.addEventListener('click',function(e){
