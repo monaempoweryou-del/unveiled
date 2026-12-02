@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thank you · Unveiled</title>
-<meta name="description" content="Thank you for standing with the people who taught AI.">
+<meta name="description" content="Thank you for helping keep registration accessible for the people who taught AI.">
 <meta property="og:title" content="Thank you · Unveiled">
-<meta property="og:description" content="Thank you for standing with the people who taught AI.">
+<meta property="og:description" content="Thank you for helping keep registration accessible for the people who taught AI.">
 <meta property="og:image" content="https://unveiled.pro/movement/assets/og-hours.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://unveiled.pro/movement/assets/og-hours.jpg">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/movement/assets/site.css?v=18">
+<link rel="stylesheet" href="/movement/assets/site.css?v=19">
 </head>
 <body>
 <header class="snav">
@@ -33,8 +33,8 @@
 <section class="pg-hero" style="padding-bottom:30px">
   <div class="wrap" style="max-width:820px">
     <span class="eyebrow" id="ty-eyebrow">Thank you</span>
-    <h1 id="ty-h">You just made the fight <span class="grad-text">stronger.</span></h1>
-    <p class="lead" id="ty-p">Your contribution is in. A receipt from Square is on its way to your email. Every dollar goes into documenting contributors and pushing for the compensation we believe they deserve.</p>
+    <h1 id="ty-h">You're helping more people <span class="grad-text">get on the record.</span></h1>
+    <p class="lead" id="ty-p">Your support is in, and a receipt from Square is on its way to your email. It helps keep registration accessible, maintain contributor records and turn contributors' experiences into research and outreach.</p>
     <div class="card c" id="ty-rec" hidden style="margin-top:26px;padding:26px">
       <span class="eyebrow">Your record</span>
       <h3 id="ty-id" style="font-size:26px"></h3>
@@ -46,9 +46,9 @@
   <div class="wrap">
     <h2>What you can do next</h2>
     <div class="cards3">
-      <div class="card c" id="ty-next-record"><h3>Put your own hours on the record</h3><p>Get your free contribution report in about 10 minutes and register it to be counted.</p><a class="btn" href="/register/#start" style="justify-self:start;min-height:46px;font-size:15px">Start my contribution record</a></div>
-      <div class="card c"><h3>Tell one person who taught AI</h3><p>The movement grows one contributor at a time. Copy the link and send it to someone who spends hours with AI.</p><button type="button" class="btn btn-ghost" id="ty-share" style="justify-self:start;min-height:46px;font-size:15px">Copy unveiled.pro</button></div>
-      <div class="card c"><h3>Read why we're doing this</h3><p>Our beliefs, the numbers behind the AI boom and the plan from here.</p><a class="btn btn-ghost" href="/updates/" style="justify-self:start;min-height:46px;font-size:15px">Research and updates</a></div>
+      <div class="card c" id="ty-next-record"><h3>Give your own AI experience a record</h3><p>Get your free contribution report in about 10 minutes and register it in your name.</p><a class="btn" href="/register/#start" style="justify-self:start;min-height:46px;font-size:15px">Build my free contribution report</a></div>
+      <div class="card c"><h3>Tell one person who taught AI</h3><p>Know someone who spends hours with AI? Copy the link and send it. Their experience deserves a record too.</p><button type="button" class="btn btn-ghost" id="ty-share" style="justify-self:start;min-height:46px;font-size:15px">Copy unveiled.pro</button></div>
+      <div class="card c"><h3>See where this is going</h3><p>The beliefs, the numbers behind the AI boom and the progress from here.</p><a class="btn btn-ghost" href="/updates/" style="justify-self:start;min-height:46px;font-size:15px">Research and updates</a></div>
     </div>
   </div>
 </section>
@@ -58,11 +58,11 @@
   try{var app=JSON.parse(localStorage.getItem('uv_app2')||'null'); if(app&&app.pendingTools&&app.pendingTools.length&&t!=='monthly'){ location.replace('/register/?tools=paid'); return; }}catch(e){}
   try{pay=JSON.parse(localStorage.getItem('uv_pay')||'null')}catch(e){}
   var reg=(t==='register')||(pay&&pay.k==='register'&&Date.now()-pay.t<86400000);
-  if(t==='monthly'){document.getElementById('ty-p').textContent='Your monthly contribution is set up. A receipt from Square is on its way to your email. You can cancel anytime by emailing hello@unveiled.pro.';}
+  if(t==='monthly'){document.getElementById('ty-p').textContent='Your monthly support is set up, and a receipt from Square is on its way to your email. Each month it helps keep registration accessible for others. You can cancel anytime by emailing hello@unveiled.pro.';}
   if(reg){
     document.getElementById('ty-eyebrow').textContent='You are on the record';
-    document.getElementById('ty-h').innerHTML='You\'re on the record. <span class="grad-text">Welcome to Unveiled.</span>';
-    document.getElementById('ty-p').textContent='Your record is registered and your contribution is in. A receipt from Square is on its way to your email. Thank you for contributing'+(pay&&pay.a?' $'+pay.a:'')+' to help build the initiative.';
+    document.getElementById('ty-h').innerHTML='You\'re on the record. <span class="grad-text">Your experience now has a date and your name.</span>';
+    document.getElementById('ty-p').textContent='Your record is registered and your support is in. A receipt from Square is on its way to your email. Thank you for contributing'+(pay&&pay.a?' $'+pay.a:'')+' to help keep registration accessible for others.';
     if(pay&&pay.id){var r=document.getElementById('ty-rec');r.hidden=false;document.getElementById('ty-id').textContent=pay.id;document.getElementById('ty-rec-p').textContent='Record reference. Registered '+new Date(pay.t).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+'.';}
     document.getElementById('ty-next-record').hidden=true;
   }
@@ -74,20 +74,20 @@
 <footer class="sfoot">
   <div class="wrap">
     <div class="sfoot-join">
-      <div><b>Believe AI prosperity should be shared? Stand with us.</b><p>Get founding updates, research findings and ways to take part. Document your AI experience whenever you're ready.</p></div>
+      <div><b>AI's future should include people like you.</b><p>Follow the progress toward contributor recognition and future funding. Put your own AI experience on record whenever you are ready.</p></div>
       <div><form class="join-form" data-source="footer"><input type="email" placeholder="you@example.com" aria-label="Email" required><button class="btn" type="submit">Join the movement</button></form><p class="join-msg" aria-live="polite"></p></div>
     </div>
     <div class="sfoot-grid">
       <div class="sfoot-brand">
         <img src="/movement/assets/wordmark-light.png" alt="Unveiled" width="130" height="25">
-        <p><b style="color:#fff">Independent Initiative for Shared AI Prosperity.</b> Documenting human contributions. Organizing a collective voice. Pursuing broader participation in AI's economic gains.</p>
+        <p><b style="color:#fff">Independent Initiative for Shared AI Prosperity.</b> Helping the people who taught AI put their contribution on record, speak with one voice, and pursue a share of what AI earns.</p>
         <a class="btn" href="/register/#start">Register your contribution</a>
       </div>
       <div><h4>Explore</h4><a href="/">Home</a><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/updates/">Research & Updates</a><a href="/people/">People</a><a href="/calculator/">AI training calculator</a></div>
       <div><h4>Participate</h4><a href="/register/#start">Register your contribution</a><a href="/support/">Support the initiative</a><a href="/ambassadors/">Founding Ambassadors</a><a href="/contact/">Contact us</a><a href="/registry/#faq">FAQ</a></div>
       <div><h4>Legal</h4><a href="/legal/terms/">Terms of use</a><a href="/legal/privacy/">Registry privacy policy</a><p class="sfoot-mail">hello@unveiled.pro</p></div>
     </div>
-    <p class="sfoot-fine">Unveiled is independent and not affiliated with OpenAI, Anthropic, Google or any AI company. The Unveiled Contributor Registry is operated by Unveiled. No compensation fund or payout program exists today; we are organizing to pursue one. &copy; 2026 Unveiled.</p>
+    <p class="sfoot-fine">Unveiled is independent and not affiliated with OpenAI, Anthropic, Google or any AI company. The Unveiled Contributor Registry is operated by Unveiled. No compensation fund or payout program exists today, and registering does not create eligibility for payment. Contributors are organizing to pursue one. &copy; 2026 Unveiled.</p>
   </div>
 </footer>
 <script src="/movement/assets/uv-common.js?v=13" defer></script>
