@@ -518,6 +518,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
 label small{font-weight:400;color:var(--faint)}
 .support-wrap{margin-top:22px;border-color:var(--violet-lll)}
 .support-wrap[open]{padding-bottom:18px}
+.numcard canvas{width:100%;max-width:360px;height:auto;display:block;border-radius:14px;margin:12px 0;box-shadow:0 10px 30px -12px rgba(42,20,88,.5)}
 .supvid{position:relative;border-radius:16px;overflow:hidden;margin-bottom:12px;background:#15102a;max-width:420px}
 .supsnd{position:absolute;top:12px;right:12px;border:0;cursor:pointer;font:600 14px 'Space Grotesk',sans-serif;color:#fff;background:rgba(21,16,42,.82);padding:10px 16px;border-radius:999px}
 .supvid video{width:100%;display:block;aspect-ratio:9/16;max-height:520px;object-fit:cover}
@@ -919,6 +920,12 @@ label[for="q-rate"],#q-rate{display:none!important}
             </div>
             <button type="button" class="btn" id="ps-go">Support with $25</button>
           </div>
+          <div class="numcard card" id="numcard" hidden>
+            <b>What's your number? Share yours.</b>
+            <p>Your card shows your hours, not your record or your email. It carries your personal invite link, so friends who join are counted as yours.</p>
+            <canvas id="nc-canvas" width="1080" height="1350" aria-label="Your share card"></canvas>
+            <div class="inv-btns"><button type="button" class="btn" id="nc-share">Share my card</button><button type="button" class="ghostbtn" id="nc-dl">Download</button><button type="button" class="ghostbtn" id="nc-copy">Copy message</button></div>
+          </div>
           <div class="invite card">
             <b>Who do you know who puts serious time into AI?</b>
             <p>Send them Unveiled. Their hours deserve a record too, and every contributor who joins makes our collective call for compensation louder.</p>
@@ -977,13 +984,13 @@ label[for="q-rate"],#q-rate{display:none!important}
         <a class="btn" href="/register/#start">Register your contribution</a>
       </div>
       <div><h4>Explore</h4><a href="/">Home</a><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/updates/">Research & Updates</a><a href="/people/">People</a><a href="/calculator/">AI training calculator</a></div>
-      <div><h4>Participate</h4><a href="/register/#start">Register your contribution</a><a href="/support/">Support the initiative</a><a href="/contact/">Contact us</a><a href="/registry/#faq">FAQ</a></div>
+      <div><h4>Participate</h4><a href="/register/#start">Register your contribution</a><a href="/support/">Support the initiative</a><a href="/ambassadors/">Founding Ambassadors</a><a href="/contact/">Contact us</a><a href="/registry/#faq">FAQ</a></div>
       <div><h4>Legal</h4><a href="/legal/terms/">Terms of use</a><a href="/legal/privacy/">Registry privacy policy</a><p class="sfoot-mail">hello@unveiled.pro</p></div>
     </div>
     <p class="sfoot-fine">Unveiled is independent and not affiliated with OpenAI, Anthropic, Google or any AI company. The Unveiled Contributor Registry is operated by Unveiled. No compensation fund or payout program exists today; we are organizing to pursue one. &copy; 2026 Unveiled.</p>
   </div>
 </footer>
-<script src="/movement/assets/uv-common.js?v=12c" defer></script>
+<script src="/movement/assets/uv-common.js?v=13" defer></script>
 <script>
 (function(){
   var hv=document.getElementById('hv'), snd=document.getElementById('snd');
@@ -1031,7 +1038,7 @@ label[for="q-rate"],#q-rate{display:none!important}
   var OPEN={chatgpt:'https://chatgpt.com/',claude:'https://claude.ai/new',gemini:'https://gemini.google.com/app',grok:'https://grok.com/'};
   function H(){return {'Content-Type':'application/json',apikey:CFG.key,Authorization:'Bearer '+CFG.key,Prefer:'return=minimal'}}
   function post(url,body){ return fetch(url,{method:'POST',keepalive:true,headers:H(),body:JSON.stringify(body)}) }
-  function track(ev,data){ try{ if(CFG.eventsEndpoint) post(CFG.eventsEndpoint,{event:ev,session:S.sid,tool:S.tools[0]||null,data:data||null,via:(window.UV&&UV.via())||null,source:(S.srcTag||null)}).catch(function(){}) }catch(e){} }
+  function track(ev,data){ try{ if(CFG.eventsEndpoint) post(CFG.eventsEndpoint,{event:ev,session:S.sid,tool:S.tools[0]||null,data:data||null,via:(window.UV&&UV.via())||null,ref:S.ref||(window.UV&&UV.ref&&UV.ref())||null,source:(S.srcTag||null)}).catch(function(){}) }catch(e){} }
   function savedPing(){ var el=$('fb-saved'); if(!el) return; el.classList.add('on'); clearTimeout(savedPing.t); savedPing.t=setTimeout(function(){el.classList.remove('on')},1400) }
   var _save=save; save=function(){ _save(); savedPing() };
 
@@ -1080,7 +1087,7 @@ label[for="q-rate"],#q-rate{display:none!important}
     var d=S.details, key=(d.email||'').toLowerCase(); if(!key||S.joined===key) return;
     var src; try{ var q=new URLSearchParams(location.search), u=['utm_source','utm_medium','utm_campaign','utm_content'].map(function(k){return q.get(k)||''}); if(u[0]||q.get('src')){ src=u[0]?u.join('/'):q.get('src'); localStorage.setItem('uv_src',JSON.stringify({v:src.slice(0,180),t:Date.now()})) } else { var o=JSON.parse(localStorage.getItem('uv_src')||'null'); src=o&&o.v?o.v:(document.referrer?document.referrer.split('/')[2]:'direct') } }catch(e){ src='direct' }
     S.srcTag=String(src).slice(0,180);
-    post(CFG.participantsEndpoint,{first_name:d.name,email:d.email,tool:S.tools[0],updates_opt_in:!!$('f-optin').checked,source:('register|'+String(src)).slice(0,200),ref:S.ref||null,via:(window.UV&&UV.via())||null})
+    post(CFG.participantsEndpoint,{first_name:d.name,email:d.email,tool:S.tools[0],updates_opt_in:!!$('f-optin').checked,source:('register|'+String(src)).slice(0,200),ref:S.ref||(window.UV&&UV.ref&&UV.ref())||null,via:(window.UV&&UV.via())||null})
       .then(function(r){ if(r.ok||r.status===409){ S.joined=key; save() } }).catch(function(){});
     track('identify');
   }
@@ -1334,7 +1341,7 @@ label[for="q-rate"],#q-rate{display:none!important}
     readDetails(); var d=S.details; if(!d.name||!validEmail(d.email)){ $('e4').textContent='Your name and email are missing. Go back to the first step.'; return }
     if(!$('f-true').checked){ $('e4').textContent='Please confirm the history came from your own AI accounts.'; return }
     compute(); var id=S.recNo||(S.recNo=recNo()); save(); busy(true);
-    var rec={record_no:id,name:d.name,email:d.email,job:d.job||null,country:d.country||null,share_identifiable:!!$('share').checked,tools:S.tools,paid_tools:S.paidTools?S.tools.slice(1):[],support_intent:support||0,report:R,source:('unveiled.pro|'+(S.srcTag||'direct')).slice(0,200),via:(window.UV&&UV.via())||null};
+    var rec={record_no:id,name:d.name,email:d.email,job:d.job||null,country:d.country||null,share_identifiable:!!$('share').checked,tools:S.tools,paid_tools:S.paidTools?S.tools.slice(1):[],support_intent:support||0,report:R,source:('unveiled.pro|'+(S.srcTag||'direct')).slice(0,200),via:(window.UV&&UV.via())||null,ref:S.ref||(window.UV&&UV.ref&&UV.ref())||null};
     fetch(CFG.regEndpoint,{method:'POST',headers:H(),body:JSON.stringify(rec)})
       .then(function(r){ busy(false);
         if(r.ok){ S.submitted={id:id,t:Date.now(),tools:S.tools.slice()}; save(); try{localStorage.setItem('uv_pay',JSON.stringify({k:'register',id:id,a:support||0,t:Date.now()}))}catch(e){} track(support?'contribution_started':'free_registered',{a:support||0}); done(true) }
@@ -1355,9 +1362,38 @@ label[for="q-rate"],#q-rate{display:none!important}
     $('post-sup').hidden=!!amount;
     $('inv-msg').value=INV+invLink(); $('inv-wa').href='https://wa.me/?text='+encodeURIComponent(INV+invLink()); $('inv-sms').href='sms:?&body='+encodeURIComponent(INV+invLink());
     if(navigator.share) $('inv-share').hidden=false;
+    drawCard();
     S.step=5; save(); show(5); enterFlow(); var top=$('submit').getBoundingClientRect().top+window.scrollY-10; window.scrollTo({top:top});
   }
   $('dl2').addEventListener('click',function(){ $('dl').click() });
+  // ---------- "What's your number?" share card ----------
+  function cardHours(){ if(!R){ try{ buildReport() }catch(e){} } return R&&R.hours?Math.round(R.hours):null }
+  function cardMsg(){ return "I gave AI about "+fmt(cardHours())+" hours of my time. What's yours? Find out free:\n"+invLink() }
+  function drawCard(){
+    var h=cardHours(), box=$('numcard'); if(!h){ box.hidden=true; return } box.hidden=false;
+    var c=$('nc-canvas'), x=c.getContext('2d'), W=1080, Hh=1350;
+    function paint(logo){
+      var g=x.createLinearGradient(0,0,W,Hh); g.addColorStop(0,'#2A1458'); g.addColorStop(1,'#4B2596'); x.fillStyle=g; x.fillRect(0,0,W,Hh);
+      x.fillStyle='rgba(252,211,138,.10)'; x.beginPath(); x.arc(W-120,180,300,0,7); x.fill();
+      if(logo){ var lw=300, lh=logo.height*lw/logo.width; x.drawImage(logo,90,96,lw,lh) }
+      x.fillStyle='#FBF8F1'; x.textBaseline='alphabetic';
+      x.font='600 64px "Source Serif 4", Georgia, serif'; x.fillText('I gave AI about',90,420);
+      var num=fmt(h); var size=num.length>6?210:(num.length>4?250:290); x.font='700 '+size+'px "Source Serif 4", Georgia, serif'; x.fillStyle='#FCD38A'; x.fillText(num,84,420+size*0.95);
+      var y=420+size*0.95+100; x.fillStyle='#FBF8F1'; x.font='600 64px "Source Serif 4", Georgia, serif'; x.fillText('hours of my time.',90,y);
+      x.font='700 92px "Source Serif 4", Georgia, serif'; x.fillText("What's yours?",90,y+150);
+      x.fillStyle='rgba(251,248,241,.16)'; x.fillRect(90,Hh-250,W-180,2);
+      x.fillStyle='#FBF8F1'; x.font='600 40px "Space Grotesk", Arial, sans-serif'; x.fillText('Find out free at unveiled.pro',90,Hh-170);
+      x.fillStyle='rgba(251,248,241,.7)'; x.font='500 30px "Space Grotesk", Arial, sans-serif'; x.fillText('Estimated from my own AI history · Unveiled Contributor Registry',90,Hh-115);
+    }
+    var logo=new Image(); logo.onload=function(){ (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){ paint(logo) }) }; logo.onerror=function(){ paint(null) }; logo.src='/movement/assets/wordmark-light.png';
+  }
+  function cardBlob(cb){ $('nc-canvas').toBlob(function(b){cb(b)},'image/png') }
+  $('nc-share').addEventListener('click',function(){ var b=this; track('share',{m:'card'}); cardBlob(function(blob){ var f=blob&&new File([blob],'my-ai-hours.png',{type:'image/png'});
+    if(f&&navigator.canShare&&navigator.canShare({files:[f]})){ navigator.share({files:[f],text:cardMsg()}).catch(function(){}) }
+    else if(navigator.share){ navigator.share({text:cardMsg()}).catch(function(){}) }
+    else { (navigator.clipboard?navigator.clipboard.writeText(cardMsg()):Promise.reject()).then(function(){b.textContent='Message copied ✓'},function(){}) } }) });
+  $('nc-dl').addEventListener('click',function(){ track('share',{m:'card_download'}); cardBlob(function(blob){ var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='my-ai-hours.png'; document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500) }) });
+  $('nc-copy').addEventListener('click',function(){ var b=this; track('share',{m:'card_copy'}); (navigator.clipboard?navigator.clipboard.writeText(cardMsg()):Promise.reject()).then(function(){b.textContent='Copied ✓'},function(){ prompt('Copy this:',cardMsg()) }) });
   var psAmt=25, psChips=[].slice.call(document.querySelectorAll('.ps-amts .chip[data-v]'));
   psChips.forEach(function(c){c.addEventListener('click',function(){psAmt=+c.dataset.v; psChips.forEach(function(o){o.setAttribute('aria-pressed',o===c?'true':'false')}); $('ps-go').textContent='Support with $'+psAmt})});
   $('ps-go').addEventListener('click',function(){ track('post_support_click',{a:psAmt}); try{localStorage.setItem('uv_pay',JSON.stringify({k:'register',id:(S.submitted||{}).id,a:psAmt,t:Date.now()}))}catch(e){} location.href=CFG.supportLinks[psAmt]||CFG.supportLinks.custom });
@@ -1368,7 +1404,7 @@ label[for="q-rate"],#q-rate{display:none!important}
 
   // ---------- restore ----------
   load(); if(S.q&&S.q.touched&&!S.submitted&&(S.step||1)<=1){ S.q.fromPrev=true; S.prevAsked=false } try{ var _g=localStorage.getItem('uv_sid'); if(!_g){ _g=S.sid||Math.random().toString(36).slice(2,12); localStorage.setItem('uv_sid',_g) } S.sid=_g }catch(e){ if(!S.sid) S.sid=Math.random().toString(36).slice(2,12) }
-  var qs=new URLSearchParams(location.search); if(qs.get('ref')&&!S.ref) S.ref=qs.get('ref').slice(0,40); _save();
+  var qs=new URLSearchParams(location.search); if(qs.get('ref')&&!S.ref) S.ref=qs.get('ref').toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,40); _save();
   S.tools=S.tools.filter(function(t){return FOUR.indexOf(t)>-1});
   [].forEach.call(document.querySelectorAll('#tools input'),function(r){r.checked=S.tools[0]===r.value});
   F.forEach(function(k){ if(S.details[k]!=null&&$('f-'+k)) $('f-'+k).value=S.details[k] });
