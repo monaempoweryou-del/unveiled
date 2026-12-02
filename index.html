@@ -82,6 +82,9 @@ h3{font-size:20px;font-weight:600}
 .video{position:relative;aspect-ratio:9/16;max-height:640px;width:100%;max-width:380px;margin:0 auto;border-radius:28px;overflow:hidden;background:#15102a;box-shadow:var(--shadow)}
 .video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#15102a}
 .vwrap{display:grid;justify-items:center;gap:14px}.snd{position:static;border:0;cursor:pointer;font:600 14px 'Space Grotesk',sans-serif;color:#fff;background:var(--ink);padding:11px 20px;border-radius:999px;white-space:nowrap}
+.calc-after{display:grid;gap:4px;margin:18px 0 4px;padding-top:16px;border-top:1px solid rgba(61,31,122,.14)}.calc-after b{font-family:'Source Serif 4',Georgia,serif;font-size:21px;line-height:1.25;color:var(--ink)}.calc-after span{font-size:15px;color:var(--muted)}
+#calc{scroll-margin-top:72px}
+.vision-close{margin-top:26px;max-width:760px;font-size:17px;line-height:1.6}.vision-close b{display:block;font-family:'Source Serif 4',Georgia,serif;font-size:22px;margin-bottom:4px;color:var(--ink)}.vision-close small{display:block;margin-top:10px;font-size:13px;color:var(--muted,#6F6862)}
 .snd:focus-visible{outline:3px solid var(--violet-lll);outline-offset:3px}
 @media(min-width:900px){.hero-grid{grid-template-columns:1.15fr .85fr}.hero{padding:84px 0 96px}}
 
@@ -708,10 +711,10 @@ h2{font-size:clamp(28px,4.4vw,42px)}
   <div class="wrap hero-grid">
     <div>
       <span class="eyebrow">Founding enrollment open · December 2026</span>
-      <h1>AI prosperity should reach the people <span class="grad-text">who built it.</span></h1>
-      <p class="lead">The economic gains of artificial intelligence are among the largest in history. We believe they should reach society broadly, starting with the people whose knowledge, corrections and experience taught AI what it knows.</p>
-      <p class="lead lead2">Unveiled is an independent initiative documenting those contributors and organizing to win them a share.</p>
-      <div class="actions inst-actions"><a class="btn btn-xl" href="/register/#start">Register your contribution</a><a class="txtlink" href="/mission/">Read our mission →</a></div>
+      <h1>You deserve to be paid for the hours you've spent <span class="grad-text">working with AI.</span></h1>
+      <p class="lead">Every prompt. Every follow-up. Every "let's try again." You invested time, knowledge and effort, and we believe that contribution deserves compensation.</p>
+      <p class="lead lead2">Unveiled puts your AI experience on record and brings contributors together to pursue it. It's the first step toward something bigger: a future where the wealth AI creates is shared by the people who built it.</p>
+      <div class="actions inst-actions"><a class="btn btn-xl" href="#calc">Find out what my AI hours are worth →</a><a class="txtlink" href="/register/#start">Register my contribution →</a></div>
     </div>
     <div class="vwrap">
       <div class="video">
@@ -726,9 +729,9 @@ h2{font-size:clamp(28px,4.4vw,42px)}
 <section id="calc" class="calc-home">
   <div class="wrap calc-grid">
     <div class="calc-copy">
-      <span class="eyebrow">The compensation calculator</span>
-      <h2>What are your AI hours worth?</h2>
-      <p class="lead">Every hour you spent correcting, explaining and teaching AI was work the AI companies didn't pay for. Move the sliders and see what that time is worth.</p>
+      <span class="eyebrow">The AI time calculator</span>
+      <h2>You know what AI costs you. <span class="grad-text">What is your time worth?</span></h2>
+      <p class="lead">Count the hours you spent prompting, experimenting, learning and trying again. Choose a rate for your time. See what it adds up to.</p>
       <p class="calc-note-s">You set the rate. This is what we believe your time deserves, not an assessment or a promise of payment.</p>
     </div>
     <div class="calc" aria-labelledby="calc-h">
@@ -747,7 +750,8 @@ h2{font-size:clamp(28px,4.4vw,42px)}
         <div class="val" id="val">$62,400</div>
         <div class="val-math" id="vmath">624 h × $100</div>
       </div>
-      <a class="btn calc-cta" href="/register/#start">Put my hours on record, free</a>
+      <div class="calc-after"><b>That's your time. Don't leave it invisible.</b><span>Put your AI experience on record and join the collective push for compensation.</span></div>
+      <a class="btn calc-cta" href="/register/#start">Register my contribution →</a>
     </div>
   </div>
 </section>
@@ -755,8 +759,8 @@ h2{font-size:clamp(28px,4.4vw,42px)}
 <!-- STAND WITH US -->
 <section class="stand">
   <div class="wrap"><div class="stand-in">
-    <div><b>Believe AI prosperity should be shared? Stand with us.</b><p>Receive founding updates, research findings and opportunities to participate. Document your AI experience whenever you're ready.</p></div>
-    <div><form class="join-form" data-source="home-top"><input type="email" placeholder="you@example.com" aria-label="Email" required><button class="btn" type="submit">Join the movement</button></form><p class="join-msg" aria-live="polite"></p></div>
+    <div><b>When AI compensation moves, you'll hear it first.</b><p>Get updates on the registry, research and our progress toward contributor compensation.</p></div>
+    <div><form class="join-form" data-source="home-top"><input type="email" placeholder="you@example.com" aria-label="Email" required><button class="btn" type="submit">Keep me informed</button></form><p class="join-msg" aria-live="polite"></p></div>
   </div></div>
 </section>
 
@@ -765,10 +769,10 @@ h2{font-size:clamp(28px,4.4vw,42px)}
   <div class="wrap two-col">
     <div>
       <span class="eyebrow">Our first initiative · The AI Contributor Registry</span>
-      <h2>You put in the hours. We believe you deserve a share.</h2>
-      <p class="lead">The late nights. The repeated corrections. The expertise you kept explaining. You invested more than a subscription fee. The Contributor Registry puts that effort on record, in your name, and adds you to the people we represent.</p>
-      <div class="notice"><b>Founding enrollment: the first 1,000 registrations are free.</b><span>Your first AI platform (ChatGPT, Claude, Gemini or Grok) and your registration cost nothing. Add other platforms anytime for a one-time $10 processing fee.</span><span class="f-count" hidden></span></div>
-      <div class="actions"><a class="btn" href="/register/#start">Register your contribution</a></div>
+      <h2>Your hours deserve more than a forgotten chat history.</h2>
+      <p class="lead">Turn your AI experience into a contribution record in your name. Document the time, expertise and effort you brought, and join the people asking for a share.</p>
+      <div class="notice"><b>Help build the case from the beginning.</b><span>Join the first 1,000 founding contributors. Your registration and your first AI platform (ChatGPT, Claude, Gemini or Grok) are free. Add other platforms anytime for a one-time $10 processing fee.</span><span class="f-count" hidden></span></div>
+      <div class="actions"><a class="btn" href="/register/#start">Become a founding contributor →</a></div>
       <p class="cta-promise">About 10 minutes · No password · No payment required</p>
     </div>
     <div class="ex-wrap"><div class="card profile" aria-label="Example contribution report">
@@ -792,14 +796,16 @@ h2{font-size:clamp(28px,4.4vw,42px)}
 <!-- 3. WHAT WE DO -->
 <section class="inst-sec rule-top">
   <div class="wrap">
-    <span class="eyebrow">What we do</span>
-    <h2>From individual experience to a collective voice.</h2>
+    <span class="eyebrow">Our vision</span>
+    <h2>AI will create historic wealth. <span class="grad-text">We believe it should flow back to people.</span></h2>
+    <p class="lead wide">We believe in universal high income: a future where the massive earnings of AI are shared fairly and evenly, not kept by a handful of companies. We think that is where the world is heading anyway. Nobody is building the system to get there, so we started building it ourselves, beginning with the people who helped build AI in the first place.</p>
     <ol class="work4">
-      <li><span class="pill now">Now</span><h3>Document</h3><p>Participants put their AI experience on record in the Contributor Registry.</p></li>
-      <li><span class="pill goal">Next</span><h3>Research</h3><p>We turn consented, anonymized records into findings about the human work behind AI.</p></li>
-      <li><span class="pill goal">Next</span><h3>Organize</h3><p>Thousands of records become one voice that is hard to ignore.</p></li>
-      <li><span class="pill goal">Goal</span><h3>Pursue funding</h3><p>We take those findings to partners, funders and decision makers to build a real contributor reward program.</p></li>
+      <li><span class="pill now">Now</span><h3>Put contributions on record</h3><p>The Contributor Registry documents the early adopters who spent their hours teaching, correcting and improving AI.</p></li>
+      <li><span class="pill goal">Next</span><h3>Build the fund</h3><p>Our goal is a fund financed by the AI labs, built to share their earnings with the people who helped create them.</p></li>
+      <li><span class="pill goal">Then</span><h3>Compensate the contributors</h3><p>The first share goes to the users who helped build and improve the models. That is the compensation we are pushing for.</p></li>
+      <li><span class="pill goal">Beyond</span><h3>Share it with everyone</h3><p>Once contributors are compensated, we want that fund to distribute AI's earnings evenly and broadly: the start of universal high income.</p></li>
     </ol>
+    <p class="vision-close"><b>A demand for compensation starts with a record of contribution.</b> Document the work. Build the evidence. Organize the contributors. Pursue the fund. <small>This is our goal and our belief. No fund or payout program exists today; we are building toward one.</small></p>
     <div class="prio">
       <span class="eyebrow">Current priority</span>
       <h3>Our first goal: 1,000 documented contributors.</h3>
@@ -897,7 +903,7 @@ h2{font-size:clamp(28px,4.4vw,42px)}
     <div class="founder-mini"><img src="movement/assets/founder-maor.jpg" alt="Maor, founder of Unveiled" width="880" height="1100" loading="lazy"></div>
     <div>
       <span class="eyebrow">Who runs Unveiled</span>
-      <h2>An initiative with a name and a face.</h2>
+      <h2>Technology can move forward without leaving its contributors behind.</h2>
       <p class="lead">Unveiled was founded by Maor, an entrepreneur of more than 18 years who watched technology wipe out his own industry once and rebuilt from scratch.</p>
       <p class="lead" style="margin-top:12px">We are independent: we take no money from AI companies, we publish our sources, and we tell participants exactly what exists today and what we are still working toward.</p>
       <a class="txtlink" href="/people/">Read the founder's letter →</a>
@@ -908,10 +914,10 @@ h2{font-size:clamp(28px,4.4vw,42px)}
 <section class="pg-sec share-sec">
   <div class="wrap"><div class="share-band">
     <span class="eyebrow">Spread the word</span>
-    <h2>Know someone who puts serious hours into AI?</h2>
-    <p>Send them Unveiled. Their hours deserve a record too, and every new contributor makes our collective call for compensation louder.</p>
+    <h2>Know someone who's spent hundreds of hours on AI? Send them this.</h2>
+    <p>They may have written those hours off. Give them a reason to look again.</p>
     <blockquote class="share-msg">You've put serious hours into AI. Unveiled is putting contributors like us on record and organizing to pursue a share of the value we helped create. Your first platform is free during founding enrollment: https://unveiled.pro/register/</blockquote>
-    <div class="share-row big"><button type="button" data-share="You've put serious hours into AI. Unveiled is putting contributors like us on record and organizing to pursue a share of the value we helped create. Your first platform is free during founding enrollment:" data-url="https://unveiled.pro/register/" data-where="share-band">Share</button><a data-wa="You've put serious hours into AI. Unveiled is putting contributors like us on record and organizing to pursue a share of the value we helped create. Your first platform is free during founding enrollment: https://unveiled.pro/register/" target="_blank" rel="noopener">WhatsApp</a><a data-sms="You've put serious hours into AI. Unveiled is putting contributors like us on record and organizing to pursue a share of the value we helped create. Your first platform is free during founding enrollment: https://unveiled.pro/register/">Text message</a><a data-mail="You've put serious hours into AI. Unveiled is putting contributors like us on record and organizing to pursue a share of the value we helped create. Your first platform is free during founding enrollment: https://unveiled.pro/register/">Email</a><button type="button" data-copy="You've put serious hours into AI. Unveiled is putting contributors like us on record and organizing to pursue a share of the value we helped create. Your first platform is free during founding enrollment: https://unveiled.pro/register/">Copy message</button></div>
+    <div class="share-row big"><button type="button" data-share="You've put serious hours into AI. Unveiled is putting contributors like us on record and organizing to pursue a share of the value we helped create. Your first platform is free during founding enrollment:" data-url="https://unveiled.pro/register/" data-where="share-band">Share Unveiled</button><a data-wa="You've put serious hours into AI. Unveiled is putting contributors like us on record and organizing to pursue a share of the value we helped create. Your first platform is free during founding enrollment: https://unveiled.pro/register/" target="_blank" rel="noopener">WhatsApp</a><a data-sms="You've put serious hours into AI. Unveiled is putting contributors like us on record and organizing to pursue a share of the value we helped create. Your first platform is free during founding enrollment: https://unveiled.pro/register/">Text message</a><a data-mail="You've put serious hours into AI. Unveiled is putting contributors like us on record and organizing to pursue a share of the value we helped create. Your first platform is free during founding enrollment: https://unveiled.pro/register/">Email</a><button type="button" data-copy="You've put serious hours into AI. Unveiled is putting contributors like us on record and organizing to pursue a share of the value we helped create. Your first platform is free during founding enrollment: https://unveiled.pro/register/">Copy message</button></div>
   </div></div>
 </section>
 
@@ -919,12 +925,13 @@ h2{font-size:clamp(28px,4.4vw,42px)}
 <section class="inst-sec rule-top" id="participate">
   <div class="wrap">
     <span class="eyebrow">Participate</span>
-    <h2>Three ways to stand with us.</h2>
+    <h2>You already put in the hours. <span class="grad-text">Now put them on record.</span></h2>
+    <p class="lead wide" style="margin-bottom:22px">Join the movement pursuing recognition and compensation for AI contributors, and help start the shift toward AI wealth that is shared by everyone.</p>
     <div class="part3">
-      <div><h3>Register your contribution</h3><p>Put your AI experience on record. Free during founding enrollment.</p><a class="btn" href="/register/#start">Register your contribution</a></div>
+      <div><h3>Register your contribution</h3><p>Put your AI experience on record. Free during founding enrollment.</p><a class="btn" href="/register/#start">Register my contribution →</a></div>
       <div><h3>Support the initiative</h3><p>A one-time or monthly contribution funds the registry, research and outreach.</p><a class="btn btn-quiet" href="/support/">Support the initiative</a></div>
-      <div><h3>Join the movement</h3><p>Not ready to register? Get founding updates, findings and ways to take part.</p>
-        <form class="join-form" data-source="home-participate"><input type="email" placeholder="you@example.com" required aria-label="Email"><button class="btn btn-quiet" type="submit">Join the movement</button></form>
+      <div><h3>Keep me informed</h3><p>Not ready to register? Get updates on the registry, research and our progress toward compensation.</p>
+        <form class="join-form" data-source="home-participate"><input type="email" placeholder="you@example.com" required aria-label="Email"><button class="btn btn-quiet" type="submit">Keep me informed</button></form>
         <p class="join-msg" aria-live="polite"></p></div>
     </div>
   </div>
