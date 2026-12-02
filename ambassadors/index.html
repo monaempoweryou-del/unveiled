@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Founding Ambassadors · Unveiled</title>
+<meta name="description" content="Help the people who built AI get counted. Become a Founding Ambassador: your own link, a public badge, and credit for every contributor you bring.">
+<meta property="og:title" content="Founding Ambassadors · Unveiled">
+<meta property="og:description" content="Help the people who built AI get counted. Become a Founding Ambassador: your own link, a public badge, and credit for every contributor you bring.">
+<meta property="og:image" content="https://unveiled.pro/movement/assets/og-register.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://unveiled.pro/movement/assets/og-register.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/movement/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/movement/assets/site.css?v=18">
+</head>
+<body>
+<header class="snav">
+  <div class="wrap">
+    <a class="snav-logo" href="/" aria-label="Unveiled home"><img src="/movement/assets/wordmark-dark.png" alt="Unveiled" width="120" height="23"></a>
+    <nav class="snav-links" aria-label="Main"><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/updates/">Research & Updates</a><a href="/people/">People</a><a href="/support/">Support</a></nav>
+    <a class="btn snav-cta" href="/register/#start">Register your contribution</a>
+    <details class="snav-m"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+      <nav class="snav-mp" aria-label="Mobile"><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/updates/">Research & Updates</a><a href="/people/">People</a><a href="/support/">Support</a><a class="btn" href="/register/#start">Register your contribution</a></nav>
+    </details>
+  </div>
+</header>
+<main>
+<section class="pg-hero">
+  <div class="wrap two wide-l" style="align-items:start">
+    <div>
+      <span class="eyebrow">Founding Ambassadors</span>
+      <h1>Bring your people. <span class="grad-text">Get counted with them.</span></h1>
+      <p class="lead">Millions of people spent real hours teaching AI and never thought twice about it. Founding Ambassadors are the creators, community leaders and early adopters who tell them. Every contributor you bring makes the push for compensation, and the road to universal high income, harder to ignore.</p>
+      <ul class="amb-perks">
+        <li><b>Your own link.</b> Every visitor, signup and registration you bring is credited to you.</li>
+        <li><b>A Founding Ambassador badge</b> on our public leaderboard, with your name or handle.</li>
+        <li><b>Shout-outs</b> in Unveiled and SI talk videos for top ambassadors.</li>
+        <li><b>A direct line</b> to the founder, and early access to what we build next.</li>
+      </ul>
+      <p class="amb-note">The program is free and voluntary. Ambassadors are not paid commissions today. If that changes, it will be announced here with written terms first.</p>
+    </div>
+    <form class="card lead-form cform" data-topic="ambassador" id="apply">
+      <h3 style="font-size:22px">Become a Founding Ambassador</h3>
+      <div><label>Name or handle</label><input name="name" autocomplete="name" required placeholder="How you want to appear on the leaderboard"></div>
+      <div><label>Email</label><input name="email" type="email" autocomplete="email" required></div>
+      <div><label>Where you'll share it</label><input name="detail" placeholder="e.g. TikTok @you, 12k followers; a Facebook group; a newsletter"></div>
+      <div><label>A few words</label><textarea name="message" rows="4" required placeholder="Why this matters to you, and how you plan to share it"></textarea></div>
+      <button class="btn" type="submit" style="justify-self:start">Apply to be an ambassador</button>
+      <p class="join-msg" aria-live="polite"></p>
+      <p class="amb-small">We reply personally with your link, usually within a day.</p>
+    </form>
+  </div>
+</section>
+
+<section class="pg-sec" id="leaderboard" style="padding-top:10px">
+  <div class="wrap" style="max-width:860px">
+    <span class="eyebrow">Leaderboard</span>
+    <h2>Founding Ambassadors</h2>
+    <p class="lead">Ranked by contributors registered through their link. Only ambassadors who chose to be listed appear here.</p>
+    <ol class="amb-board" id="amb-board"><li class="amb-empty">Loading the leaderboard…</li></ol>
+  </div>
+</section>
+
+<section class="pg-sec">
+  <div class="wrap">
+    <span class="eyebrow">How it works</span>
+    <h2>Three steps.</h2>
+    <div class="stepd">
+      <div class="card c"><span class="n">1</span><h3>Apply</h3><p>Tell us where you'll share Unveiled. We reply personally with your own link.</p></div>
+      <div class="card c"><span class="n">2</span><h3>Share your link</h3><p>Post it, pin it, put it in your bio. Point people to the calculator: "What could your AI hours be worth?" works.</p></div>
+      <div class="card c"><span class="n">3</span><h3>Climb the board</h3><p>Every registration through your link counts toward your rank. Top ambassadors get featured in our videos.</p></div>
+    </div>
+    <p class="amb-small" style="margin-top:18px">Already registered? Your personal invite link is on your confirmation screen: friends who join through it are counted as yours too.</p>
+  </div>
+</section>
+
+<style>
+.amb-perks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.amb-perks li{padding-left:26px;position:relative;font-size:16px;line-height:1.5}
+.amb-perks li::before{content:"";position:absolute;left:0;top:7px;width:12px;height:12px;border-radius:50%;background:#3D1F7A}
+.amb-note,.amb-small{font-size:13px;color:var(--muted,#6F6862);margin-top:14px}
+.amb-board{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px;counter-reset:amb}
+.amb-board li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:14px;background:var(--paper,#fff);border:1px solid var(--border,#E7E2DA);border-radius:14px;padding:14px 18px}
+.amb-board li.amb-empty{display:block;color:var(--muted,#6F6862)}
+.amb-rank{font-family:"Source Serif 4",Georgia,serif;font-size:24px;font-weight:700;color:#3D1F7A}
+.amb-name{font-weight:600;font-size:17px;overflow-wrap:anywhere}
+.amb-badge{display:inline-block;margin-left:8px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#3D1F7A;background:#F3EEFF;border-radius:999px;padding:3px 9px;vertical-align:middle}
+.amb-count{text-align:right;font-size:14px;color:var(--muted,#6F6862)}
+.amb-count b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:24px;color:var(--text,#1C1917)}
+</style>
+<script>
+(function(){
+  var K='sb_publishable_BYxqF1ViwTrfaI4RGhciVw_kgbt-pSA', ol=document.getElementById('amb-board');
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  fetch('https://eosvftmiwndmctrqprtz.supabase.co/rest/v1/rpc/uv_ambassador_board',{method:'POST',headers:{'Content-Type':'application/json',apikey:K,Authorization:'Bearer '+K},body:'{}'})
+    .then(function(r){return r.json()}).then(function(rows){
+      if(!Array.isArray(rows)||!rows.length){ ol.innerHTML='<li class="amb-empty">The first Founding Ambassadors are joining now. Apply above to be on this board.</li>'; return }
+      ol.innerHTML=rows.map(function(r,i){ return '<li><span class="amb-rank">'+(i+1)+'</span><span class="amb-name">'+esc(r.display_name)+'<span class="amb-badge">Founding Ambassador</span></span><span class="amb-count"><b>'+(r.registrations||0)+'</b>registered</span></li>' }).join('');
+    },function(){ ol.innerHTML='<li class="amb-empty">The leaderboard is loading slowly. Refresh in a moment.</li>' });
+})();
+</script>
+
+</main>
+<footer class="sfoot">
+  <div class="wrap">
+    <div class="sfoot-join">
+      <div><b>Believe AI prosperity should be shared? Stand with us.</b><p>Get founding updates, research findings and ways to take part. Document your AI experience whenever you're ready.</p></div>
+      <div><form class="join-form" data-source="footer"><input type="email" placeholder="you@example.com" aria-label="Email" required><button class="btn" type="submit">Join the movement</button></form><p class="join-msg" aria-live="polite"></p></div>
+    </div>
+    <div class="sfoot-grid">
+      <div class="sfoot-brand">
+        <img src="/movement/assets/wordmark-light.png" alt="Unveiled" width="130" height="25">
+        <p><b style="color:#fff">Independent Initiative for Shared AI Prosperity.</b> Documenting human contributions. Organizing a collective voice. Pursuing broader participation in AI's economic gains.</p>
+        <a class="btn" href="/register/#start">Register your contribution</a>
+      </div>
+      <div><h4>Explore</h4><a href="/">Home</a><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/updates/">Research & Updates</a><a href="/people/">People</a><a href="/calculator/">AI training calculator</a></div>
+      <div><h4>Participate</h4><a href="/register/#start">Register your contribution</a><a href="/support/">Support the initiative</a><a href="/ambassadors/">Founding Ambassadors</a><a href="/contact/">Contact us</a><a href="/registry/#faq">FAQ</a></div>
+      <div><h4>Legal</h4><a href="/legal/terms/">Terms of use</a><a href="/legal/privacy/">Registry privacy policy</a><p class="sfoot-mail">hello@unveiled.pro</p></div>
+    </div>
+    <p class="sfoot-fine">Unveiled is independent and not affiliated with OpenAI, Anthropic, Google or any AI company. The Unveiled Contributor Registry is operated by Unveiled. No compensation fund or payout program exists today; we are organizing to pursue one. &copy; 2026 Unveiled.</p>
+  </div>
+</footer>
+<script src="/movement/assets/uv-common.js?v=13" defer></script>
+</body>
+</html>
