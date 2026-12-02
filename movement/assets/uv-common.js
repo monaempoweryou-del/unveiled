@@ -45,7 +45,7 @@
       var btn=f.querySelector('button'); if(btn) btn.disabled=true; say('Saving…');
       post('participants',{email:em,updates_opt_in:true,via:viaTag(),source:((f.dataset.source||'join')+':'+location.pathname+'|'+srcTag()).slice(0,200)}).then(function(r){
         if(btn) btn.disabled=false;
-        if(r.ok||r.status===409){ say('You\'re in. Thank you for standing with us. Watch your inbox for founding updates.'); inp.value=''; ls('uv_joined','1'); var si=document.getElementById('uv-slide'); if(si) si.remove();
+        if(r.ok||r.status===409){ say('You\'re in. You will hear first when there is progress toward contributor recognition and funding.'); inp.value=''; ls('uv_joined','1'); var si=document.getElementById('uv-slide'); if(si) si.remove();
           ev('join_submit',f.dataset.source||'join'); post('funnel_events',{event:'join',session:sid(),data:{src:f.dataset.source||'join',path:location.pathname}}).catch(function(){}) }
         else say('Something went wrong. Please try again.');
       },function(){ if(btn) btn.disabled=false; say('Connection problem. Please try again.') });
@@ -61,7 +61,7 @@
       if(shown) return; var h=document.documentElement, frac=(h.scrollTop+innerHeight)/h.scrollHeight;
       if(frac<0.6||document.body.classList.contains('in-flow')) return; shown=true; window.removeEventListener('scroll',onS); ls('uv_slide_seen','1');
       var d=document.createElement('aside'); d.id='uv-slide'; d.className='uv-slide'; d.setAttribute('aria-label','Join the movement');
-      d.innerHTML='<button type="button" class="uv-x" aria-label="Close">×</button><b>Not ready to register?</b><p>Join the movement. Get founding updates, research findings and ways to take part.</p><form class="join-form" data-source="slide-in"><input type="email" placeholder="you@example.com" aria-label="Email" required><button class="btn" type="submit">Join the movement</button></form><p class="join-msg" aria-live="polite"></p>';
+      d.innerHTML='<button type="button" class="uv-x" aria-label="Close">×</button><b>Not ready to register?</b><p>Follow the progress toward contributor recognition and future funding, and come back to your record whenever you like.</p><form class="join-form" data-source="slide-in"><input type="email" placeholder="you@example.com" aria-label="Email" required><button class="btn" type="submit">Join the movement</button></form><p class="join-msg" aria-live="polite"></p>';
       document.body.appendChild(d); wireJoin(d.querySelector('form'));
       d.querySelector('.uv-x').addEventListener('click',function(){ d.remove() });
       requestAnimationFrame(function(){ d.classList.add('on') });
@@ -88,7 +88,7 @@
     if(!okEmail(g('cf-email'))||!g('cf-text')){ m.textContent='Add your email and a message.'; return }
     m.textContent='Sending…'; var em0=g('cf-email'), opt=document.getElementById('cf-optin').checked;
     post('contact_messages',{name:g('cf-name')||null,email:g('cf-email'),topic:g('cf-topic')||'other',message:g('cf-text')}).then(function(r){
-      if(r.ok){ m.textContent='Thank you. Your message reached us, and we\'ll reply by email.'; cf.reset(); if(opt) post('participants',{email:em0,updates_opt_in:true,source:'contact'}).catch(function(){}) }
+      if(r.ok){ m.textContent='Thank you. Your message arrived, and you will get a reply by email.'; cf.reset(); if(opt) post('participants',{email:em0,updates_opt_in:true,source:'contact'}).catch(function(){}) }
       else m.textContent='Something went wrong. Please email hello@unveiled.pro.';
     },function(){ m.textContent='Connection problem. Please email hello@unveiled.pro.' });
   });
@@ -113,5 +113,5 @@
   [].forEach.call(document.querySelectorAll('[data-copy]'),function(b){ b.addEventListener('click',function(){ var t=b.dataset.copy; post('funnel_events',{event:'share',session:'web',data:{path:location.pathname,where:'copy'}}).catch(function(){}); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){var o=b.textContent;b.textContent='Copied ✓';setTimeout(function(){b.textContent=o},1800)},function(){prompt('Copy this:',t)}) }) });
 
   // ---- real counter, only once it means something ----
-  if(document.querySelector('.f-count')) fetch(SB+'rpc/founding_registrations_count',{method:'POST',headers:{'Content-Type':'application/json',apikey:K,Authorization:'Bearer '+K},body:'{}'}).then(function(r){return r.json()}).then(function(n){ n=+n; if(n>=25){ [].forEach.call(document.querySelectorAll('.f-count'),function(el){el.textContent=n.toLocaleString('en-US')+' of 1,000 founding contributors on record';el.hidden=false}) } }).catch(function(){});
+  if(document.querySelector('.f-count')) fetch(SB+'rpc/founding_registrations_count',{method:'POST',headers:{'Content-Type':'application/json',apikey:K,Authorization:'Bearer '+K},body:'{}'}).then(function(r){return r.json()}).then(function(n){ n=+n; if(n>=25){ [].forEach.call(document.querySelectorAll('.f-count'),function(el){el.textContent=n.toLocaleString('en-US')+' of 1,000 founding contributors already on record';el.hidden=false}) } }).catch(function(){});
 })();
