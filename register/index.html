@@ -664,7 +664,7 @@ label[for="q-rate"],#q-rate{display:none!important}
 .calc-cta{width:100%;margin-top:18px}
 .calc-home .calc{border-radius:8px}
 </style>
-<link rel="stylesheet" href="/movement/assets/site-chrome.css?v=18">
+<link rel="stylesheet" href="/movement/assets/site-chrome.css?v=19">
 <link rel="icon" href="/movement/assets/favicon.png">
 </head>
 <body>
@@ -684,15 +684,15 @@ label[for="q-rate"],#q-rate{display:none!important}
   <div class="wrap hero-grid">
     <div>
       <span class="eyebrow">The AI Contributor Registry · Founding enrollment</span>
-      <h1>You put in the hours. <span class="grad-text">We believe you deserve a share.</span></h1>
-      <p class="lead">Every correction, every explanation, every prompt you rewrote helped make AI smarter. The value went to a few companies. Unveiled is putting contributors on record and fighting for their share of AI's gains. Start with yours.</p>
+      <h1>You put in the hours. <span class="grad-text">Give them a record in your name.</span></h1>
+      <p class="lead">Every correction, every explanation, every prompt you rewrote helped make AI smarter. We believe contributions like yours deserve recognition and a share of AI's gains. In about 10 minutes, you can document your experience in a free contribution report and register it as a dated record in your name.</p>
       <ul class="pains-s">
         <li>"Forty rewrites for one usable answer."</li>
         <li>"I basically taught it my job."</li>
         <li>"Then the update made my skill obsolete."</li>
       </ul>
-      <div class="launch"><b>Free during founding enrollment</b><span>Your first AI platform and your registration. First 1,000 registrations. No payment required.</span><span class="f-count" hidden></span></div>
-      <div class="actions"><a class="btn btn-xl" href="#submit" id="start-cta">Start my contribution record</a></div>
+      <div class="launch"><b>Free during founding enrollment</b><span>Your report for your first AI platform and your registration, for the first 1,000 contributors. No payment required.</span><span class="f-count" hidden></span></div>
+      <div class="actions"><a class="btn btn-xl" href="#submit" id="start-cta">Build my free contribution report</a></div>
       <p class="cta-promise">About 10 minutes · No password · ChatGPT, Claude, Gemini or Grok</p>
     </div>
     <div class="vwrap">
@@ -708,10 +708,10 @@ label[for="q-rate"],#q-rate{display:none!important}
 <section id="calc" class="calc-home">
   <div class="wrap calc-grid">
     <div class="calc-copy">
-      <span class="eyebrow">The compensation calculator</span>
+      <span class="eyebrow">The AI time calculator</span>
       <h2>What are your AI hours worth?</h2>
-      <p class="lead">Every hour you spent correcting, explaining and teaching AI was work the AI companies didn't pay for. Move the sliders and see what that time is worth.</p>
-      <p class="calc-note-s">You set the rate. This is what we believe your time deserves, not an assessment or a promise of payment.</p>
+      <p class="lead">Every hour you spent correcting, explaining and teaching AI was expertise you gave without being paid. Move the sliders and see what that time adds up to.</p>
+      <p class="calc-note-s">You set the rate. This is your own picture of what your time is worth, not an assessment or a promise of payment.</p>
     </div>
     <div class="calc" aria-labelledby="calc-h">
       <h3 id="calc-h" style="position:absolute;left:-9999px">Compensation calculator</h3>
@@ -722,10 +722,10 @@ label[for="q-rate"],#q-rate{display:none!important}
       <label for="rate">What an hour of your expertise is worth <b id="rate-v">$100 / hour</b></label>
       <input type="range" id="rate" min="25" max="350" step="5" value="100">
       <div class="result" aria-live="polite">
-        <span class="lbl">Your unpaid AI work</span>
+        <span class="lbl">The time you have given AI</span>
         <div class="big" id="tot">624 hours</div>
         <div class="weeks" id="wk">That's 16 full working weeks.</div>
-        <div class="val-l">What we believe that time is worth</div>
+        <div class="val-l">What that time is worth at your rate</div>
         <div class="val" id="val">$62,400</div>
         <div class="val-math" id="vmath">624 h × $100</div>
       </div>
@@ -744,7 +744,7 @@ label[for="q-rate"],#q-rate{display:none!important}
     </div>
 
     <div class="resume card" id="resume" hidden>
-      <div><b>Your contribution record is in progress.</b> <span>Continue where you left off.</span></div>
+      <div><b>Your contribution record is saved.</b> <span>Pick up right where you left off.</span></div>
       <button type="button" class="btn" id="resume-go">Continue</button>
     </div>
 
@@ -757,7 +757,7 @@ label[for="q-rate"],#q-rate{display:none!important}
       <!-- 1 IDENTIFY -->
       <div class="step" data-step="1">
         <h3 id="s1-h">Where did you put your expertise to work?</h3>
-        <p class="hint">Choose the AI tool you've used most. Your first platform is free during founding enrollment.</p>
+        <p class="hint">Start with the AI tool you've used most. Your first platform is free during founding enrollment, and you can add others later.</p>
         <div class="tools four" id="tools" role="radiogroup" aria-label="AI tool">
           <label class="tool"><input type="radio" name="tool" value="chatgpt"><img src="/movement/assets/ai-logos/openai.svg" alt="" width="30" height="30"><span>ChatGPT<small>OpenAI</small></span></label>
           <label class="tool"><input type="radio" name="tool" value="claude"><img src="/movement/assets/ai-logos/claude.svg" alt="" width="30" height="30"><span>Claude<small>Anthropic</small></span></label>
@@ -768,25 +768,25 @@ label[for="q-rate"],#q-rate{display:none!important}
           <div><label for="f-name">First name</label><input id="f-name" autocomplete="given-name"></div>
           <div><label for="f-email">Email</label><input id="f-email" type="email" autocomplete="email" placeholder="you@example.com"></div>
         </div>
-        <label class="perm"><input type="checkbox" id="f-optin" checked> Send me updates on the initiative's progress. You can unsubscribe anytime.</label>
+        <label class="perm"><input type="checkbox" id="f-optin" checked> Keep me posted on progress toward contributor recognition and funding. Unsubscribe anytime.</label>
         <p class="err" id="e1" aria-live="polite"></p>
-        <div class="nav-row"><span class="note">Your email saves your record and lets you access it later. No password.</span><button type="button" class="btn" data-next="2">Start my record</button></div>
+        <div class="nav-row"><span class="note">Your email keeps your record yours: it saves your progress and lets you come back to it. No password.</span><button type="button" class="btn" data-next="2">Start my record</button></div>
       </div>
 
       <!-- 2 DOCUMENT -->
       <div class="step" data-step="2" hidden>
         <h3 id="collect-h">Let's bring your experience into view.</h3>
-        <p class="hint">Choose how you want to build your record. Both count, and you can add detail later.</p>
+        <p class="hint">Pick the way that suits you. Both create a real record, and you can add more detail anytime.</p>
         <div class="modes" role="radiogroup" aria-label="How to build your record">
           <button type="button" class="mode" data-mode="quick" aria-pressed="false"><b>Quick record</b><span>About 1 minute · answer three questions</span></button>
           <button type="button" class="mode" data-mode="detail" aria-pressed="false"><b>Detailed record</b><span>About 3 minutes · let your AI summarize your history</span></button>
         </div>
-        <div class="prev-est card" id="prev-est" hidden><p>We have a previous estimate saved on this device. Use it for this report?</p><div class="pe-btns"><button type="button" class="ghostbtn" id="pe-yes">Use it</button><button type="button" class="ghostbtn" id="pe-no">Start fresh</button></div></div>
+        <div class="prev-est card" id="prev-est" hidden><p>You saved an estimate on this device earlier. Use it for this report?</p><div class="pe-btns"><button type="button" class="ghostbtn" id="pe-yes">Use it</button><button type="button" class="ghostbtn" id="pe-no">Start fresh</button></div></div>
         <div id="detail-panel" hidden><div id="collect"></div></div>
         <div id="quick-panel" hidden>
           <div id="qq-slot1"><div class="qq" id="qq">
           <h4>Quick questions</h4>
-          <p class="hint" style="margin:4px 0 14px">Add your own view of how you use AI. It fills any gaps your tools can't see, and it's marked as self-reported in your report.</p>
+          <p class="hint" style="margin:4px 0 14px">Tell it in your own words. Your answers fill in what your tools can't show, and they're marked as self-reported in your report.</p>
           <div class="qsl">
             <label for="q-hpw">Hours a week with AI tools <b id="q-hpw-v">6 hours</b></label>
             <input type="range" id="q-hpw" min="1" max="40" value="6">
@@ -833,21 +833,21 @@ label[for="q-rate"],#q-rate{display:none!important}
 
           <div class="ready card" id="ready">
             <span class="eyebrow">Your first contribution profile is ready</span>
-            <h3>Review it and register free.</h3>
-            <p>Once it's registered, you're not on your own: your record is counted among the contributors Unveiled represents and carried into our collective call for compensation. You can add other platforms whenever you choose.</p>
-            <button type="button" class="btn" data-next="4">Review and register free</button>
+            <h3>Make sure it's right, then register it free.</h3>
+            <p>Registering gives your experience a dated record in your name and counts you among the contributors calling for compensation together. You stay in control: add platforms, correct details or export your record whenever you choose.</p>
+            <button type="button" class="btn" data-next="4">Review my record</button>
           </div>
 
           <div class="dontstop" id="dontstop">
-            <b>Make it complete: add your other platforms</b>
-            <p class="mt-note">Most people work across more than one AI. Each added platform is a one-time $10 processing fee: instructions for that platform, analysis, merging into your profile and duplicate review. It broadens your record; it doesn't by itself change your score or establish compensation eligibility.</p>
+            <b>Used other AIs too? Add them to your record</b>
+            <p class="mt-note">If your experience spans more than one AI, your record can show it. Each added platform is a one-time $10 processing fee: instructions for that platform, analysis, merging into your profile and duplicate review. It broadens your record; it doesn't by itself change your score or establish compensation eligibility.</p>
             <div class="mt-list" id="mt-list"></div>
             <div class="mt-actions"><button type="button" class="btn btn-quiet" id="addtools" disabled>Choose platforms to add</button></div>
             <p class="note" id="mt-msg" aria-live="polite"></p>
           </div>
 
           <details class="more-rec" id="more-rec">
-            <summary>Make sure your record tells your story<small>Correct anything that's off and add what your AI missed. Optional.</small></summary>
+            <summary>Make sure your record tells your story<small>Correct anything that's off and add what your AI missed. Optional, and it's your call.</small></summary>
             <div id="qq-slot2"></div>
             <div class="form-grid" style="margin-top:14px">
               <div><label for="f-job">Profession or field</label><input id="f-job" placeholder="e.g. Nurse, designer, contractor"></div>
@@ -865,14 +865,14 @@ label[for="q-rate"],#q-rate{display:none!important}
 
       <!-- 4 REGISTER -->
       <div class="step" data-step="4" hidden>
-        <h3 style="font-size:clamp(24px,3.6vw,32px)">Your record is ready. Help others make theirs count.</h3>
-        <p class="hint">Registration is free during founding enrollment. Once registered, your record is counted among the contributors Unveiled represents, and we carry it into our collective call for compensation.</p>
+        <h3 style="font-size:clamp(24px,3.6vw,32px)">Your record is ready to register.</h3>
+        <p class="hint">Registration is free during founding enrollment. Once you register, your experience is dated and on record in your name, and you're counted among the contributors calling for compensation together.</p>
         <div class="mini card" id="mini"></div>
 
         <details class="support-wrap" id="support-wrap" open>
-          <summary id="support-sum">If you can, help build the initiative.</summary>
+          <summary id="support-sum">If you can, help keep registration free for the next person.</summary>
           <div class="supvid" id="supvid" hidden><video id="supvideo" controls playsinline preload="auto" poster="/movement/assets/support-video-poster.jpg" aria-label="Why support Unveiled, with captions"></video><button type="button" class="supsnd" id="supsnd" hidden>🔊 Tap for sound</button></div>
-          <p class="hint">A voluntary contribution helps us reach more contributors, keep records secure and carry our collective call for compensation to partners and funders.</p>
+          <p class="hint">A voluntary contribution helps more people like you put their experience on record, keeps every record secure, and turns contributors' experiences into research and outreach to partners and funders.</p>
           <div class="chipset sup-amts" role="group" aria-label="Contribution amount">
             <button type="button" class="chip" data-v="10" aria-pressed="false">$10</button>
             <button type="button" class="chip" data-v="25" aria-pressed="false">$25</button>
@@ -886,8 +886,8 @@ label[for="q-rate"],#q-rate{display:none!important}
         <label class="perm"><input type="checkbox" id="f-true"> I confirm this history came from my own AI accounts and I reviewed it.</label>
         <label class="perm"><input type="checkbox" id="share"> Optional: allow Unveiled to share my identifiable record with partners. Without this, only aggregated, anonymous findings are shared.</label>
         <div class="free-sub">
-          <button type="button" class="btn btn-free" id="freebtn">Register for free</button>
-          <p>No contribution needed. You're welcome here.</p>
+          <button type="button" class="btn btn-free" id="freebtn">Register my contribution free</button>
+          <p>No contribution needed. Your record counts the same either way.</p>
         </div>
         <p class="err" id="e4" aria-live="polite"></p>
         <p class="transp-s">Founding registration is free for the first 1,000 contributors. No compensation fund or payout program exists today; registering does not prove model training or create a right to compensation. Contributions are voluntary and not tax-deductible.</p>
@@ -899,18 +899,18 @@ label[for="q-rate"],#q-rate{display:none!important}
         <div class="done">
           <span class="eyebrow">Founding contributor</span>
           <h3 style="font-size:clamp(26px,4vw,38px)">Your contribution is on record.</h3>
-          <p class="hint">Thank you for joining Unveiled's founding contributors. Your submitted experience is now documented in the registry, and you're part of our collective call for compensation.</p>
+          <p class="hint">The time and expertise you gave AI now has a dated record in your name. You're one of the founding contributors, and your voice is part of the call for compensation.</p>
           <p class="thanks-amt" id="thanks-amt" hidden></p>
           <dl class="done-dl">
             <div><dt>Record reference</dt><dd id="d-ref"></dd></div>
             <div><dt>Registered</dt><dd id="d-date"></dd></div>
             <div><dt>Platforms included</dt><dd id="d-tools"></dd></div>
           </dl>
-          <div class="next-box"><b>What happens next?</b><p>Access your report anytime, add further platforms when you're ready, and receive updates about the initiative's progress and any future funded opportunities.</p><p><b>There's nothing else you need to submit today.</b></p></div>
+          <div class="next-box"><b>What happens next?</b><p>Your report is yours to download anytime. Add more platforms when you're ready, and you'll hear about progress toward contributor funding, including any future funded opportunity, as it happens.</p><p><b>There's nothing else you need to submit today.</b></p></div>
           <div class="report-actions" style="justify-content:flex-start"><button type="button" class="ghostbtn" id="dl2">Download my report</button><button type="button" class="ghostbtn" id="addmore">Add another platform</button></div>
           <div class="post-sup card" id="post-sup">
-            <b>Your record is in. Now help it carry weight.</b>
-            <p>Records don't move companies on their own; funding the work does. We have no other funder, by design. If you can, support the initiative. Registering stays free either way.</p>
+            <b>Your record is in. Want to help it carry more weight?</b>
+            <p>Records like yours build the case; funding the work is what carries it to the companies. Unveiled has no other funder, by design. If you can, your support keeps registration free for others and moves the work forward. Your registration is complete either way.</p>
             <div class="chipset ps-amts" role="group" aria-label="Support amount">
               <button type="button" class="chip" data-v="10" aria-pressed="false">$10</button>
               <button type="button" class="chip" data-v="25" aria-pressed="true">$25</button>
@@ -922,17 +922,17 @@ label[for="q-rate"],#q-rate{display:none!important}
           </div>
           <div class="numcard card" id="numcard" hidden>
             <b>What's your number? Share yours.</b>
-            <p>Your card shows your hours, not your record or your email. It carries your personal invite link, so friends who join are counted as yours.</p>
+            <p>Your card shows your hours only, never your record or your email. It carries your personal invite link, so friends who join are counted as yours.</p>
             <canvas id="nc-canvas" width="1080" height="1350" aria-label="Your share card"></canvas>
             <div class="inv-btns"><button type="button" class="btn" id="nc-share">Share my card</button><button type="button" class="ghostbtn" id="nc-dl">Download</button><button type="button" class="ghostbtn" id="nc-copy">Copy message</button></div>
           </div>
           <div class="invite card">
             <b>Who do you know who puts serious time into AI?</b>
-            <p>Send them Unveiled. Their hours deserve a record too, and every contributor who joins makes our collective call for compensation louder.</p>
+            <p>Their hours deserve a record too. Send them your link: every contributor who joins makes the call for compensation, yours included, louder.</p>
             <textarea id="inv-msg" rows="4"></textarea>
             <div class="inv-btns"><button type="button" class="btn" id="inv-copy">Copy message</button><a class="ghostbtn" id="inv-wa" href="#" target="_blank" rel="noopener">WhatsApp</a><a class="ghostbtn" id="inv-sms" href="#">Text message</a><button type="button" class="ghostbtn" id="inv-share" hidden>Share</button></div>
           </div>
-          <p class="note">To update, export or delete your record, email hello@unveiled.pro from the address you registered with.</p>
+          <p class="note">Your record stays in your control: to update, export or delete it, email hello@unveiled.pro from the address you registered with.</p>
         </div>
       </div>
     </div>
@@ -946,12 +946,12 @@ label[for="q-rate"],#q-rate{display:none!important}
       <details><summary>Is it really free?</summary><p>Yes. During founding enrollment, your contribution report from one AI tool and your registration are free for the first 1,000 completed founding registrations. No payment is required. Founding members will never be charged later for that registration.</p></details>
       <details><summary>What happens after the first 1,000?</summary><p>Registration will become paid once the founding allocation closes. The price hasn't been set yet, and it never applies to founding contributors.</p></details>
       <details><summary>Can I add more AI tools?</summary><p>Yes. After your first report, you can add ChatGPT, Claude, Gemini or Grok activity for a one-time processing fee per tool. Each addition is analyzed, checked for duplicates and merged into your report. More tools broaden your record; they don't automatically raise your score or establish compensation eligibility.</p></details>
-      <details><summary>What is the optional contribution for?</summary><p>It helps develop the reporting tools, maintain contributor records and organize outreach toward future funding. It's optional, it doesn't change your score or priority, and you can register free without it.</p></details>
+      <details><summary>What is the optional contribution for?</summary><p>It helps keep registration free for others, keeps contributor records secure, improves the reporting tools and funds outreach toward future funding. It's optional, it doesn't change your score or priority, and you can register free without it.</p></details>
       <details><summary>Is Unveiled pursuing legal action?</summary><p>With the right funding, our goal is to pursue every path toward compensation for contributors, which may include legal action. No lawsuit has been filed today. Unveiled is not a law firm: any legal action would be brought by licensed counsel. Registering a record does not make you a party to a lawsuit or a client of a law firm, and nothing on this site is legal advice.</p></details>
-      <details><summary>Will I get paid?</summary><p>Not yet, and we won't pretend otherwise. No compensation fund or payout program exists today, and we can't promise one. That's exactly what we're working to change. Every founding contributor on the record makes the case stronger.</p></details>
-      <details><summary>Do I need an account?</summary><p>No password. We use your email to confirm your record and to let you update, export or delete it.</p></details>
-      <details><summary>What happens to my data?</summary><p>We store only what you reviewed and approved. Data exports are analyzed in your browser. Identifiable records are never shared with external partners unless you opt in separately. You can export or delete your record anytime.</p></details>
-      <details><summary>How long does it take?</summary><p>About 10 minutes. Your report is created on the spot, and you can download it right away.</p></details>
+      <details><summary>Will I get paid?</summary><p>Not today, and nobody here will pretend otherwise. No compensation fund or payout program exists, no one can promise one, and registering does not make you eligible for payment. What you get today is your experience on record and a voice in the push for that future. Every founding contributor on the record makes the case stronger.</p></details>
+      <details><summary>Do I need an account?</summary><p>No password. Your email confirms your record and lets you update, export or delete it whenever you want.</p></details>
+      <details><summary>What happens to my data?</summary><p>Only what you reviewed and approved is stored. Data exports are analyzed in your own browser. Identifiable records are never shared with external partners unless you opt in separately. You can export or delete your record anytime.</p></details>
+      <details><summary>How long does it take?</summary><p>About 10 minutes. Your report is ready on the spot, and you can download it right away.</p></details>
     </div>
   </div>
 </section>
@@ -960,34 +960,34 @@ label[for="q-rate"],#q-rate{display:none!important}
   <div class="wrap">
     <div class="box">
       <h2>Your experience belongs in this conversation.</h2>
-      <p class="lead">You brought the knowledge. You worked through the mistakes. You know what it took to make these tools useful. We believe contributors deserve a share in AI's success, and we're organizing to fight for it.</p>
-      <a class="btn" href="#submit">Start my contribution record</a>
+      <p class="lead">You brought the knowledge. You worked through the mistakes. You know what it took to make these tools useful. We believe contributors like you deserve a share in AI's success. Put your experience on record and stand with the people pursuing it.</p>
+      <a class="btn" href="#submit">Build my free contribution report</a>
       <p class="fine">Free during founding enrollment · No payment required</p>
     </div>
   </div>
 </section>
 </main>
 <div class="mcta" id="mcta" aria-hidden="true">
-  <small>Free founding registration.</small>
+  <small>Your record is free during founding.</small>
   <a class="btn" href="#submit" tabindex="-1">Start my record</a>
 </div>
 <footer class="sfoot">
   <div class="wrap">
     <div class="sfoot-join">
-      <div><b>Believe AI prosperity should be shared? Stand with us.</b><p>Get founding updates, research findings and ways to take part. Document your AI experience whenever you're ready.</p></div>
+      <div><b>AI's future should include people like you.</b><p>Follow the progress toward contributor recognition and future funding. Put your own AI experience on record whenever you are ready.</p></div>
       <div><form class="join-form" data-source="footer"><input type="email" placeholder="you@example.com" aria-label="Email" required><button class="btn" type="submit">Join the movement</button></form><p class="join-msg" aria-live="polite"></p></div>
     </div>
     <div class="sfoot-grid">
       <div class="sfoot-brand">
         <img src="/movement/assets/wordmark-light.png" alt="Unveiled" width="130" height="25">
-        <p><b style="color:#fff">Independent Initiative for Shared AI Prosperity.</b> Documenting human contributions. Organizing a collective voice. Pursuing broader participation in AI's economic gains.</p>
+        <p><b style="color:#fff">Independent Initiative for Shared AI Prosperity.</b> Helping the people who taught AI put their contribution on record, speak with one voice, and pursue a share of what AI earns.</p>
         <a class="btn" href="/register/#start">Register your contribution</a>
       </div>
       <div><h4>Explore</h4><a href="/">Home</a><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/updates/">Research & Updates</a><a href="/people/">People</a><a href="/calculator/">AI training calculator</a></div>
       <div><h4>Participate</h4><a href="/register/#start">Register your contribution</a><a href="/support/">Support the initiative</a><a href="/ambassadors/">Founding Ambassadors</a><a href="/contact/">Contact us</a><a href="/registry/#faq">FAQ</a></div>
       <div><h4>Legal</h4><a href="/legal/terms/">Terms of use</a><a href="/legal/privacy/">Registry privacy policy</a><p class="sfoot-mail">hello@unveiled.pro</p></div>
     </div>
-    <p class="sfoot-fine">Unveiled is independent and not affiliated with OpenAI, Anthropic, Google or any AI company. The Unveiled Contributor Registry is operated by Unveiled. No compensation fund or payout program exists today; we are organizing to pursue one. &copy; 2026 Unveiled.</p>
+    <p class="sfoot-fine">Unveiled is independent and not affiliated with OpenAI, Anthropic, Google or any AI company. The Unveiled Contributor Registry is operated by Unveiled. No compensation fund or payout program exists today, and registering does not create eligibility for payment. Contributors are organizing to pursue one. &copy; 2026 Unveiled.</p>
   </div>
 </footer>
 <script src="/movement/assets/uv-common.js?v=13" defer></script>
@@ -1065,7 +1065,7 @@ label[for="q-rate"],#q-rate{display:none!important}
   function valid(step){
     if(step===1){
       readDetails(); var d=S.details;
-      if(!S.tools.length){$('e1').textContent='Choose the AI tool you use most.';return false}
+      if(!S.tools.length){$('e1').textContent='Pick the AI tool you use most to start your record.';return false}
       if(!d.name||!validEmail(d.email)){$('e1').textContent='Add your first name and a valid email.';return false}
       $('e1').textContent=''; renderCollect(); prefillQ(); joinList();
     }
@@ -1283,12 +1283,12 @@ label[for="q-rate"],#q-rate{display:none!important}
     if(p.built.length) fds+=finding('You built methods you rely on', fmt(p.built.length)+' workflow'+(p.built.length===1?'':'s')+' and project'+(p.built.length===1?'':'s')+' shaped through trial and error.', p.built);
     if(p.C||p.AM) fds+=finding('You kept showing up', (p.C?fmt(p.C)+' conversations':'')+(p.C&&p.AM?' across ':'')+(p.AM?fmt(p.AM)+' active months':'')+'. <small class="src">'+esc([p.Csrc,p.AMsrc].filter(Boolean).join(' · '))+'</small>', p.tasks);
     var html='<div class="rep" id="rep-doc">'+
-      '<div class="rep-h"><span class="tag">Your contribution profile</span><h3>'+(first?esc(first)+', here':'Here')+'\'s the experience you brought.</h3><p class="meta">'+esc(S.tools.map(function(t){return NAMES[t]}).join(', '))+' · '+R.date+'</p></div>'+
+      '<div class="rep-h"><span class="tag">Your contribution profile</span><h3>'+(first?esc(first)+', here':'Here')+'\'s the experience your submission brings into view.</h3><p class="meta">'+esc(S.tools.map(function(t){return NAMES[t]}).join(', '))+' · '+R.date+'</p></div>'+
       '<p class="narr">'+summary+'</p>'+
-      (p.H?'<div class="bigrow"><div><small>Your time invested</small><b>'+fmt(p.H)+' hours</b><em>'+esc(p.Hsrc)+'</em></div><div class="bigval">'+(p.rate?'<small>What we believe that time is worth</small><b>$'+fmt(val)+'</b><em>at $'+fmt(p.rate)+' an hour, the rate you chose · <button type="button" class="linkbtn rate-change">change</button></em>':'<small>What is an hour of your expertise worth?</small><div class="rate-pick"><button type="button" class="chip" data-rate="35">$35</button><button type="button" class="chip" data-rate="75">$75</button><button type="button" class="chip" data-rate="150">$150</button><label class="chip other-chip"><span>$</span><input class="rate-other" inputmode="numeric" placeholder="Other" aria-label="Other hourly rate"></label></div><em>Choose a rate to see what we believe your time is worth.</em>')+'</div></div><p class="intens">'+intensity+'</p>':'<p class="intens">This is your starting record. You can add more detail anytime.</p>')+
-      '<div class="fds">'+(fds||'<p class="intens">Add a few details below and your profile will fill in.</p>')+'</div>'+
+      (p.H?'<div class="bigrow"><div><small>Your time invested</small><b>'+fmt(p.H)+' hours</b><em>'+esc(p.Hsrc)+'</em></div><div class="bigval">'+(p.rate?'<small>What that time is worth at your rate</small><b>$'+fmt(val)+'</b><em>at $'+fmt(p.rate)+' an hour, the rate you chose · <button type="button" class="linkbtn rate-change">change</button></em>':'<small>What is an hour of your expertise worth?</small><div class="rate-pick"><button type="button" class="chip" data-rate="35">$35</button><button type="button" class="chip" data-rate="75">$75</button><button type="button" class="chip" data-rate="150">$150</button><label class="chip other-chip"><span>$</span><input class="rate-other" inputmode="numeric" placeholder="Other" aria-label="Other hourly rate"></label></div><em>Choose a rate to see what your time is worth.</em>')+'</div></div><p class="intens">'+intensity+'</p>':'<p class="intens">This is your starting record. You can add more detail anytime.</p>')+
+      '<div class="fds">'+(fds||'<p class="intens">This is your starting record. Add a few details below whenever you like, and your profile will fill in.</p>')+'</div>'+
       '<p class="onrec">This is the experience you can now put on record.</p>'+
-      '<details class="scoreinfo"><summary>Contribution profile score: '+p.score+' of 100 <small>v1</small></summary><p>Score v1 weighs time invested, volume of work, teaching and corrections, breadth of expertise, and how strong your evidence is ('+esc(p.src.join(', ')||'your answers')+'). "Not available" means we had no data for it, not that it didn\'t happen. The value figure is your hours at the rate you chose, a suggestion of what we believe that time deserves, not a promise of payment.</p></details>'+
+      '<details class="scoreinfo"><summary>Contribution profile score: '+p.score+' of 100 <small>v1</small></summary><p>Score v1 weighs time invested, volume of work, teaching and corrections, breadth of expertise, and how strong your evidence is ('+esc(p.src.join(', ')||'your answers')+'). "Not available" means we had no data for it, not that it didn\'t happen. The value figure is your hours at the rate you chose, your own picture of what that time is worth, not a promise of payment.</p></details>'+
       '</div>';
     $('myreport').innerHTML=html; save();
     [].forEach.call(document.querySelectorAll('#myreport [data-rate]'),function(b){b.addEventListener('click',function(){S.rate=+b.dataset.rate;save();buildReport()})});
@@ -1324,7 +1324,7 @@ label[for="q-rate"],#q-rate{display:none!important}
   // ---------- register ----------
   function buildMini(){
     var d=S.details; $('mini').innerHTML='<div><span class="tag">Your contribution record</span><b>'+esc(d.name?d.name+'\'s':'Your')+' AI contribution profile</b><small>'+esc(S.tools.map(function(t){return NAMES[t]}).join(', '))+(R&&R.hours?' · about '+fmt(R.hours)+' hours':'')+' · '+(R?R.date:'')+'</small></div>';
-    var paid=!!S.paidTools; $('support-wrap').open=!paid; $('support-sum').textContent=paid?'Optional: support the initiative':'If you can, help build the initiative.';
+    var paid=!!S.paidTools; $('support-wrap').open=!paid; $('support-sum').textContent=paid?'Optional: help keep registration free for others':'If you can, help keep registration free for the next person.';
     if(CFG.supportVideo && !$('support-wrap').hidden){ var v=$('supvideo'); var first=!v.getAttribute('src'); if(first){ v.src=CFG.supportVideo } $('supvid').hidden=false; if(first && $('support-wrap').open) uvAutoplay(v,$('supsnd')) }
   }
   $('support-wrap').addEventListener('toggle',function(){ var v=$('supvideo'); if(!v.getAttribute('src')) return; if(this.open && v.paused && v.currentTime===0) uvAutoplay(v,$('supsnd')); else if(!this.open) v.pause() });
@@ -1353,12 +1353,12 @@ label[for="q-rate"],#q-rate{display:none!important}
   $('paybtn').addEventListener('click',function(){ var v=S.amt; if(!v) return; register(v,function(){ var l=CFG.supportLinks[v]||CFG.supportLinks.custom; S.pendingSupport=v; save(); location.href=l }) });
 
   // ---------- done + share ----------
-  var INV="I just documented my AI experience with Unveiled. They're organizing contributors to pursue recognition and future compensation. The first AI platform is free during founding enrollment. Thought of you because you use AI a lot: ";
+  var INV="I just put my AI experience on record with Unveiled. Thought of you, because I know how much time you spend working with AI. It lets you document that experience free and join a movement pursuing future compensation for contributors. Take a look: ";
   function invLink(){ return 'https://unveiled.pro/register/?ref='+encodeURIComponent((S.submitted&&S.submitted.id)||'') }
   function showDone(amount){
     var s=S.submitted; if(!s) return;
     $('d-ref').textContent=s.id; $('d-date').textContent=new Date(s.t).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}); $('d-tools').textContent=s.tools.map(function(t){return NAMES[t]}).join(', ');
-    var ta=$('thanks-amt'); if(amount){ta.hidden=false;ta.textContent='Thank you for contributing $'+amount+' to help build the initiative.'} else ta.hidden=true;
+    var ta=$('thanks-amt'); if(amount){ta.hidden=false;ta.textContent='Thank you for your $'+amount+' contribution. You just helped keep registration free for the next contributor and moved the work forward.'} else ta.hidden=true;
     $('post-sup').hidden=!!amount;
     $('inv-msg').value=INV+invLink(); $('inv-wa').href='https://wa.me/?text='+encodeURIComponent(INV+invLink()); $('inv-sms').href='sms:?&body='+encodeURIComponent(INV+invLink());
     if(navigator.share) $('inv-share').hidden=false;
