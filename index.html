@@ -687,6 +687,33 @@ h2{font-size:clamp(28px,4.4vw,42px)}
 .calc-home .result .big{font-family:var(--serif)}
 .val-math{font-size:14px;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
 .calc-cta{width:100%;margin-top:18px}
+/* v20: stat band + proof strip */
+.stats-band{background:var(--ink);color:#F3EEFF;padding:56px 0 52px}
+.sb-live{display:grid;gap:6px;justify-items:start;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.12)}
+.sb-live span{font-size:15px;color:#C9BEF0}
+.sb-live b{font-family:var(--serif);font-size:clamp(40px,7vw,72px);line-height:1;font-weight:600;font-variant-numeric:tabular-nums;color:#fff;letter-spacing:-.01em}
+.sb-live small{font-size:13px;color:#A99BD8}
+.sb-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:28px}
+.sb-grid>div{display:grid;gap:6px;align-content:start;border-top:2px solid var(--violet-lll);padding-top:12px}
+.sb-grid b{font-family:var(--serif);font-size:clamp(30px,3.6vw,42px);line-height:1.02;font-weight:600;font-variant-numeric:tabular-nums;color:#fff}
+.sb-grid span{font-size:15px;color:#E4DCFB;line-height:1.4}
+.sb-grid a{font-size:12.5px;color:#A99BD8;text-decoration:underline;text-underline-offset:2px}
+.sb-grid .sb-zero{border-top-color:#F9A8C9}.sb-grid .sb-zero b{color:#FBCFE0}
+.sb-line{margin-top:30px;font-family:var(--serif);font-size:clamp(22px,2.8vw,30px);line-height:1.2;color:#fff}
+@media(max-width:820px){.sb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.proof{padding:72px 0}
+.proof h2{max-width:760px}
+.proof-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.proof-card{background:var(--paper);border:1px solid var(--border);border-radius:14px;padding:20px;display:grid;gap:10px;align-content:start}
+.proof-card b{font-size:14px;letter-spacing:.02em;color:var(--violet)}
+.proof-card q,.proof-card .pq{font-family:var(--serif);font-size:18px;line-height:1.35;quotes:"\201C" "\201D"}
+.proof-card a{font-size:12.5px;color:var(--muted)}
+.proof-close{margin-top:26px;font-size:17px;max-width:720px}
+@media(max-width:900px){.proof-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.proof-grid{grid-template-columns:1fr}.sb-grid{gap:20px 16px}.sb-grid span{font-size:14px}}
+.reveal-up{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.reveal-up.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal-up{opacity:1;transform:none;transition:none}}
 </style>
 <link rel="stylesheet" href="/movement/assets/site-chrome.css?v=19">
 <link rel="icon" href="/movement/assets/favicon.png">
@@ -697,9 +724,9 @@ h2{font-size:clamp(28px,4.4vw,42px)}
   <div class="wrap">
     <a class="snav-logo" href="/" aria-label="Unveiled home"><img src="/movement/assets/wordmark-dark.png" alt="Unveiled" width="120" height="23"></a>
     <nav class="snav-links" aria-label="Main"><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/updates/">Research & Updates</a><a href="/people/">People</a><a href="/support/">Support</a></nav>
-    <a class="btn snav-cta" href="/register/#start">Register your contribution</a>
+    <a class="btn snav-cta" href="/register/#start">Get on record</a>
     <details class="snav-m"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
-      <nav class="snav-mp" aria-label="Mobile"><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/updates/">Research & Updates</a><a href="/people/">People</a><a href="/support/">Support</a><a class="btn" href="/register/#start">Register your contribution</a></nav>
+      <nav class="snav-mp" aria-label="Mobile"><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/updates/">Research & Updates</a><a href="/people/">People</a><a href="/support/">Support</a><a class="btn" href="/register/#start">Get on record</a></nav>
     </details>
   </div>
 </header>
@@ -710,11 +737,11 @@ h2{font-size:clamp(28px,4.4vw,42px)}
 <section class="hero inst-hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow">Founding enrollment open · December 2026</span>
-      <h1>You put in the hours. <span class="grad-text">Your contribution deserves to be seen.</span></h1>
-      <p class="lead">The explanations. The repeated attempts. The expertise behind every correction. You showed AI how real work gets done, and we believe contributions like yours deserve recognition and compensation.</p>
-      <p class="lead lead2">Today, you can put that experience on record in your name, free. Then add your voice to the effort pursuing a future where the people who helped build AI share in what it earns.</p>
-      <div class="actions inst-actions"><a class="btn btn-xl" href="#calc">See what my AI hours add up to →</a><a class="txtlink" href="/register/#start">Build my free contribution report →</a></div>
+      <span class="eyebrow">Free · No cost to you · Founding enrollment open</span>
+      <h1>AI didn't learn your job in a lab. <span class="grad-text">It learned it from you.</span></h1>
+      <p class="lead">Every prompt you rewrote, every answer you corrected, every workflow you explained became real-world training data. That is what made these tools better, and it came from people like you.</p>
+      <p class="lead lead2">Put your hours on record in your name, free, and add them to the case for the people who built AI's data. We believe that work deserves a share of what AI earns.</p>
+      <div class="actions inst-actions"><a class="btn btn-xl" href="/register/#start">Put my AI hours on record →</a><a class="txtlink" href="#calc">See how many hours I've given AI →</a></div>
     </div>
     <div class="vwrap">
       <div class="video">
@@ -722,6 +749,39 @@ h2{font-size:clamp(28px,4.4vw,42px)}
       </div>
       <button class="snd" id="snd" type="button" aria-label="Play with sound">🔊 Watch with sound</button>
     </div>
+  </div>
+</section>
+
+<!-- v20: THE NUMBERS -->
+<section class="stats-band" aria-label="How much people put into AI">
+  <div class="wrap">
+    <div class="sb-live">
+      <span>Prompts sent to ChatGPT since you opened this page</span>
+      <b id="sb-live" aria-live="off">0</b>
+      <small>Counted at OpenAI's published rate of 2.5 billion prompts a day.</small>
+    </div>
+    <div class="sb-grid">
+      <div class="reveal-up"><b class="count" data-to="1.2" data-dec="1" data-suf=" billion">1.2 billion</b><span>people use OpenAI's products every week</span><a href="https://openai.com/index/devday-2026-recap/" target="_blank" rel="noopener">OpenAI, Sep 2026</a></div>
+      <div class="reveal-up"><b class="count" data-to="2.5" data-dec="1" data-suf=" billion">2.5 billion</b><span>prompts sent to ChatGPT every single day</span><a href="https://techcrunch.com/2025/07/21/chatgpt-users-send-2-5-billion-prompts-a-day/" target="_blank" rel="noopener">OpenAI via TechCrunch, Jul 2025</a></div>
+      <div class="reveal-up"><b class="count" data-to="36" data-dec="0" data-suf=" billion">36 billion</b><span>hours people spent in AI apps in the first half of 2026</span><a href="https://sensortower.com/blog/state-of-ai-2026" target="_blank" rel="noopener">Sensor Tower, 2026</a></div>
+      <div class="reveal-up sb-zero"><b>$0</b><span>paid to the people who sent them</span></div>
+    </div>
+    <p class="sb-line reveal-up">The prompts get counted. The people do not.</p>
+  </div>
+</section>
+
+<!-- v20: IN THEIR OWN WORDS -->
+<section class="proof">
+  <div class="wrap">
+    <span class="eyebrow">In their own words</span>
+    <h2>Your conversations help train their models. <span class="grad-text">They say so themselves.</span></h2>
+    <div class="proof-grid">
+      <div class="proof-card reveal-up"><b>OpenAI</b><q>we may use your content to train our models.</q><a href="https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance" target="_blank" rel="noopener">OpenAI help center</a></div>
+      <div class="proof-card reveal-up"><b>Anthropic</b><q>We will train new models using data from Free, Pro, and Max accounts when this setting is on</q><a href="https://www.anthropic.com/news/updates-to-our-consumer-terms" target="_blank" rel="noopener">Anthropic, Aug 2025</a></div>
+      <div class="proof-card reveal-up"><b>Google</b><p class="pq">With the setting on, Gemini chats are used to train its models, and some are read by human reviewers.</p><a href="https://support.google.com/gemini/answer/13594961" target="_blank" rel="noopener">Gemini Apps Privacy Hub (summary)</a></div>
+      <div class="proof-card reveal-up"><b>Meta</b><q>We use the information people share when interacting with our generative AI features ... to improve our products</q><a href="https://about.fb.com/news/2023/09/privacy-matters-metas-generative-ai-features/" target="_blank" rel="noopener">Meta newsroom</a></div>
+    </div>
+    <p class="proof-close">Before 2022, these models learned from text in research labs. Since then they have learned from billions of real conversations: how people work, think, talk and solve problems in every industry. We believe the people who supplied that data helped build the progress, and deserve a share of what it earns.</p>
   </div>
 </section>
 
@@ -751,7 +811,7 @@ h2{font-size:clamp(28px,4.4vw,42px)}
         <div class="val-math" id="vmath">624 h × $100</div>
       </div>
       <div class="calc-after"><b>That's your time. Don't leave it invisible.</b><span>Give it a dated record in your name and add your voice to the push for contributor compensation.</span></div>
-      <a class="btn calc-cta" href="/register/#start">Build my free contribution report →</a>
+      <a class="btn calc-cta" href="/register/#start">Add my hours to the case →</a>
     </div>
   </div>
 </section>
@@ -771,8 +831,8 @@ h2{font-size:clamp(28px,4.4vw,42px)}
       <span class="eyebrow">Start here · The AI Contributor Registry</span>
       <h2>Your hours deserve more than a forgotten chat history.</h2>
       <p class="lead">Put the expertise, corrections and effort you brought to AI into one clear record in your name, with a free report that shows what your experience is made of. Then stand with everyone else asking for a share.</p>
-      <div class="notice"><b>Be one of the first 1,000 founding contributors.</b><span>Your record helps build the case from day one. Your registration and your first AI platform (ChatGPT, Claude, Gemini or Grok) are free. Add other platforms anytime for a one-time $10 processing fee.</span><span class="f-count" hidden></span></div>
-      <div class="actions"><a class="btn" href="/register/#start">Register my contribution free →</a></div>
+      <div class="notice"><b>Be one of the first 1,000 founding contributors.</b><span>Your record helps build the case from day one. Your report, your record and every AI platform you use (ChatGPT, Claude, Gemini, Grok) are free. No cost to you.</span><span class="f-count" hidden></span></div>
+      <div class="actions"><a class="btn" href="/register/#start">Add my record to the case →</a></div>
       <p class="cta-promise">About 10 minutes · No password · No payment required</p>
     </div>
     <div class="ex-wrap"><div class="card profile" aria-label="Example contribution report">
@@ -800,12 +860,12 @@ h2{font-size:clamp(28px,4.4vw,42px)}
     <h2>AI will create historic wealth. <span class="grad-text">People like you should share in it.</span></h2>
     <p class="lead wide">You helped AI learn. We believe that should lead to universal high income: a future where AI's massive earnings are shared fairly and evenly, not kept by a handful of companies. Nobody else is building the path there, so the work has started, beginning with the people who helped build AI in the first place. People like you.</p>
     <ol class="work4">
-      <li><span class="pill now">Now</span><h3>Put your contribution on record</h3><p>Document the hours you spent teaching, correcting and improving AI, in a dated record in your name.</p></li>
-      <li><span class="pill goal">Next</span><h3>Build the fund</h3><p>The goal: a fund financed by the AI labs, built to share their earnings with the people who helped create them.</p></li>
-      <li><span class="pill goal">Then</span><h3>Compensate the contributors</h3><p>The first share would go to users like you, who helped build and improve the models. That is the compensation this movement is pursuing.</p></li>
-      <li><span class="pill goal">Beyond</span><h3>Share it with everyone</h3><p>After contributors, the goal is for that fund to share AI's earnings evenly and broadly: the start of universal high income.</p></li>
+      <li><span class="pill now">1 · Now</span><h3>Collect: put your hours on record</h3><p>Every record joins a growing dataset of real human AI use: who taught AI what, in which field, and how much it took. Free for everyone.</p></li>
+      <li><span class="pill goal">2 · Next</span><h3>Research: turn records into evidence</h3><p>We analyze the records and publish the findings, building the case that real people's data drove AI's progress. This work has already started.</p></li>
+      <li><span class="pill goal">3 · Then</span><h3>Fund and represent</h3><p>With enough records and support, we build legal representation and pursue compensation through agreements with AI companies or, if needed, legal action.</p></li>
+      <li><span class="pill goal">4 · Goal</span><h3>Share: contributors first, then everyone</h3><p>Compensation for the people who built AI's data first, then AI's earnings shared broadly: the start of universal high income.</p></li>
     </ol>
-    <p class="vision-close"><b>Your record is where it starts.</b> A push for compensation needs proof of contribution: your experience, documented, standing next to thousands of others. <small>This is a goal and a belief. No fund or payout program exists today, and registering does not make anyone eligible for payment. It puts your contribution on record while the work toward a fund goes on.</small></p>
+    <p class="vision-close"><b>Your record is where it starts.</b> A case for compensation needs proof of contribution: your experience, documented, standing next to thousands of others. Every record is timestamped, and we're pushing for founding contributors to be recognized first. <small>This is a goal and a belief. No fund or payout program exists today, and registering does not make anyone eligible for payment. It puts your contribution on record while the work toward a fund goes on.</small></p>
     <div class="prio">
       <span class="eyebrow">Where things stand</span>
       <h3>The first milestone: 1,000 founding contributors.</h3>
@@ -928,7 +988,7 @@ h2{font-size:clamp(28px,4.4vw,42px)}
     <h2>You already put in the hours. <span class="grad-text">Now put them on record.</span></h2>
     <p class="lead wide" style="margin-bottom:22px">Put your experience on record today, and add your voice to the push for contributor recognition, compensation and a future where AI's wealth is shared by everyone.</p>
     <div class="part3">
-      <div><h3>Register your contribution</h3><p>Build your free contribution report and get a dated record in your name. Free during founding enrollment.</p><a class="btn" href="/register/#start">Register my contribution free →</a></div>
+      <div><h3>Get on record</h3><p>Build your free contribution report and get a dated record in your name. Free during founding enrollment.</p><a class="btn" href="/register/#start">Add my record to the case →</a></div>
       <div><h3>Help keep registration free</h3><p>A one-time or monthly contribution helps others register free and turns contributors' experiences into research and outreach.</p><a class="btn btn-quiet" href="/support/">Help keep registration free</a></div>
       <div><h3>Follow the progress</h3><p>Not ready to register? Hear first when there is news on contributor recognition and future funding.</p>
         <form class="join-form" data-source="home-participate"><input type="email" placeholder="you@example.com" required aria-label="Email"><button class="btn btn-quiet" type="submit">Follow the progress</button></form>
@@ -940,8 +1000,8 @@ h2{font-size:clamp(28px,4.4vw,42px)}
 </main>
 
 <div class="mcta" id="mcta" aria-hidden="true">
-  <small>Your record is free during founding.</small>
-  <a class="btn" href="/register/#start" tabindex="-1">Register free</a>
+  <small>Free. No cost to you.</small>
+  <a class="btn" href="/register/#start" tabindex="-1">Get on record</a>
 </div>
 
 <footer class="sfoot">
@@ -954,10 +1014,10 @@ h2{font-size:clamp(28px,4.4vw,42px)}
       <div class="sfoot-brand">
         <img src="/movement/assets/wordmark-light.png" alt="Unveiled" width="130" height="25">
         <p><b style="color:#fff">Independent Initiative for Shared AI Prosperity.</b> Helping the people who taught AI put their contribution on record, speak with one voice, and pursue a share of what AI earns.</p>
-        <a class="btn" href="/register/#start">Register your contribution</a>
+        <a class="btn" href="/register/#start">Get on record</a>
       </div>
       <div><h4>Explore</h4><a href="/">Home</a><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/updates/">Research & Updates</a><a href="/people/">People</a><a href="/calculator/">AI training calculator</a></div>
-      <div><h4>Participate</h4><a href="/register/#start">Register your contribution</a><a href="/support/">Support the initiative</a><a href="/ambassadors/">Founding Ambassadors</a><a href="/contact/">Contact us</a><a href="/registry/#faq">FAQ</a></div>
+      <div><h4>Participate</h4><a href="/register/#start">Get on record</a><a href="/support/">Support the initiative</a><a href="/ambassadors/">Founding Ambassadors</a><a href="/contact/">Contact us</a><a href="/registry/#faq">FAQ</a></div>
       <div><h4>Legal</h4><a href="/legal/terms/">Terms of use</a><a href="/legal/privacy/">Registry privacy policy</a><p class="sfoot-mail">hello@unveiled.pro</p></div>
     </div>
     <p class="sfoot-fine">Unveiled is independent and not affiliated with OpenAI, Anthropic, Google or any AI company. The Unveiled Contributor Registry is operated by Unveiled. No compensation fund or payout program exists today, and registering does not create eligibility for payment. Contributors are organizing to pursue one. &copy; 2026 Unveiled.</p>
@@ -1147,6 +1207,26 @@ document.getElementById("g-more").addEventListener("toggle",function(){window.di
     document.getElementById('vmath').textContent=f(tot)+' h × $'+r;
     try{ localStorage.setItem('uv_calc',JSON.stringify({hpw:hv,yrs:yv,rate:r})) }catch(e){} }
   [h,y,rt].forEach(function(i){i.addEventListener('input',u)}); u();
+})();
+</script>
+<script>
+/* v20: live prompt ticker, count-up stats, gentle reveal */
+(function(){
+  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var live=document.getElementById('sb-live'), rate=2.5e9/86400, t0=Date.now();
+  function tick(){ if(live) live.textContent=Math.floor((Date.now()-t0)/1000*rate).toLocaleString('en-US') }
+  if(live){ tick(); setInterval(tick, still?1000:80) }
+  function fmt(v,d){ return d?v.toFixed(d):Math.round(v).toLocaleString('en-US') }
+  function run(el){ var to=+el.dataset.to, d=+(el.dataset.dec||0), suf=el.dataset.suf||'';
+    if(still){ el.textContent=fmt(to,d)+suf; return }
+    var start=null; function step(ts){ if(!start) start=ts; var p=Math.min(1,(ts-start)/1400), e=1-Math.pow(1-p,3);
+      el.textContent=fmt(to*e,d)+suf; if(p<1) requestAnimationFrame(step) } requestAnimationFrame(step) }
+  var items=[].slice.call(document.querySelectorAll('.reveal-up')), counts=[].slice.call(document.querySelectorAll('.count'));
+  if(!('IntersectionObserver' in window)){ items.forEach(function(e){e.classList.add('in')}); return }
+  counts.forEach(function(c){ c.textContent=fmt(0,+(c.dataset.dec||0))+(c.dataset.suf||'') });
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; e.target.classList.add('in');
+    var c=e.target.querySelector('.count'); if(c) run(c); io.unobserve(e.target) }) },{threshold:.25});
+  items.forEach(function(e){ io.observe(e) });
 })();
 </script>
 </body>
