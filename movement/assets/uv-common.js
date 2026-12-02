@@ -69,8 +69,9 @@
     b.addEventListener('click',function(){
       var text=b.dataset.share, url=b.dataset.url||'https://unveiled.pro/';
       post('funnel_events',{event:'share',session:'web',data:{path:location.pathname,where:b.dataset.where||''}}).catch(function(){});
-      if(navigator.share){ navigator.share({text:text,url:url}).catch(function(){}); return }
-      var full=text+' '+url; (navigator.clipboard?navigator.clipboard.writeText(full):Promise.reject()).then(function(){ var o=b.textContent; b.textContent='Copied ✓'; setTimeout(function(){b.textContent=o},1800) },function(){ prompt('Copy this:',full) });
+      var inline=text.indexOf(url)>-1;
+      if(navigator.share){ navigator.share(inline?{text:text}:{text:text,url:url}).catch(function(){}); return }
+      var full=inline?text:text+' '+url; (navigator.clipboard?navigator.clipboard.writeText(full):Promise.reject()).then(function(){ var o=b.textContent; b.textContent='Copied ✓'; setTimeout(function(){b.textContent=o},1800) },function(){ prompt('Copy this:',full) });
     });
   });
   [].forEach.call(document.querySelectorAll('[data-wa]'),function(a){ a.href='https://wa.me/?text='+encodeURIComponent(a.dataset.wa) });
