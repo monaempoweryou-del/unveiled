@@ -517,6 +517,24 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
 .sub-h{margin:22px 0 10px;font-size:17px}
 label small{font-weight:400;color:var(--faint)}
 .support-wrap{margin-top:22px;border-color:var(--violet-lll)}
+/* v21 share gate */
+.sg-ov{position:fixed;inset:0;z-index:200;background:rgba(22,17,43,.62);display:flex;align-items:flex-end;justify-content:center;padding:16px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+@media(min-width:640px){.sg-ov{align-items:center}}
+.sg-box{background:var(--paper,#fff);color:var(--text,#16112B);width:100%;max-width:520px;max-height:calc(100vh - 32px);overflow:auto;border-radius:16px;padding:26px 22px 22px;box-shadow:0 24px 60px rgba(22,17,43,.35)}
+.sg-box .eyebrow{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--violet,#6C3CE0);font-weight:700}
+.sg-box h3{font-size:clamp(22px,3.4vw,28px);line-height:1.15;margin:8px 0 10px}
+.sg-box p{margin:0 0 12px;line-height:1.5}
+.sg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0 8px}
+.sg-grid a,.sg-grid button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:10px;border:1px solid var(--border,#E4DEF5);background:var(--cream,#FAF7F2);color:inherit;font-weight:600;font-size:15px;font-family:inherit;text-decoration:none;cursor:pointer;padding:0 10px}
+.sg-grid .sg-wide{grid-column:1/-1;background:var(--violet,#6C3CE0);color:#fff;border-color:transparent}
+.sg-grid .sg-on{border-color:var(--violet,#6C3CE0);box-shadow:inset 0 0 0 1px var(--violet,#6C3CE0)}
+.sg-grid .sg-on::after{content:"✓";color:var(--violet,#6C3CE0)}
+.sg-grid .sg-wide.sg-on::after{color:#fff}
+.sg-st{font-size:14px;color:var(--faint,#6B6485);min-height:20px}
+.sg-done{width:100%;margin-top:6px}
+.sg-done[disabled]{opacity:.45;cursor:not-allowed}
+.sg-alt{display:block;margin:14px auto 0;background:none;border:0;color:var(--violet,#6C3CE0);font-weight:600;font-size:15px;font-family:inherit;text-decoration:underline;cursor:pointer;min-height:44px}
+
 .support-wrap[open]{padding-bottom:18px}
 .numcard canvas{width:100%;max-width:360px;height:auto;display:block;border-radius:14px;margin:12px 0;box-shadow:0 10px 30px -12px rgba(42,20,88,.5)}
 .supvid{position:relative;border-radius:16px;overflow:hidden;margin-bottom:12px;background:#15102a;max-width:420px}
@@ -899,7 +917,27 @@ label[for="q-rate"],#q-rate{display:none!important}
         <label class="perm"><input type="checkbox" id="share"> Optional: allow Unveiled to share my identifiable record with partners and with legal representatives working on contributor compensation. Without this, only aggregated, anonymous findings are shared.</label>
         <div class="free-sub">
           <button type="button" class="btn btn-free" id="freebtn">Put my record in the case</button>
-          <p>No contribution needed. Your record counts the same either way.</p>
+          <p>Can't contribute right now? No problem. Share Unveiled with one person instead, and your registration is complete.</p>
+        </div>
+        <div class="sg-ov" id="sg" role="dialog" aria-modal="true" aria-labelledby="sg-h" hidden>
+          <div class="sg-box">
+            <span class="eyebrow">One last step · takes 10 seconds</span>
+            <h3 id="sg-h">No contribution? No problem. Bring one person with you.</h3>
+            <p>Unveiled stays free because members do one of two things: support the work, or share it. Think of one person who uses AI a lot, a coworker, a friend, someone in your family, and send them the link. Every new record makes the case stronger, including yours.</p>
+            <div class="sg-grid" id="sg-grid">
+              <button type="button" class="sg-wide" data-m="native" id="sg-native" hidden>Share with someone</button>
+              <a href="#" data-m="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+              <a href="#" data-m="sms">Text message</a>
+              <a href="#" data-m="facebook" target="_blank" rel="noopener">Facebook</a>
+              <a href="#" data-m="x" target="_blank" rel="noopener">X</a>
+              <a href="#" data-m="linkedin" target="_blank" rel="noopener">LinkedIn</a>
+              <button type="button" data-m="copy">Copy link</button>
+            </div>
+            <p class="sg-st" id="sg-st" aria-live="polite">Share once to finish your registration.</p>
+            <button type="button" class="btn sg-done" id="sg-done" disabled>Complete my registration</button>
+            <p class="err" id="sg-err" aria-live="polite"></p>
+            <button type="button" class="sg-alt" id="sg-alt">I'd rather contribute instead</button>
+          </div>
         </div>
         <p class="err" id="e4" aria-live="polite"></p>
         <p class="transp-s">Registering is free. No compensation fund or payout program exists today; registering does not prove model training or create a right to compensation. Contributions are voluntary and not tax-deductible.</p>
@@ -1362,7 +1400,32 @@ label[for="q-rate"],#q-rate{display:none!important}
         else { $('e4').textContent='We couldn\'t save your record just now. Nothing was charged and your profile is still here. Please try again.' }
       },function(){ busy(false); $('e4').textContent='Connection problem. Nothing was charged and your profile is still here. Please try again.' });
   }
-  $('freebtn').addEventListener('click',function(){ register(0,function(){ showDone(0) }) });
+  // v21: no contribution -> share gate before the record is saved
+  var sgShared=false;
+  function sgLink(){ var id=S.recNo||(S.recNo=recNo()); save(); return 'https://unveiled.pro/register/?ref='+encodeURIComponent(id)+'&via=share' }
+  function sgMsg(){ return "I just put my AI experience on record with Unveiled. Thought of you, because I know how much you use AI. It's free: you document the time you've put into AI and join the push for people like us to be compensated. Takes a few minutes: " }
+  function sgOpen(){
+    readDetails(); var d=S.details; if(!d.name||!validEmail(d.email)){ $('e4').textContent='Your name and email are missing. Go back to the first step.'; return }
+    if(!$('f-true').checked){ $('e4').textContent='Please confirm the history came from your own AI accounts.'; return }
+    $('e4').textContent=''; var L=sgLink(), M=sgMsg(), eL=encodeURIComponent(L), eM=encodeURIComponent(M);
+    var h={whatsapp:'https://wa.me/?text='+encodeURIComponent(M+L),sms:'sms:?&body='+encodeURIComponent(M+L),facebook:'https://www.facebook.com/sharer/sharer.php?u='+eL,x:'https://twitter.com/intent/tweet?text='+eM+'&url='+eL,linkedin:'https://www.linkedin.com/sharing/share-offsite/?url='+eL};
+    [].forEach.call(document.querySelectorAll('#sg-grid a'),function(a){ a.href=h[a.dataset.m] });
+    if(navigator.share) $('sg-native').hidden=false;
+    $('sg').hidden=false; document.body.style.overflow='hidden'; track('share_gate_view'); setTimeout(function(){ ($('sg-native').hidden?document.querySelector('#sg-grid a'):$('sg-native')).focus() },30);
+  }
+  function sgClose(){ $('sg').hidden=true; document.body.style.overflow='' }
+  function sgMark(el,m){ sgShared=true; el.classList.add('sg-on'); $('sg-done').disabled=false; $('sg-st').textContent='Thank you. You can share more, or finish below.'; track('share',{m:'gate_'+m}) }
+  $('sg-grid').addEventListener('click',function(e){ var el=e.target.closest('[data-m]'); if(!el) return; var m=el.dataset.m;
+    if(m==='native'){ navigator.share({text:sgMsg(),url:sgLink()}).then(function(){ sgMark(el,m) },function(){}); return }
+    if(m==='copy'){ (navigator.clipboard?navigator.clipboard.writeText(sgMsg()+sgLink()):Promise.reject()).then(function(){ el.textContent='Link copied'; sgMark(el,m) },function(){ $('sg-st').textContent=sgMsg()+sgLink(); sgMark(el,m) }); return }
+    sgMark(el,m) });
+  $('sg-done').addEventListener('click',function(){ if(!sgShared) return; var b=this; b.disabled=true; b.textContent='Saving your record…'; $('sg-err').textContent='';
+    register(0,function(){ sgClose(); track('share_gate_done'); showDone(0) }) });
+  new MutationObserver(function(){ if($('sg').hidden||!$('e4').textContent) return; $('sg-err').textContent=$('e4').textContent; var b=$('sg-done'); b.disabled=false; b.textContent='Complete my registration' }).observe($('e4'),{childList:true,characterData:true,subtree:true});
+  $('sg-alt').addEventListener('click',function(){ sgClose(); $('support-wrap').open=true; $('support-wrap').scrollIntoView({behavior:'smooth',block:'start'}) });
+  $('sg').addEventListener('click',function(e){ if(e.target===this) sgClose() });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!$('sg').hidden) sgClose() });
+  $('freebtn').addEventListener('click',function(){ if(S.submitted) return showDone(0); sgOpen() });
   $('paybtn').addEventListener('click',function(){ var v=S.amt; if(!v) return; register(v,function(){ var l=CFG.supportLinks[v]||CFG.supportLinks.custom; S.pendingSupport=v; save(); location.href=l }) });
 
   // ---------- done + share ----------
