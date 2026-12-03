@@ -671,10 +671,10 @@ label[for="q-rate"],#q-rate{display:none!important}
 <header class="snav">
   <div class="wrap">
     <a class="snav-logo" href="/" aria-label="Unveiled home"><img src="/movement/assets/wordmark-dark.png" alt="Unveiled" width="120" height="23"></a>
-    <nav class="snav-links" aria-label="Main"><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/updates/">Research & Updates</a><a href="/people/">People</a><a href="/support/">Support</a></nav>
+    <nav class="snav-links" aria-label="Main"><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/research/">Research</a><a href="/people/">People</a><a href="/support/">Support</a></nav>
     <a class="btn snav-cta" href="/register/#start">Get on record</a>
     <details class="snav-m"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
-      <nav class="snav-mp" aria-label="Mobile"><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/updates/">Research & Updates</a><a href="/people/">People</a><a href="/support/">Support</a><a class="btn" href="/register/#start">Get on record</a></nav>
+      <nav class="snav-mp" aria-label="Mobile"><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/research/">Research</a><a href="/people/">People</a><a href="/support/">Support</a><a class="btn" href="/register/#start">Get on record</a></nav>
     </details>
   </div>
 </header>
@@ -691,7 +691,7 @@ label[for="q-rate"],#q-rate{display:none!important}
         <li>"I basically taught it my job."</li>
         <li>"Then the update made my skill obsolete."</li>
       </ul>
-      <div class="launch"><b>Free during founding enrollment</b><span>Your report, your record and every AI platform you add. No cost to you.</span><span class="f-count" hidden></span></div>
+      <div class="launch"><b>Free for everyone · Members get more</b><span>Your report, your record and every AI platform, free. Plus a Founding Contributor number, research before the public, AI privacy alerts and a vote on what we do next.</span><span class="f-count" hidden></span></div>
       <div class="actions"><a class="btn btn-xl" href="#submit" id="start-cta">Put my AI hours on record</a></div>
       <p class="cta-promise">About 10 minutes · No password · ChatGPT, Claude, Gemini or Grok</p>
     </div>
@@ -748,6 +748,18 @@ label[for="q-rate"],#q-rate{display:none!important}
       <button type="button" class="btn" id="resume-go">Continue</button>
     </div>
 
+<div class="perks card">
+  <style>.perks{padding:22px 24px;margin:0 0 22px}.perks h3{margin:0 0 4px;font-size:22px}.perks>p{margin:0 0 14px;color:var(--muted,#6F6862)}.perks ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 22px}.perks li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}.perks li i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--tint,#F3EEFF);color:var(--violet,#6C3CE0);display:grid;place-items:center;font-weight:700;font-size:14px}.perks li b{display:block}.perks li span{font-size:14px;color:var(--muted,#6F6862);line-height:1.5}</style>
+  <h3>Free to join. Here's what you get.</h3>
+  <p>On top of your record and your report, every member gets:</p>
+  <ol>
+    <li><i>1</i><div><b>Your Founding Contributor number</b><span>A permanent, timestamped number on your record, like Founding Contributor #142.</span></div></li>
+    <li><i>2</i><div><b>First to know, always</b><span>Every research brief 48 hours before the public, plus a short monthly member briefing.</span></div></li>
+    <li><i>3</i><div><b>AI privacy alerts</b><span>We tell you when ChatGPT, Claude, Gemini or Meta changes how it uses your chats, and how to opt out.</span></div></li>
+    <li><i>4</i><div><b>A real vote</b><span>Members vote on what we research next and which company we approach first.</span></div></li>
+    <li><i>5</i><div><b>First in line</b><span>First notice if legal representation opens, invitations to quarterly live Q&amp;As with the founder, and if we secure compensation, we'll fight for founding contributors to be first in line.</span></div></li>
+  </ol>
+</div>
     <ol class="stepper" id="stepper" aria-label="Progress">
       <li data-s="1" class="on">Identify</li><li data-s="2">Document</li><li data-s="3">Review</li><li data-s="4">Register</li>
     </ol>
@@ -757,7 +769,7 @@ label[for="q-rate"],#q-rate{display:none!important}
       <!-- 1 IDENTIFY -->
       <div class="step" data-step="1">
         <h3 id="s1-h">Where did you put your expertise to work?</h3>
-        <p class="hint">Start with the AI tool you've used most. Your first platform is free during founding enrollment, and you can add others later.</p>
+        <p class="hint">Start with the AI tool you've used most. Every platform is free, and you can add others later.</p>
         <div class="tools four" id="tools" role="radiogroup" aria-label="AI tool">
           <label class="tool"><input type="radio" name="tool" value="chatgpt"><img src="/movement/assets/ai-logos/openai.svg" alt="" width="30" height="30"><span>ChatGPT<small>OpenAI</small></span></label>
           <label class="tool"><input type="radio" name="tool" value="claude"><img src="/movement/assets/ai-logos/claude.svg" alt="" width="30" height="30"><span>Claude<small>Anthropic</small></span></label>
@@ -768,7 +780,7 @@ label[for="q-rate"],#q-rate{display:none!important}
           <div><label for="f-name">First name</label><input id="f-name" autocomplete="given-name"></div>
           <div><label for="f-email">Email</label><input id="f-email" type="email" autocomplete="email" placeholder="you@example.com"></div>
         </div>
-        <label class="perm"><input type="checkbox" id="f-optin" checked> Keep me posted on progress toward contributor recognition and funding. Unsubscribe anytime.</label>
+        <label class="perm"><input type="checkbox" id="f-optin" checked> Send me my member benefits: research first, monthly briefings, AI privacy alerts and member votes. Unsubscribe anytime.</label>
         <p class="err" id="e1" aria-live="polite"></p>
         <div class="nav-row"><span class="note">Your email keeps your record yours: it saves your progress and lets you come back to it. No password.</span><button type="button" class="btn" data-next="2">Start my record</button></div>
       </div>
@@ -898,6 +910,7 @@ label[for="q-rate"],#q-rate{display:none!important}
       <div class="step" data-step="5" hidden>
         <div class="done">
           <span class="eyebrow">Founding contributor</span>
+          <p class="d-num" id="d-num" hidden style="margin:6px 0 0;font:700 clamp(20px,3vw,26px) 'Space Grotesk',sans-serif;color:var(--violet,#6C3CE0)"></p>
           <h3 style="font-size:clamp(26px,4vw,38px)">Your contribution is on record.</h3>
           <p class="hint">The time and expertise you gave AI now has a dated record in your name. You're one of the founding contributors, and your voice is part of the call for compensation.</p>
           <p class="thanks-amt" id="thanks-amt" hidden></p>
@@ -906,7 +919,7 @@ label[for="q-rate"],#q-rate{display:none!important}
             <div><dt>Registered</dt><dd id="d-date"></dd></div>
             <div><dt>Platforms included</dt><dd id="d-tools"></dd></div>
           </dl>
-          <div class="next-box"><b>What happens next?</b><p>Your report is yours to download anytime. Add more platforms when you're ready, and you'll hear about progress toward contributor funding, including any future funded opportunity, as it happens.</p><p><b>There's nothing else you need to submit today.</b></p></div>
+          <div class="next-box"><b>Your member benefits are active.</b><p>You'll get every research brief 48 hours before the public, a short monthly member briefing, AI privacy alerts, a vote on what we do next, and first notice if legal representation opens. If we secure compensation, we'll fight for founding contributors to be first in line.</p><p><b>There's nothing else you need to submit today.</b> Your report is yours to download anytime.</p></div>
           <div class="report-actions" style="justify-content:flex-start"><button type="button" class="ghostbtn" id="dl2">Download my report</button><button type="button" class="ghostbtn" id="addmore">Add another platform</button></div>
           <div class="post-sup card" id="post-sup">
             <b>Your record is in. Want to help it carry more weight?</b>
@@ -982,7 +995,7 @@ label[for="q-rate"],#q-rate{display:none!important}
         <p><b style="color:#fff">Independent Initiative for Shared AI Prosperity.</b> Helping the people who taught AI put their contribution on record, speak with one voice, and pursue a share of what AI earns.</p>
         <a class="btn" href="/register/#start">Get on record</a>
       </div>
-      <div><h4>Explore</h4><a href="/">Home</a><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/updates/">Research & Updates</a><a href="/people/">People</a><a href="/calculator/">AI training calculator</a></div>
+      <div><h4>Explore</h4><a href="/">Home</a><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/research/">Research</a><a href="/updates/">Updates</a><a href="/people/">People</a><a href="/calculator/">AI training calculator</a></div>
       <div><h4>Participate</h4><a href="/register/#start">Get on record</a><a href="/support/">Support the initiative</a><a href="/ambassadors/">Founding Ambassadors</a><a href="/contact/">Contact us</a><a href="/registry/#faq">FAQ</a></div>
       <div><h4>Legal</h4><a href="/legal/terms/">Terms of use</a><a href="/legal/privacy/">Registry privacy policy</a><p class="sfoot-mail">hello@unveiled.pro</p></div>
     </div>
@@ -1344,7 +1357,7 @@ label[for="q-rate"],#q-rate{display:none!important}
     var rec={record_no:id,name:d.name,email:d.email,job:d.job||null,country:d.country||null,share_identifiable:!!$('share').checked,tools:S.tools,paid_tools:S.paidTools?S.tools.slice(1):[],support_intent:support||0,report:R,source:('unveiled.pro|'+(S.srcTag||'direct')).slice(0,200),via:(window.UV&&UV.via())||null,ref:S.ref||(window.UV&&UV.ref&&UV.ref())||null};
     fetch(CFG.regEndpoint,{method:'POST',headers:H(),body:JSON.stringify(rec)})
       .then(function(r){ busy(false);
-        if(r.ok){ S.submitted={id:id,t:Date.now(),tools:S.tools.slice()}; save(); try{localStorage.setItem('uv_pay',JSON.stringify({k:'register',id:id,a:support||0,t:Date.now()}))}catch(e){} track(support?'contribution_started':'free_registered',{a:support||0}); done(true) }
+        if(r.ok){ S.submitted={id:id,t:Date.now(),tools:S.tools.slice()}; save(); try{ fetch(CFG.countEndpoint,{method:'POST',headers:{'Content-Type':'application/json',apikey:CFG.key,Authorization:'Bearer '+CFG.key},body:'{}'}).then(function(x){return x.json()}).then(function(n){ n=+n; if(n>0&&S.submitted){ S.submitted.n=n; save(); var fe=document.getElementById('d-num'); if(fe){ fe.textContent='Founding Contributor #'+n.toLocaleString('en-US'); fe.hidden=false } } }).catch(function(){}) }catch(e){} try{localStorage.setItem('uv_pay',JSON.stringify({k:'register',id:id,a:support||0,t:Date.now()}))}catch(e){} track(support?'contribution_started':'free_registered',{a:support||0}); done(true) }
         else if(r.status===409){ $('e4').textContent='This email already has a founding record. Email hello@unveiled.pro to add platforms or update it.' }
         else { $('e4').textContent='We couldn\'t save your record just now. Nothing was charged and your profile is still here. Please try again.' }
       },function(){ busy(false); $('e4').textContent='Connection problem. Nothing was charged and your profile is still here. Please try again.' });
@@ -1357,7 +1370,7 @@ label[for="q-rate"],#q-rate{display:none!important}
   function invLink(){ return 'https://unveiled.pro/register/?ref='+encodeURIComponent((S.submitted&&S.submitted.id)||'') }
   function showDone(amount){
     var s=S.submitted; if(!s) return;
-    $('d-ref').textContent=s.id; $('d-date').textContent=new Date(s.t).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}); $('d-tools').textContent=s.tools.map(function(t){return NAMES[t]}).join(', ');
+    $('d-ref').textContent=s.id; if(s.n){ var fe=document.getElementById('d-num'); if(fe){ fe.textContent='Founding Contributor #'+s.n.toLocaleString('en-US'); fe.hidden=false } } $('d-date').textContent=new Date(s.t).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}); $('d-tools').textContent=s.tools.map(function(t){return NAMES[t]}).join(', ');
     var ta=$('thanks-amt'); if(amount){ta.hidden=false;ta.textContent='Thank you for your $'+amount+' contribution. You just helped keep registration free for the next contributor and moved the work forward.'} else ta.hidden=true;
     $('post-sup').hidden=!!amount;
     $('inv-msg').value=INV+invLink(); $('inv-wa').href='https://wa.me/?text='+encodeURIComponent(INV+invLink()); $('inv-sms').href='sms:?&body='+encodeURIComponent(INV+invLink());
