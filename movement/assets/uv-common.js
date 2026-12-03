@@ -115,3 +115,41 @@
   // ---- real counter, only once it means something ----
   if(document.querySelector('.f-count')) fetch(SB+'rpc/founding_registrations_count',{method:'POST',headers:{'Content-Type':'application/json',apikey:K,Authorization:'Bearer '+K},body:'{}'}).then(function(r){return r.json()}).then(function(n){ n=+n; if(n>=25){ [].forEach.call(document.querySelectorAll('.f-count'),function(el){el.textContent=n.toLocaleString('en-US')+' of 1,000 founding contributors already on record';el.hidden=false}) } }).catch(function(){});
 })();
+
+
+/* v21 brand marks: the company's own logo beside its name, first mention per block (Maor 2026-12-02) */
+(function(){
+  if(/^\/legal\//.test(location.pathname)) return;
+  var B='/movement/assets/ai-logos/';
+  var MAP={OpenAI:['openai',1],ChatGPT:['openai',1],Anthropic:['anthropic',1],Claude:['claude',0],Google:['google',0],Gemini:['gemini',0],Meta:['meta',0]};
+  var RX=/\b(OpenAI|ChatGPT|Anthropic|Claude|Google|Gemini|Meta)\b/;
+  var SKIP='script,style,noscript,textarea,input,select,option,code,pre,svg,title,nav,header,.snav,.bm,[data-nobm],a.btn,.btn,button';
+  var BLOCK='p,li,td,th,h1,h2,h3,h4,h5,h6,dd,dt,figcaption,blockquote,summary,div';
+  var st=document.createElement('style');
+  st.textContent='.bm{display:inline-block;width:1em;height:1em;vertical-align:-.14em;margin-right:.28em;flex:none}.bm-m{background:currentColor;-webkit-mask:var(--bm) center/contain no-repeat;mask:var(--bm) center/contain no-repeat}img.bm{object-fit:contain}';
+  document.head.appendChild(st);
+  function mark(name){ var m=MAP[name], el;
+    if(m[1]){ el=document.createElement('span'); el.className='bm bm-m'; el.style.setProperty('--bm','url('+B+m[0]+'.svg)') }
+    else { el=document.createElement('img'); el.className='bm'; el.src=B+m[0]+'.svg'; el.width=16; el.height=16; el.decoding='async' }
+    el.setAttribute('aria-hidden','true'); el.alt=''; return el }
+  function run(root){
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){ if(!RX.test(n.nodeValue)) return 2; var p=n.parentElement; if(!p||p.closest(SKIP)) return 2; return 1 }});
+    var list=[],n; while((n=w.nextNode())) list.push(n);
+    list.forEach(function(t){
+      var blk=t.parentElement.closest(BLOCK)||t.parentElement;
+      if(blk.querySelector('img[src*="ai-logos/"]:not(.bm)')) return;
+      var done=blk.__bm||(blk.__bm={});
+      var s=t.nodeValue, out=document.createDocumentFragment(), last=0, re=new RegExp(RX.source,'g'), m, hit=false;
+      while((m=re.exec(s))){ var key=MAP[m[1]][0]; if(done[key]) continue; done[key]=1; hit=true;
+        out.appendChild(document.createTextNode(s.slice(last,m.index)));
+        var wrap=document.createElement('span'); wrap.style.whiteSpace='nowrap'; wrap.appendChild(mark(m[1])); wrap.appendChild(document.createTextNode(m[1])); out.appendChild(wrap);
+        last=m.index+m[1].length }
+      if(!hit) return; out.appendChild(document.createTextNode(s.slice(last))); t.parentNode.replaceChild(out,t);
+    });
+  }
+  var main=document.querySelector('main')||document.body;
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){run(main)}); else run(main);
+  // trademark line in the footer
+  var f=document.querySelector('footer'); if(f&&!f.querySelector('.tm-note')){ var p=document.createElement('p'); p.className='tm-note'; p.style.cssText='font-size:12px;opacity:.7;margin:14px 0 0;max-width:none';
+    p.textContent='OpenAI, ChatGPT, Anthropic, Claude, Google, Gemini and Meta names and logos belong to their owners and are used only to identify them. Unveiled is independent and not affiliated with or endorsed by any AI company.'; f.appendChild(p) }
+})();
