@@ -32,36 +32,36 @@
 <main>
 <section class="pg-hero cx-hero">
   <div class="wrap">
-    <span class="eyebrow">The AI time calculator</span>
-    <h1>You know what AI costs you. <span class="grad-text">What is your time worth?</span></h1>
-    <p class="lead">Every prompt you rewrote, every experiment, every time you tried again taught you something, and taught the tools too. Count those hours, choose a rate for your time, and see what they add up to.</p>
+    <span class="eyebrow">Takes 30 seconds · Free</span>
+    <h1>You've been training AI for free. <span class="grad-text">See what that work is worth.</span></h1>
+    <p class="lead">AI companies built trillion-dollar businesses on the hours people like you spent prompting, correcting and explaining. Count your hours, set your rate, and see the dollar value of the work you were never paid for.</p>
   </div>
 </section>
 
 <section class="pg-sec cx-sec">
   <div class="wrap cx-grid">
     <div class="card cx-card">
-      <label for="cx-h">Hours a week with AI tools <b id="cx-hv">6 hours</b></label>
+      <label for="cx-h">Hours a week you use AI <b id="cx-hv">6 hours</b></label>
       <input type="range" id="cx-h" min="1" max="40" value="6">
-      <label for="cx-y">Years you've been using them <b id="cx-yv">2 years</b></label>
+      <label for="cx-y">Years you've been using it <b id="cx-yv">2 years</b></label>
       <input type="range" id="cx-y" min="1" max="4" value="2">
-      <label for="cx-r">What an hour of your expertise is worth <b id="cx-rv">$100 / hour</b></label>
+      <label for="cx-r">Your hourly rate <b id="cx-rv">$100 / hour</b></label>
       <input type="range" id="cx-r" min="25" max="350" step="5" value="100">
       <div class="cx-chips" aria-label="Quick rates"><button type="button" data-r="35">$35</button><button type="button" data-r="75">$75</button><button type="button" data-r="150">$150</button><button type="button" data-r="250">$250</button></div>
     </div>
 
     <div class="cx-out" aria-live="polite">
       <span class="eyebrow">Your result</span>
-      <div class="cx-hours"><b id="cx-tot">624</b> hours of AI training <span id="cx-wk">· 16 full working weeks</span></div>
-      <div class="cx-big"><small>What we believe your training time is worth</small><b id="cx-val">$62,400</b><em id="cx-math">624 hours × $100</em></div>
+      <div class="cx-hours"><b id="cx-tot">624</b> hours of work for AI, unpaid <span id="cx-wk">· 16 full working weeks</span></div>
+      <div class="cx-big"><small>The value of the work you've given AI</small><b id="cx-val">$62,400</b><em id="cx-math">624 hours × $100</em></div>
       <div class="cx-bars">
-        <div class="cx-bar"><span>What we believe it's worth</span><div class="cx-track"><i id="cx-fill" style="width:100%"></i></div><b id="cx-val2">$62,400</b></div>
+        <div class="cx-bar"><span>What your work is worth</span><div class="cx-track"><i id="cx-fill" style="width:100%"></i></div><b id="cx-val2">$62,400</b></div>
         <div class="cx-bar zero"><span>Paid to you so far</span><div class="cx-track"><i style="width:0.6%"></i></div><b>$0</b></div>
       </div>
-      <p class="cx-note">You set the rate. This is what we believe your time deserves, not an assessment or a promise of payment.</p>
-      <div class="cx-after"><b>That's your time. Don't leave it invisible.</b><span>Give your AI experience a dated record in your name, and stand with the contributors pursuing recognition and compensation.</span></div>
-      <a class="btn cx-cta" href="/register/#start" id="cx-go">Add my record to the case →</a>
-      <p class="cx-sm">Your first platform and registration are free during founding enrollment. Your record joins others in one collective call for compensation, a first step toward AI wealth shared by everyone.</p>
+      <p class="cx-note">Your hours, your rate, your estimate. Not a promise of payment.</p>
+      <div class="cx-after"><b>Don't let that number disappear. Put it on record.</b><span>Free, in your name, timestamped. If we secure compensation, we'll fight for founding contributors to be first in line.</span></div>
+      <a class="btn cx-cta" href="/register/#start" id="cx-go"><span>Put my <span id="cx-go-v">$62,400</span> on record →</span></a>
+      <p class="cx-sm">Free for everyone, no card needed. Your record joins one collective call for compensation, a first step toward AI wealth shared by everyone.</p>
       <div class="share-row"><span>Share your number:</span><button type="button" id="cx-share">Share</button><a id="cx-wa" target="_blank" rel="noopener">WhatsApp</a><a id="cx-x" target="_blank" rel="noopener">X</a><button type="button" id="cx-copy">Copy</button></div>
     </div>
   </div>
@@ -87,7 +87,7 @@
     document.getElementById('cx-rv').textContent='$'+rv+' / hour';
     document.getElementById('cx-tot').textContent=f(tot);
     document.getElementById('cx-wk').textContent='· '+f(wk)+' full working week'+(wk===1?'':'s');
-    document.getElementById('cx-val').textContent=val; document.getElementById('cx-val2').textContent=val;
+    document.getElementById('cx-val').textContent=val; var cg=document.getElementById('cx-go-v'); if(cg) cg.textContent=val; document.getElementById('cx-val2').textContent=val;
     document.getElementById('cx-math').textContent=f(tot)+' hours × $'+rv;
     [].forEach.call(document.querySelectorAll('.cx-chips button'),function(b){b.setAttribute('aria-pressed',+b.dataset.r===rv?'true':'false')});
     var url='https://unveiled.pro/calculator/'; last=msg(val);
