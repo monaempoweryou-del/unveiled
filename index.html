@@ -687,6 +687,7 @@ h2{font-size:clamp(28px,4.4vw,42px)}
 .calc-home .result .big{font-family:var(--serif)}
 .val-math{font-size:14px;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
 .calc-cta{width:100%;margin-top:18px}
+.val-zero{margin-top:10px;font-size:15px;color:#9a3b52}.val-zero b{font-size:18px}
 /* v20: stat band + proof strip */
 .stats-band{background:var(--ink);color:#F3EEFF;padding:56px 0 52px}
 .sb-live{display:grid;gap:6px;justify-items:start;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.12)}
@@ -741,13 +742,44 @@ h2{font-size:clamp(28px,4.4vw,42px)}
       <h1>AI didn't learn your job in a lab. <span class="grad-text">It learned it from you.</span></h1>
       <p class="lead">Every prompt you rewrote, every answer you corrected, every workflow you explained became real-world training data. That is what made these tools better, and it came from people like you.</p>
       <p class="lead lead2">Put your hours on record in your name, free, and add them to the case for the people who built AI's data. We believe that work deserves a share of what AI earns.</p>
-      <div class="actions inst-actions"><a class="btn btn-xl" href="/register/#start">Put my AI hours on record →</a><a class="txtlink" href="#calc">See how many hours I've given AI →</a></div>
+      <div class="actions inst-actions"><a class="btn btn-xl" href="/register/#start">Put my AI hours on record →</a><a class="txtlink" href="#calc">See what my AI work is worth →</a></div>
     </div>
     <div class="vwrap">
       <div class="video">
         <video id="hv" src="movement/assets/unveiled-explainer.mp4?v=3b" poster="movement/assets/explainer-poster.jpg?v=3b" autoplay muted loop playsinline preload="metadata" aria-label="Unveiled explainer video with captions"></video>
       </div>
       <button class="snd" id="snd" type="button" aria-label="Play with sound">🔊 Watch with sound</button>
+    </div>
+  </div>
+</section>
+
+<section id="calc" class="calc-home">
+  <div class="wrap calc-grid">
+    <div class="calc-copy">
+      <span class="eyebrow">Takes 30 seconds · Free</span>
+      <h2>You've been training AI for free. <span class="grad-text">See what that work is worth.</span></h2>
+      <p class="lead">AI companies built trillion-dollar businesses on the hours people like you spent prompting, correcting and explaining. Count your hours, set your rate, and see the dollar value of the work you were never paid for.</p>
+      <p class="calc-note-s">Your hours, your rate, your estimate. Not a promise of payment.</p>
+    </div>
+    <div class="calc" aria-labelledby="calc-h">
+      <h3 id="calc-h" style="position:absolute;left:-9999px">Compensation calculator</h3>
+      <label for="hrs">Hours a week you use AI <b id="hrs-v">6 hours</b></label>
+      <input type="range" id="hrs" min="1" max="40" value="6">
+      <label for="yrs">Years you've been using it <b id="yrs-v">2 years</b></label>
+      <input type="range" id="yrs" min="1" max="4" value="2">
+      <label for="rate">Your hourly rate <b id="rate-v">$100 / hour</b></label>
+      <input type="range" id="rate" min="25" max="350" step="5" value="100">
+      <div class="result" aria-live="polite">
+        <span class="lbl">Hours you've worked for AI, unpaid</span>
+        <div class="big" id="tot">624 hours</div>
+        <div class="weeks" id="wk">That's 16 full working weeks.</div>
+        <div class="val-l">The value of the work you've given AI</div>
+        <div class="val" id="val">$62,400</div>
+        <div class="val-math" id="vmath">624 h × $100</div>
+        <div class="val-zero">Paid to you so far: <b>$0</b></div>
+      </div>
+      <div class="calc-after"><b>Don't let that number disappear. Put it on record.</b><span>Free, in your name, timestamped. If we secure compensation, we'll fight for founding contributors to be first in line.</span></div>
+      <a class="btn calc-cta" id="calc-go" href="/register/#start"><span>Put my <span id="calc-go-v">$62,400</span> on record →</span></a>
     </div>
   </div>
 </section>
@@ -786,36 +818,6 @@ h2{font-size:clamp(28px,4.4vw,42px)}
 </section>
 
 <!-- CALCULATOR -->
-<section id="calc" class="calc-home">
-  <div class="wrap calc-grid">
-    <div class="calc-copy">
-      <span class="eyebrow">The AI time calculator</span>
-      <h2>You know what AI costs you. <span class="grad-text">What is your time worth?</span></h2>
-      <p class="lead">Add up the hours you have spent prompting, explaining, testing and refining. Put your own rate on your expertise. See what you have really put in.</p>
-      <p class="calc-note-s">You set the rate. This is your own picture of what your time is worth, not an assessment or a promise of payment.</p>
-    </div>
-    <div class="calc" aria-labelledby="calc-h">
-      <h3 id="calc-h" style="position:absolute;left:-9999px">Compensation calculator</h3>
-      <label for="hrs">Hours a week with AI tools <b id="hrs-v">6 hours</b></label>
-      <input type="range" id="hrs" min="1" max="40" value="6">
-      <label for="yrs">Years you've been using them <b id="yrs-v">2 years</b></label>
-      <input type="range" id="yrs" min="1" max="4" value="2">
-      <label for="rate">What an hour of your expertise is worth <b id="rate-v">$100 / hour</b></label>
-      <input type="range" id="rate" min="25" max="350" step="5" value="100">
-      <div class="result" aria-live="polite">
-        <span class="lbl">The time you have given AI</span>
-        <div class="big" id="tot">624 hours</div>
-        <div class="weeks" id="wk">That's 16 full working weeks.</div>
-        <div class="val-l">What that time is worth at your rate</div>
-        <div class="val" id="val">$62,400</div>
-        <div class="val-math" id="vmath">624 h × $100</div>
-      </div>
-      <div class="calc-after"><b>That's your time. Don't leave it invisible.</b><span>Give it a dated record in your name and add your voice to the push for contributor compensation.</span></div>
-      <a class="btn calc-cta" href="/register/#start">Add my hours to the case →</a>
-    </div>
-  </div>
-</section>
-
 <!-- STAND WITH US -->
 <section class="stand">
   <div class="wrap"><div class="stand-in">
@@ -1203,7 +1205,7 @@ document.getElementById("g-more").addEventListener("toggle",function(){window.di
     document.getElementById('rate-v').textContent='$'+r+' / hour';
     document.getElementById('tot').textContent=f(tot)+' hours';
     document.getElementById('wk').textContent="That's "+f(wk)+' full working week'+(wk===1?'':'s')+'.';
-    document.getElementById('val').textContent='$'+f(tot*r);
+    document.getElementById('val').textContent='$'+f(tot*r); var cg=document.getElementById('calc-go-v'); if(cg) cg.textContent='$'+f(tot*r);
     document.getElementById('vmath').textContent=f(tot)+' h × $'+r;
     try{ localStorage.setItem('uv_calc',JSON.stringify({hpw:hv,yrs:yv,rate:r})) }catch(e){} }
   [h,y,rt].forEach(function(i){i.addEventListener('input',u)}); u();
