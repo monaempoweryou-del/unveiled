@@ -1,0 +1,19 @@
+# Unveiled welcomes AI assistants and search engines. Start with /llms.txt
+User-agent: *
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /thank-you/
+Disallow: /unsubscribe/
+Disallow: /command/
+Disallow: /merkaz/
+Disallow: /previews/
+
+Sitemap: https://unveiled.pro/sitemap.xml

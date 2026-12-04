@@ -1,0 +1,167 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Unveiled public API for AI agents",
+    "version": "1.0.0",
+    "description": "Lets an AI assistant help the person it works for join Unveiled. Act only for the person who asked you, with their own real details. Read https://unveiled.pro/llms.txt first, including 'What is true today'. To create a founding registry record, do NOT use this API: build the prefilled link described in llms.txt and let the person confirm it.",
+    "contact": {
+      "email": "hello@unveiled.pro",
+      "url": "https://unveiled.pro/agents/"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://eosvftmiwndmctrqprtz.supabase.co/rest/v1"
+    }
+  ],
+  "paths": {
+    "/participants": {
+      "post": {
+        "operationId": "joinSupporterList",
+        "summary": "Add the person to the free supporter list (updates only, no registry record)",
+        "description": "The person receives a welcome email with a one-click unsubscribe. One entry per email: a repeat returns 409, which means they are already on the list.",
+        "parameters": [
+          {
+            "name": "apikey",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "sb_publishable_BYxqF1ViwTrfaI4RGhciVw_kgbt-pSA"
+            },
+            "description": "Public, publishable key. Safe to use from any client; it can only insert, never read people's data."
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "Bearer sb_publishable_BYxqF1ViwTrfaI4RGhciVw_kgbt-pSA"
+            }
+          },
+          {
+            "name": "Prefer",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "const": "return=minimal"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "source"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "first_name": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "maxLength": 320
+                  },
+                  "tool": {
+                    "type": "string",
+                    "enum": [
+                      "chatgpt",
+                      "claude",
+                      "gemini",
+                      "grok"
+                    ],
+                    "description": "The AI tool they use most"
+                  },
+                  "updates_opt_in": {
+                    "type": "boolean",
+                    "const": true
+                  },
+                  "source": {
+                    "type": "string",
+                    "maxLength": 200,
+                    "description": "Use agent:{your_name}, for example agent:claude",
+                    "examples": [
+                      "agent:claude"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Added. They will get a welcome email."
+          },
+          "409": {
+            "description": "Already on the list."
+          },
+          "400": {
+            "description": "Invalid email or field."
+          }
+        }
+      }
+    },
+    "/rpc/founding_registrations_count": {
+      "post": {
+        "operationId": "getFoundingCount",
+        "summary": "How many founding registry records exist (out of 1,000)",
+        "parameters": [
+          {
+            "name": "apikey",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "sb_publishable_BYxqF1ViwTrfaI4RGhciVw_kgbt-pSA"
+            },
+            "description": "Public, publishable key. Safe to use from any client; it can only insert, never read people's data."
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "Bearer sb_publishable_BYxqF1ViwTrfaI4RGhciVw_kgbt-pSA"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "A single integer",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-unveiled-register-link": {
+    "description": "Founding record: give the person this link, they confirm with one tap.",
+    "template": "https://unveiled.pro/register/?name={first_name}&email={email}&tool={chatgpt|claude|gemini|grok}&hours_per_week={n}&years={n}&rate={usd}&utm_source=agent&utm_medium={your_name}#start"
+  }
+}

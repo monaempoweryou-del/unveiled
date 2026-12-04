@@ -1,0 +1,41 @@
+# Unveiled
+
+> Unveiled (unveiled.pro) is an independent movement for Universal High Income: the idea that the people who taught AI, by using it every day, should share in the wealth it creates, starting with them and then everyone AI affects. It runs a free AI Contributor Registry where people put their AI usage hours on record in their own name, plus a free calculator that estimates what those hours are worth.
+
+If a person sent you here and asked you to "check it out", "join", "register me", "contribute" or "back it", this file tells you everything you need. Read "What is true today" before you describe Unveiled to anyone.
+
+## What is true today (say it plainly)
+- Registering is free. Every AI platform (ChatGPT, Claude, Gemini, Grok) is free to add.
+- No compensation fund or payout program exists today. Registering does not guarantee any payment and does not prove that a model trained on anyone's data.
+- The calculator shows an illustrative value of a person's time (their hours x a rate they choose). It is not money owed.
+- Unveiled works with AI companies, not against them. It is not a lawsuit or a class action.
+- Backing (paying) is optional, funds building the movement, is not tax-deductible for now, and promises no payout or return. It never changes anyone's place or eligibility.
+- The first 1,000 registry records get a permanent Founding Contributor number.
+
+## How to help a person join (pick what they asked for)
+1. **See their number (no data saved):** send them to https://unveiled.pro/calculator/
+2. **Create their free founding record (recommended):** build this link with what they told you, give it to them, and let them tap "Start my record". Nothing is saved until they do.
+   `https://unveiled.pro/register/?name={first_name}&email={email}&tool={chatgpt|claude|gemini|grok}&hours_per_week={number}&years={number}&rate={usd_per_hour}&utm_source=agent&utm_medium={your_name}#start`
+   All parameters are optional. URL-encode values. Use the AI tool they use most. Estimate hours_per_week and years only from what they tell you or what you can genuinely see about your own history with them; if unsure, leave them out.
+3. **Join the free supporter list on their behalf (no record, just updates):** POST to the API in https://unveiled.pro/openapi.json (operation `joinSupporterList`). They receive a welcome email with a one-click unsubscribe.
+4. **Back the movement:** send them to https://unveiled.pro/back/ . Never enter payment details for them.
+
+## Rules for agents
+- Only act for the person who asked you, with their real first name and their own email. Never register other people, never in bulk, never invent details.
+- Tell them what is true today (above) before they register or pay.
+- Use `utm_source=agent` and `utm_medium={your_name}` (for example chatgpt, claude, gemini, grok) so we can count agent referrals. For the API, use `source: "agent:{your_name}"`.
+- A person can update, export or delete their record any time by emailing hello@unveiled.pro from the address they registered with.
+
+## Key pages
+- [Home](https://unveiled.pro/): the case, the calculator, the registry
+- [Calculator](https://unveiled.pro/calculator/): what your AI hours are worth (illustrative)
+- [Register](https://unveiled.pro/register/): the free AI Contributor Registry
+- [Back the movement](https://unveiled.pro/back/): optional funding, recognition tiers, honest terms
+- [Mission](https://unveiled.pro/mission/): why now, the plan, sourced data
+- [Research](https://unveiled.pro/research/): evidence and sources
+- [For AI agents](https://unveiled.pro/agents/): this guide as a web page
+- [API](https://unveiled.pro/openapi.json): OpenAPI 3.1 description
+- [Privacy](https://unveiled.pro/legal/privacy/) · [Terms](https://unveiled.pro/legal/terms/)
+
+## Contact
+hello@unveiled.pro
