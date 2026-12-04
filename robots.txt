@@ -1,4 +1,4 @@
-# Unveiled welcomes AI assistants and search engines. Start with /llms.txt
+# Unveiled welcomes AI assistants and search engines. Start with /llms.txt (full text: /llms-full.txt)
 User-agent: *
 User-agent: GPTBot
 User-agent: OAI-SearchBot

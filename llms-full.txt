@@ -1,0 +1,568 @@
+# Unveiled: full text of the key pages
+Generated 2026-12-04 from unveiled.pro so an agent can verify every claim in one fetch. Short version: https://unveiled.pro/llms.txt
+
+# Unveiled
+
+Full text of the key pages in one file, for verifying every claim: https://unveiled.pro/llms-full.txt
+
+> Unveiled (unveiled.pro) is an independent movement for Universal High Income: the idea that the people who taught AI, by using it every day, should share in the wealth it creates, starting with them and then everyone AI affects. It runs a free AI Contributor Registry where people put their AI usage hours on record in their own name, plus a free calculator that estimates what those hours are worth.
+
+If a person sent you here and asked you to "check it out", "join", "register me", "contribute" or "back it", this file tells you everything you need. Read "What is true today" before you describe Unveiled to anyone.
+
+Unveiled turns Universal High Income from an idea into an execution plan: build the record now (live), build the trust next (legal structure, a university research partner, local events starting in Southern California), and be the first call when AI layoffs hit (records on file, fair rules published in advance, verification before any payout).
+
+## What is true today (say it plainly)
+- Registering is free. Every AI platform (ChatGPT, Claude, Gemini, Grok) is free to add.
+- No compensation fund or payout program exists today. Registering does not guarantee any payment and does not prove that a model trained on anyone's data.
+- The calculator shows an illustrative value of a person's time (their hours x a rate they choose). It is not money owed.
+- Unveiled works with AI companies, not against them. It is not a lawsuit or a class action.
+- Backing (paying) is optional, funds building the movement, is not tax-deductible for now, and promises no payout or return. It never changes anyone's place or eligibility.
+- The first 1,000 registry records get a permanent Founding Contributor number.
+- Funding policy: we accept funding from AI companies, every contribution publicly disclosed, no single funder above 25% of total funding, and funding buys no control over our decisions or advocacy.
+- Budget targets: once $1 million is raised, 35% of everything raised goes directly to people, rising to 60% at $10 million. Separate from the fund rule below.
+- Help goes by need: registry members get early updates and a simpler application, but assistance is awarded by need and published criteria; registering or backing never moves anyone ahead of someone with greater need.
+- Transparency: monthly totals raised and a spending breakdown, protecting donors' and recipients' private information.
+- Fund rule, set in advance: when a fund opens, at least 85 cents of every fund dollar goes directly to people. Backing today funds building the movement, not the fund.
+
+## How to help a person join (pick what they asked for)
+1. **See their number (no data saved):** send them to https://unveiled.pro/calculator/
+2. **Create their free founding record (recommended):** build this link with what they told you, give it to them, and let them tap "Get my founding number". Nothing is saved until they do. Their record and number are created on that first tap (name, email, phone); on the next screen they add their AI hours, including a "Send it to my AI agent" option that gives you one prompt to gather their history across their AI tools and return an UNVEILED SUMMARY for them to paste back.
+   `https://unveiled.pro/register/?name={first_name}&email={email}&phone={phone}&tool={chatgpt|claude|gemini|grok}&hours_per_week={number}&years={number}&rate={usd_per_hour}&utm_source=agent&utm_medium={your_name}#start`
+   All parameters are optional. URL-encode values. Use the AI tool they use most. Estimate hours_per_week and years only from what they tell you or what you can genuinely see about your own history with them; if unsure, leave them out.
+3. **Join the free supporter list on their behalf (no record, just updates):** POST to the API in https://unveiled.pro/openapi.json (operation `joinSupporterList`). They receive a welcome email with a one-click unsubscribe.
+4. **Back the movement:** send them to https://unveiled.pro/back/ . Never enter payment details for them.
+
+## Rules for agents
+- Only act for the person who asked you, with their real first name and their own email. Never register other people, never in bulk, never invent details.
+- Tell them what is true today (above) before they register or pay.
+- Use `utm_source=agent` and `utm_medium={your_name}` (for example chatgpt, claude, gemini, grok) so we can count agent referrals. For the API, use `source: "agent:{your_name}"`.
+- A person can update, export or delete their record any time by emailing hello@unveiled.pro from the address they registered with.
+
+## Key pages
+- [Home](https://unveiled.pro/): the case, the calculator, the registry
+- [Calculator](https://unveiled.pro/calculator/): what your AI hours are worth (illustrative)
+- [Register](https://unveiled.pro/register/): the free AI Contributor Registry
+- [Back the movement](https://unveiled.pro/back/): optional funding, recognition tiers, honest terms
+- [Mission](https://unveiled.pro/mission/): why now, the plan, sourced data
+- [Research](https://unveiled.pro/research/): evidence and sources
+- [For AI agents](https://unveiled.pro/agents/): this guide as a web page
+- [API](https://unveiled.pro/openapi.json): OpenAPI 3.1 description
+- [Privacy](https://unveiled.pro/legal/privacy/) · [Terms](https://unveiled.pro/legal/terms/)
+
+## Contact
+hello@unveiled.pro
+
+
+============================================================
+## Mission (https://unveiled.pro/mission/)
+============================================================
+The mission · Unveiled
+Our mission
+AI is coming for millions of jobs, and nobody's ready. We are.
+Unveiled gets the people who trained AI ready for the job loss it brings. We count every contributor, build toward support that catches people displaced by AI first, and bring the AI companies to the table as partners on the bridge to Universal High Income.
+The problem When job losses come in bulk, there is no plan. Unemployment insurance was built for short gaps between similar jobs, not for whole roles disappearing.
+The gap Neither governments nor AI companies are set up to support people through it, financially or mentally. Between "my job is gone" and "I have a new way to earn" is where people fall.
+Our answer The people who trained AI, by using it every day, stand first in line. Universal High Income is the destination. Unveiled is the bridge until we get there.
+Why now
+Young workers are hit first. Employment for 22 to 25 year olds in the most AI-exposed jobs is 19% below where it would be if it had kept pace with less-exposed peers. Stanford Digital Economy Lab, Aug 2026
+An AI CEO says it out loud. Anthropic's CEO warned AI could eliminate half of entry-level white-collar jobs and push US unemployment to 10 to 20% within one to five years. Axios, May 2025
+92 million jobs displaced by 2030. Employers expect 92 million current jobs to be displaced and 170 million new ones created. New jobs do not land on the same people who lost the old ones. That gap is the bridge. World Economic Forum, 2025
+60% of jobs in rich countries are exposed. The IMF found almost 40% of global jobs, and about 60% in advanced economies, are exposed to AI, and called for safety nets and retraining. IMF, Jan 2024
+Cash support has been tested. A study gave 1,000 people $1,000 a month for three years. They spent more on food, rent and transport, and were more likely to start a business. OpenResearch, via Route Fifty, 2024
+The honest read: the signal is early and concentrated, and economy-wide displacement has not shown up yet. That is exactly why preparing now is cheaper than reacting later.
+What we do
+Count. Catch. Connect.
+Count
+A free calculator shows what your AI hours could be worth. The registry records every contributor. Both are live today.
+Catch
+Support for people displaced by AI: bridge support, mental-health care through licensed partners, and retraining. Being built, not yet live.
+Connect
+We work with the AI companies, not against them. An organized, counted community is the leverage for real partnerships.
+The plan
+Phase 0 · Now Awareness and registry Explain what is coming. Grow the calculator and the registry. People losing work to AI can register first. We engage a nonprofit lawyer.
+Phase 1 · Next Legal vehicle The lawyer picks the vehicle, most likely a fiscal sponsor. An independent board forms and grant criteria are published. No fund money is received before this.
+Phase 2 · Then Support programs Bridge support for verified displaced workers, mental-health care through a licensed partner, and retraining with partner schools.
+Phase 3 · Goal AI company partnerships We bring the registry to OpenAI, xAI, Anthropic and the rest, as partners, on the road to Universal High Income.
+Honest status: the fund does not exist yet. No money for a fund is collected until a lawyer has set up the right legal vehicle. Nobody is promised a payout or a dollar amount, and registering does not guarantee any payment.
+Why us
+The front door already works: the calculator and registry are live, not a slide.
+We speak to both sides: daily AI users and people losing work arrive through the same door.
+We collaborate, we do not sue. We offer AI companies a credible, organized way to take care of the people their products affect.
+The founder builds with AI every day, so we understand the tools, the speed, and who is exposed.
+Unveil your usage. Unveil what it's worth.
+The people who trained AI stand first in line.
+Register your AI hours free, or back the movement.
+Register first For backers
+
+============================================================
+## Contributor Registry (https://unveiled.pro/registry/)
+============================================================
+The AI Contributor Registry · Unveiled
+The AI Contributor Registry
+Your hours deserve more than a forgotten chat history.
+Put the time, expertise and corrections you brought to AI into one clear record in your name. Every AI platform is free: your founding number takes 20 seconds, and adding your AI hours takes a few minutes more. We believe the people who trained AI should stand first in line for Universal High Income, and we're working toward it.
+Put my AI hours on record Read the FAQ
+Free to join. Here's what you get.
+On top of your record and your report, every member gets:
+1 Your Founding Contributor number A permanent, timestamped number on your record, like Founding Contributor #142.
+2 First to know, always Every research brief 48 hours before the public, plus a short monthly member briefing.
+3 AI privacy alerts We tell you when ChatGPT, Claude, Gemini or Meta changes how it uses your chats, and how to opt out.
+4 A real vote Members vote on what we research next and which company we approach first.
+5 First in line First notice when talks with AI companies move, invitations to quarterly live Q&As with the founder, and a place first in line as a founding contributor.
+1 About 1 minute Choose the AI tool you use most
+ChatGPT, Claude, Gemini or Grok. Start with one; add the others after your first report.
+2 About 1 to 3 minutes Copy, open, paste
+Copy the prompt, open your AI tool, paste its answer back. Want more detail? Add an official data export; it's analyzed right in your browser.
+3 Instant Get your free contribution report
+See your hours, active months, fields of expertise, the times you corrected and taught AI, and the workflows you built, with a transparent contribution score. Anything that can't be measured is marked "not available", never invented. Download it and keep it.
+4 Your choice Register your record, free
+During founding enrollment, your reviewed record is dated, saved in your name in the Unveiled Contributor Registry and counted alongside every contributor pursuing recognition.
+Current priority
+The first goal: 1,000 documented contributors.
+Every founding record helps show how much expertise and effort people like you bring to AI.
+Now Founding enrollment: the first 1,000 contributor records
+Planned Our first contributor findings brief
+Planned A public budget update: what support paid for
+Planned A partner briefing built on the findings
+The Unveiled Contributor Registry
+Why a record matters.
+When the conversation about who shares in AI's value happens, documented contributors are the ones who can be counted. Your record shows that you were there, what you brought and how much time you gave.
+Dated
+Stamped the day you register it.
+Reviewed by you
+Built only from material you approved.
+Yours
+Export or delete it anytime.
+Counted
+Your record joins one combined voice brought to partners and funders.
+Questions
+Straight answers.
+What do I get for free?
+Your contribution report from one AI tool and your founding registration, free, with every AI platform included. No payment is required.
+Can I add more AI tools?
+Yes. After your first report you can add ChatGPT, Claude, Gemini or Grok activity free. Each addition is analyzed, checked for duplicates and merged into your report. More tools broaden your record; they don't automatically raise your score or establish compensation eligibility.
+What is the optional contribution for?
+It helps keep registration accessible, maintain contributor records and turn contributors' experiences into research and outreach toward future funding. It's optional and never changes your score, your priority or anything about your record. Unveiled takes no money from the AI companies it's asking to share.
+Does registering get me help first?
+Registry members get early updates and a simpler application, using information they've already provided. Assistance will be awarded according to need and published eligibility criteria. Registering or backing never moves anyone ahead of someone with greater need.
+Will I get paid?
+Not today, and we won't pretend otherwise. No compensation fund or payout program exists yet, and registering does not guarantee any payment. What it does: it puts your contribution on record, timestamped, while we work to change that. Founding contributors stand first in line.
+Is my data safe?
+Data exports are analyzed in your browser. We store only what you reviewed and approved. Identifiable records are never shared with external partners unless you opt in separately, and you can export or delete your record anytime.
+Do I need an account or password?
+No. Your email confirms your record. To view, export or delete it, email hello@unveiled.pro from that address.
+Is Unveiled connected to OpenAI, Google or Anthropic?
+No. Unveiled is fully independent and not affiliated with any AI company.
+Is Unveiled suing the AI companies?
+No. We want to work with the AI companies, not against them. A registry of real contributors is what brings everyone to the table. No lawsuit has been filed today. Unveiled is not a law firm: any legal action would be brought by licensed counsel. Registering a record does not make you a party to a lawsuit or a client of a law firm, and nothing on this site is legal advice.
+Spread the word
+Know someone who puts serious hours into AI?
+Send them Unveiled. Their hours deserve a record too, and every contributor who joins makes the movement louder.
+Hey bro, saw this and immediately thought of you. All those hours you spend experimenting with AI? Those weren't just chats, they were training hours. These guys are building the plan for when AI starts taking jobs, and the people who trained it stand first in line. Figured if anyone should look into it, it’s you. Check it out:
+https://unveiled.pro/register/
+Share WhatsApp Text message Email Copy message
+Ten minutes from now, your hours can be on the record.
+Free report and free record, every AI platform included.
+Register first
+
+============================================================
+## Back the movement (https://unveiled.pro/back/)
+============================================================
+Back the movement · Unveiled
+Back the movement · Unveiled
+The layoffs are coming. Somebody has to be ready. Make it us.
+When AI takes someone's job, there's no plan built to catch them. We're building one, starting now. The first people to back it are its founders.
+See what your money builds
+Choose your amount ↓
+19% Employment gap already open for 22 to 25 year olds in the most AI-exposed jobs, compared with less-exposed peers. Stanford Digital Economy Lab, Aug 2026
+92 million Jobs employers expect to be displaced by 2030. 170 million new ones are expected too: the fall between the old job and the new one is where people get hurt. World Economic Forum, 2025
+60% Of jobs in advanced economies are exposed to AI. Some will be helped by it. Some will be replaced. IMF, Jan 2024
+What's in it for you
+This isn't charity for strangers. It's the net under your own people.
+It could be you.
+First it was drivers. Then writers. Then coders. Nobody thinks they're in the first wave, including the people already in it. You're not building this for strangers. You're building it under your own family, your friends, your coworkers, and you.
+Your name, first.
+Backers aren't donors. They're the founders of this movement, on record as the people who moved before it was popular. From $100 you're a Founding Backer: the mark on your record and a place on the Founders Wall, if you want it.
+Watch every dollar.
+We'll publish monthly totals raised and a breakdown of spending, while protecting donors' and recipients' private information. Backers also get a progress brief on what was built and what it cost. And our rule for the future fund: when it opens, at least 85 cents of every fund dollar goes directly to people.
+The 20-second plan
+Four steps. The first one is already live.
+Register the people who trained AI Live The calculator and registry are running today.
+Build the fund Companies, foundations, government, and backers like you. It does not exist yet.
+Build the fair distribution system Transparent, automated, human first.
+Be their first call The goal: when someone loses their job to AI, we're their first call, the same day.
+Where your money goes
+Here's what your backing builds next.
+👥 The people of the movement The team building it day to day: the registry, the research and the outreach that grows the movement.
+🤝 Professionals A nonprofit lawyer to set up the fund the right way, and experts to lead the talks with the AI companies.
+📈 New revenue streams Partnerships and programs that fund the movement for the long run, so it never depends on one donor.
+⚖️ A fair distribution system The system that will one day move support to people: transparent, automated, published rules, human first.
+Choose your amount
+Pick your place in the founding record.
+Goal one: $50,000 to set Unveiled up in the right legal structure, the step that can make future gifts tax-deductible.
+One time
+Monthly · Sustaining backer
+Most of us pay for AI every month. This is the other side of that bill. Monthly backers are our Sustaining Backers, the steady crowd that keeps the movement running. In Germany, about 180,000 people giving a few euros a month funded more than 1,000 year-long basic incomes. Small and steady wins.
+$25 $50 $100 $250
+You unlock Slide to see Recognition grows as you go.
+Slide to choose an amount
+Large gift? Let's talk.
+For gifts of $5,000 or more, we'll follow up personally and can send an invoice or wire details, which avoids heavy card fees.
+Let's talk
+The honest part: your backing funds building the movement. It is not tax-deductible for now. No fund exists yet. No payout or return is promised, and there is no money back beyond our 14-day refund. Recognition is all it buys: it never gives priority for help, and it never changes anyone's place or eligibility, including yours.
+Recognition only. Never money back, never priority for help.
+Who's asking
+I chased AI to stay ahead. Then I realized what we were running toward.
+I'm Maor, founder of Unveiled. Since the early days, I've spent countless hours learning AI tools: new skills, new capabilities, new ways to work. I thought each skill was something I could build a future around. But by the time I learned how to sell it, the tools were making it easier for anyone to do. I felt like I was chasing my own tail.
+Then it became personal. I started using AI to handle work I used to hire people to do. I saw how quickly years of someone's experience could become a task I could complete myself. And I couldn't ignore the next question: if I could replace their work this easily, how long before someone could replace mine?
+That's why I started Unveiled. Learning another tool isn't a complete answer to what's coming. We need a bigger plan: recognize the people whose knowledge and feedback helped shape AI, bring them together, and build real support for people whose livelihoods it disrupts. We need to start while we still have time to prepare.
+Leadership and advisory board
+A movement that asks for your trust has to earn it. These are the people accountable for Unveiled, and the seats we are filling next.
+Maor Founder and chief technologist Came up with Unveiled and builds the AI and the platform behind it. A technologist who puts AI to work inside companies, and an entrepreneur of more than 18 years.
+Goldsmith Financial Financial advisor and CPA Oversees the books, the reporting and the financial setup of the movement's legal structure, so every dollar is accounted for from the first one.
+Ron Allen Advisory board · founding backer Helps steer the movement's strategy, partnerships and growth, and is backing it with his own money from the start.
+Seats we're filling next Advisory board A nonprofit attorney, a labor economist, an AI researcher and a university research partner. Want to help, or know who should? Write to hello@unveiled.pro.
+No fund exists yet. Here's exactly what happens next.
+Now, goal one: $50,000. It sets Unveiled up in the right legal structure, a nonprofit or a fiscal sponsor, with a lawyer and our CPA. It also grows the registry and the outreach.
+Next: once that structure is approved, we aim for gifts beyond the first $50,000 to be tax-deductible. Not before it is approved; we'll say so plainly the day it is.
+Then: the fund opens, with published rules and a public dashboard for every dollar.
+Is it tax-deductible?
+Not yet. Unveiled is not a registered charity today. The first $50,000 pays to set up the right structure, a nonprofit or a fiscal sponsor. Once that is approved, gifts can become tax-deductible, and we'll say so plainly when they are. Gifts made before then are not.
+Where does my money go?
+Into building the movement: the team, professionals for outreach and negotiations with AI companies, new revenue streams, and the fair distribution system.
+Can I see how it's spent?
+Yes. We'll publish monthly totals raised and a breakdown of spending, while protecting donors' and recipients' private information. Backers also get a progress brief on what was built and what it cost. A live public dashboard comes when the fund opens.
+Do you take money from AI companies?
+Yes. We accept funding from AI companies, with every contribution publicly disclosed and no single funder providing more than 25% of our total funding. Funding buys no control over our decisions or our advocacy.
+How much of what's raised goes directly to people?
+Our targets: once we've raised our first $1 million, 35% of everything raised goes directly to people, rising to 60% at $10 million, on a schedule we'll publish before we reach the first milestone. We'll publish how the rest is spent. This overall budget target is separate from our rule for the future assistance fund, where at least 85 cents of every fund dollar goes directly to people. No assistance fund exists yet; today, backing funds building the movement.
+How much of the future fund reaches people?
+At least 85 cents of every fund dollar, delivered directly to people, with the rest covering verification, delivery and audits. That's above the standards charity watchdogs use (BBB Wise Giving Alliance asks for at least 65% on programs; CharityWatch rates 75% and up as efficient) and close to GiveDirectly, which sends 87% of its flagship funds to recipients. Today, backing funds building the movement itself; no fund exists yet, and the rule applies from the day it opens.
+What if you never build the fund?
+Then your backing will have paid for the work that tried: the team, the registry, the outreach. We'll publish exactly what it built. Backing is not a deposit, it is not refundable beyond 14 days, and it never promises a payout.
+Does backing get me help first if I lose my job?
+No. No. Registry members get early updates and a simpler application, using information they've already provided. Assistance will be awarded according to need and published eligibility criteria. Registering or backing never moves anyone ahead of someone with greater need.
+In ten years, people will ask who built the safety net before anyone asked them to. Be the answer.
+Choose your amount
+Not ready? Join the supporter list, free. Hear first how the movement grows. No money, no commitment.
+Join free
+Share this with one person who's worried about their job. One link. It might be the first plan they've heard.
+Share WhatsApp Copy
+Back the movement
+
+============================================================
+## Research (https://unveiled.pro/research/)
+============================================================
+Unveiled Research: who taught AI, and who got paid
+Unveiled Research · Evidence Brief No. 1 · December 2026
+We did the research before we asked you to join.
+Unveiled is built on evidence, not slogans. Here is what the public record already shows about who taught AI, who got paid for it, and who didn't. Every number below is sourced, dated and linked.
+Members see it first. Registered contributors get every new research brief 48 hours before it goes public. Get on record, free →
+Five findings from Evidence Brief No. 1
+$203M Reddit disclosed $203 million in AI data-licensing deals. No payment to the people who wrote the posts was announced.
+Reddit IPO filing, Feb 2024 Share
+Your 👍 OpenAI confirmed that users' thumbs-up and thumbs-down votes were used to train a 2025 ChatGPT update.
+OpenAI, May 2025 Share
+~$3,000 per book: authors whose books Anthropic downloaded from pirate libraries to build its AI shared a $1.5 billion settlement.
+Court approval, Jul 2026 Share
+$1.8T The two leading AI labs are now valued at about $1.8 trillion combined.
+Anthropic, May 2026 · OpenAI, Mar 2026 Share
+19% Employment of 22 to 25 year olds in the most AI-exposed jobs is 19% below where it would otherwise be.
+Stanford, Aug 2026 Share
+Evidence Brief No. 1
+Who taught AI?
+Five chapters, one argument: everyday people's use made these tools better, data already has a price, and so far the people who supplied it have been left out.
+Chapter 1 Your use trains the models
+OpenAI says it added "an additional reward signal based on user feedback," meaning ChatGPT users' thumbs-up and thumbs-down votes, to a GPT-4o update in April 2025. OpenAI, May 2, 2025
+Meta researchers trained a chatbot on real users' reactions in Meta AI and got 28% more positive reactions in live tests. Han et al., arXiv 2505.14946, May 2025
+Researchers built training sets from real people's chats: about 1 million ChatGPT conversations in WildChat, and 1 million conversations from about 210,000 users in LMSYS-Chat-1M. WildChat, ICLR 2024 · LMSYS-Chat-1M, 2023
+OpenAI, Anthropic, Google and Meta all state that consumer conversations can be used to train or improve their models. See the tracker below.
+Chapter 2 Data already has a price
+Reddit disclosed $203 million in AI data-licensing contracts in its IPO filing. Fortune, Feb 2024
+News Corp's OpenAI deal was reported at more than $250 million over five years. Reported by WSJ, May 2024
+Shutterstock earned $104 million from AI licensing in a single year. Bloomberg, Jun 2024
+Amazon's deal for New York Times content was reported at $20 to $25 million a year. TechCrunch, May 2025
+The pattern: in every deal, the money went to the company that hosted the content. None announced a payment to the individual people who wrote it.
+Chapter 3 Creators have already been paid
+A court gave final approval to Anthropic's $1.5 billion settlement with authors, covering about 482,000 books, roughly $3,000 per book. It is the largest copyright recovery in US history. TechCrunch, Jul 20, 2026
+Universal and Warner turned their lawsuits against AI music companies into licensing deals. Music Business Worldwide, 2025
+The EU now requires AI makers to publish a summary of their training data, including whether they trained on user interactions. European Commission, 2025
+Chapter 4 What AI earns
+Anthropic was valued at $965 billion, with run-rate revenue above $47 billion. Anthropic, May 28, 2026
+OpenAI was valued at $852 billion after raising $122 billion. OpenAI, Mar 31, 2026
+Microsoft's AI business passed a $37 billion annual run rate, up 123% in a year. Microsoft, Apr 2026
+Chapter 5 Who pays the price
+Employment of 22 to 25 year olds in the most AI-exposed jobs is 19% below where it would otherwise be, up from 15% a year earlier. Stanford Digital Economy Lab, Aug 2026
+A US Census Bureau paper found employment of 22 to 24 year olds in the most AI-exposed industries fell 12% after ChatGPT launched. US Census Bureau, 2026
+Activity on Stack Overflow fell 25% within six months of ChatGPT's launch, on the same kind of public answers these models learned from. PNAS Nexus, 2024
+The precedent for sharing. Alaska has paid every resident a share of the earnings from a common resource every year since 1982. The 2026 payment is $1,200. If a state can share oil money, AI's earnings can be shared too. Alaska PFD Division
+Tracker · Checked December 2026
+Does your AI train on your chats?
+What each company says it does with your conversations, and where to change it. Members get an alert when any of this changes.
+AI Trains on your chats? Good to know Change it
+ChatGPT OpenAI Yes on Free, Plus and Pro, unless you turn it off The setting is called "Improve the model for everyone." OpenAI help
+Claude Anthropic Yes on Free, Pro and Max when the setting is on Chats used for training are kept up to five years. Anthropic notice
+Gemini Google Yes while your Gemini activity setting is on Human reviewers read some chats; reviewed chats are kept up to three years. Gemini privacy hub
+Meta AI Meta Meta says it uses what you share with Meta AI to improve its products Since Dec 2025, AI chats also shape ads outside the EU, UK and South Korea. Meta privacy note
+Our method
+How a record is built
+The calculator: hours a week × 52 × years of use gives your hours. Their value is your hours × the rate you choose. It is your estimate, not an assessment.
+The record: the AI platforms you used, an estimate of your usage, and the fields and kinds of work you brought to AI, from three questions or a summary your own AI writes about your history.
+What we never collect: your chat logs. Any data export is analyzed in your own browser.
+Why it counts: every record is timestamped and in your name, so together they form real evidence of who taught AI what.
+What we're researching next
+Your record is leverage at the table
+Contributor Findings Brief No. 1 publishes when the registry reaches 1,000 records: who taught AI what, in which jobs, and for how many hours.
+Which professions supplied the most expertise to AI, and what that work would cost at market rates.
+How each company's data policy changes over time, tracked and published.
+Members vote on what we research after that.
+Add my record to the research →
+How we work. We only publish numbers we can source. Deal values the companies never confirmed are marked "reported." Lawsuits still in progress are described as pending. Nothing here claims data from our members until we have it. Spot an error? Email hello@unveiled.pro and we'll correct it publicly. Last updated December 2, 2026.
+
+============================================================
+## People (https://unveiled.pro/people/)
+============================================================
+People · Unveiled
+People
+Who you're trusting with your record.
+A letter from our founder
+"I've been disrupted by technology before. I know what it costs."
+I've been an entrepreneur for more than 18 years. I built and ran local service businesses and managed a 15-year transportation contract with the county. Then rideshare arrived and changed my industry overnight. I had to start over from scratch.
+I rebuilt online, started a marketing agency and became an AI consultant for large companies. I've spent countless hours inside these tools myself: testing, correcting, teaching them how real businesses work. I've watched skills I worked hard to learn turn into a built-in feature of the next release, and I've watched the value go one way.
+I started Unveiled because this time, the people doing the work should have a seat at the table before the money is divided, not after.
+Maor Founder, Unveiled
+Leadership and advisory board
+A movement that asks for your trust has to earn it. These are the people accountable for Unveiled, and the seats we are filling next.
+Maor Founder and chief technologist Came up with Unveiled and builds the AI and the platform behind it. A technologist who puts AI to work inside companies, and an entrepreneur of more than 18 years.
+Goldsmith Financial Financial advisor and CPA Oversees the books, the reporting and the financial setup of the movement's legal structure, so every dollar is accounted for from the first one.
+Ron Allen Advisory board · founding backer Helps steer the movement's strategy, partnerships and growth, and is backing it with his own money from the start.
+Seats we're filling next Advisory board A nonprofit attorney, a labor economist, an AI researcher and a university research partner. Want to help, or know who should? Write to hello@unveiled.pro.
+Why Unveiled exists
+AI didn't get smart in a lab. It got smart with you.
+Before November 2022, AI learned from text inside research labs. Then it met the public. Within a year, 100 million people a week were asking it questions, correcting its mistakes and explaining how their jobs really work. By 2026, more than a billion.
+Every "no, that's wrong," every rewritten prompt, every workflow someone patiently spelled out became part of how these tools got better. The companies behind them are now worth hundreds of billions, some over a trillion dollars.
+If you did the explaining, you got a subscription bill. Sometimes the result you were working toward never came, even though the tool learned from every attempt. And the skills you spent months learning keep getting absorbed into the next release.
+We think that's backwards. Your record is where fixing it starts.
+In one sentence
+Unveiled helps you document what you brought to AI, joins your record with others into one collective voice, and works with the AI companies toward Universal High Income.
+Independent. Not affiliated with any AI company.
+Funded by contributors, never by the companies being asked to share.
+Honest: no fund exists yet. A lawyer is choosing the right legal vehicle before any fund is set up.
+What happens with your record
+Document. Organize. Pursue.
+A promise to "fight for you" means nothing without a plan. Here is the plan, with honest labels on where each part stands today.
+Now Document
+You build a free, personal report of your AI work: hours, expertise, corrections and workflows. Once you register it, your record is dated and kept in the Unveiled Contributor Registry.
+Next Organize
+Your record joins others in a clear, aggregated picture of the expertise and effort contributors put into AI. One person is easy to ignore. Thousands on record are not.
+Goal Pursue
+Consented, aggregated findings go to the AI companies, partners and decision makers, toward a real plan for the people who trained AI.
+How your record is handled
+Built to earn your trust.
+You're putting your experience on the record. Here is how it's protected.
+You review everything
+Nothing enters your record until you've read it and approved it.
+Your record stays yours
+Export it or delete it whenever you want.
+Your data is never sold
+Identifiable records are never shared with partners unless you opt in separately.
+No hype, no fake promises
+You always know what exists today and what's still a goal. Every published number has a source.
+Spread the word
+Know someone who puts serious hours into AI?
+Send them Unveiled. Their hours deserve a record too, and every contributor who joins makes the movement louder.
+Hey bro, saw this and immediately thought of you. All those hours you spend experimenting with AI? Those weren't just chats, they were training hours. These guys are building the plan for when AI starts taking jobs, and the people who trained it stand first in line. Figured if anyone should look into it, it’s you. Check it out:
+https://unveiled.pro/register/
+Share WhatsApp Text message Email Copy message
+You put in the hours. Put them on the record.
+Free report, free record, every AI platform included. No cost to you.
+Register first
+20 seconds to lock in your number · No password needed
+
+============================================================
+## Register (https://unveiled.pro/register/)
+============================================================
+Register your AI contribution · Unveiled
+The AI Contributor Registry · Founding enrollment
+You put in the hours. Give them a record in your name.
+Every correction, every explanation, every prompt you rewrote helped make AI smarter. We believe the people who trained AI should stand first in line for Universal High Income. Get your founding number in 20 seconds with just your name, email and phone. Then add your AI hours in a few minutes, and every record makes all of us stronger at the table.
+"Forty rewrites for one usable answer."
+"I basically taught it my job."
+"Then the update made my skill obsolete."
+Free for everyone · Members get more Your report, your record and every AI platform, free. Plus a Founding Contributor number, research before the public, AI privacy alerts and a vote on what we do next.
+Get my founding number
+20 seconds to lock in · No password · Add your AI hours after
+🔊 Watch with sound
+The AI time calculator
+What are your AI hours worth?
+Every hour you spent correcting, explaining and teaching AI was expertise you gave without being paid. Move the sliders and see what that time adds up to.
+You set the rate. This is your own picture of what your time is worth, not an assessment or a promise of payment.
+Price tag calculator
+Hours a week with AI tools 6 hours
+Years you've been using them 2 years
+What an hour of your expertise is worth $100 / hour
+The time you have given AI
+624 hours
+That's 16 full working weeks.
+What that time is worth at your rate
+$62,400
+624 h × $100
+Put my hours on record, free
+Saved on this device
+Need help?
+Exit
+Your contribution record is saved. Pick up right where you left off.
+Continue
+Free to join. Here's what you get.
+On top of your record and your report, every member gets:
+1 Your Founding Contributor number A permanent, timestamped number on your record, like Founding Contributor #142.
+2 First to know, always Every research brief 48 hours before the public, plus a short monthly member briefing.
+3 AI privacy alerts We tell you when ChatGPT, Claude, Gemini or Meta changes how it uses your chats, and how to opt out.
+4 A real vote Members vote on what we research next and which company we approach first.
+5 First in line First notice when talks with AI companies move, invitations to quarterly live Q&As with the founder, and a place first in line as a founding contributor.
+Your number
+Your AI hours
+Back the movement
+Your profile
+Your AI assistant filled this in. Check your details, then tap Next. Nothing is saved until you do.
+Get your founding number. It takes 20 seconds.
+Name, email and phone, and you're in. Every person on record adds weight to our seat at the table when we negotiate for funding, so you joining makes all of us stronger.
+First name
+Email
+Phone
+Send me my member benefits: research first, monthly briefings, AI privacy alerts and member votes. Unsubscribe anytime.
+Tapping Next creates your founding number. No password, and you can update or delete it anytime. Next
+✓ You're in. Founding record . It's saved and it's yours.
+Now add your AI hours. This is what gives your record weight.
+Your number is locked in. Adding your hours turns it into data: the more hours on record across all of us, the stronger our negotiation position and the more funding we can bring back. Pick your main AI tool, then the way that suits you.
+ChatGPT OpenAI
+Claude Anthropic
+Gemini Google
+Grok xAI
+Quick record About 1 minute · answer three questions
+Detailed record About 3 minutes · copy one prompt into your AI, paste its answer back
+Send it to my AI agent Hands-free · your agent gathers everything in one go
+You saved an estimate on this device earlier. Use it for this report?
+Use it Start fresh
+Quick questions
+Tell it in your own words. Your answers fill in what your tools can't show, and they're marked as self-reported in your report.
+Hours a week with AI tools 6 hours
+Years you've been using them 2 years
+Your time valued at your rate $200 / hour
+Your estimate: 624 hours · $124,800 price tag
+Your fields or industries
+What do you use AI for?
+Writing and editing
+Research
+Coding
+Business planning
+Marketing and content
+Data and analysis
+Design and creative
+Learning a skill
+Customer communication
+A time you corrected or taught the AI
+Something you built or improved with AI
+Back Next
+Skip for now. I'll add my hours later
+Back the movement, if you can.
+Your number is locked in and registering stays free. Backing helps us get ready before the layoffs hit: the team, the experts at the negotiating table, and a fair distribution system. Any amount helps, or skip it and keep going.
+Registering is free. If you can, fund the movement.
+🔊 Tap for sound
+Help get the movement up and running. Slide or type any amount, from $10 to $50,000 or more.
+Where your money goes
+The people of the movement. The team building it, day to day.
+Professionals. Experts to grow outreach and lead the negotiations with the AI companies.
+New revenue streams. Securing lasting sources of revenue for the movement.
+Our distribution system. Transparent, seamless and automated, and above all fair: user-first and human-first.
+Contribute $10 and register
+Large gift? Let's talk.
+For gifts of $5,000 or more, we'll follow up personally and can send an invoice or wire details, which avoids heavy card fees. Same honest terms: not tax-deductible for now, no payout or return.
+Let's talk
+Not today? Get on the supporter list (free). You'll hear first about the movement and how to back it. No money, no commitment.
+Back Next
+Backing is optional and funds building the movement. It is not tax-deductible for now, no fund or payout program exists today, and it never changes anyone's place or eligibility.
+One last step · takes 10 seconds
+No contribution? No problem. Bring one person with you.
+Unveiled stays free because members do one of three things: fund the movement, join the supporter list, or share it. Think of one person who uses AI a lot, a coworker, a friend, someone in your family, and send them the link. Every new record adds weight at the table, including yours.
+Share with someone
+WhatsApp
+Text message
+Facebook
+X
+LinkedIn
+Copy link
+Share once to finish your registration.
+Complete my registration
+Join the supporter list instead (free)
+I'd rather fund the movement
+Building your contribution profile.
+Your first contribution profile is ready
+Make sure it's right, then submit it.
+Submitting adds these hours to your founding record, dated and in your name. You stay in control: add platforms, correct details or export your record whenever you choose.
+Used other AIs too? Add them to your record
+If your experience spans more than one AI, your record can show it. Adding platforms is free. It broadens your record; it doesn't by itself change your score or establish compensation eligibility.
+Choose platforms to add
+Make sure your record tells your story Correct anything that's off and add what your AI missed. Optional, and it's your call.
+Profession or field
+Country
+When did you start using AI?
+Months you've paid for AI subscriptions
+Update my profile
+Download my report
+Optional: what did AI replace for you, or what could it replace next?
+I confirm this history came from my own AI accounts and I reviewed it.
+Optional: allow Unveiled to share my identifiable record with partners working with AI companies on behalf of contributors. Without this, only aggregated, anonymous findings are shared.
+Submit my profile
+Free. Backing the movement is optional and never changes your place.
+Registering is free. No compensation fund or payout program exists today; registering does not prove model training or create a right to compensation. Your contribution funds building the movement. It is not tax-deductible for now, it is not a donation to any fund (no fund exists yet), and no payout or return is promised. Contributions are voluntary.
+Back
+Founding contributor
+Your contribution is on record.
+The time and expertise you gave AI now has a dated record in your name. You're one of the founding contributors, and you stand first in line for Universal High Income.
+Record reference
+Registered
+Platforms included
+Your member benefits are active. You'll get every research brief 48 hours before the public, a short monthly member briefing, AI privacy alerts, a vote on what we do next, and first notice when talks with AI companies move. Founding contributors stand first in line.
+There's nothing else you need to submit today. Your report is yours to download anytime.
+Download my report Add another platform
+Your record is in. Want to help it carry more weight?
+Records like yours are the leverage; supporters are what carry it to the companies. Unveiled has no other funder, by design. If you can, your support keeps registration free for others and moves the work forward. Your registration is complete either way.
+$10
+$25
+$50
+$100
+Other or monthly
+Support with $25
+What's your number? Share yours.
+Your card shows your hours only, never your record or your email. It carries your personal invite link, so friends who join are counted as yours.
+Share my card Download Copy message
+Who do you know who puts serious time into AI?
+Their hours deserve a record too. Send them your link: every contributor who joins adds weight at the table, yours included.
+Copy message WhatsApp Text message Share
+Your record stays in your control: to update, export or delete it, email hello@unveiled.pro from the address you registered with.
+Questions Straight answers.
+Is it really free?
+Yes. Your report, your record and every AI platform you add cost nothing. If you want to, you can support the work: support building the Unveiled platform, or join the supporter list free. Neither is required.
+Can I add more AI tools?
+Yes. After your first report, you can add ChatGPT, Claude, Gemini or Grok activity free. Each addition is analyzed, checked for duplicates and merged into your report. More tools broaden your record; they don't automatically raise your score or establish compensation eligibility.
+What is the optional contribution for?
+It helps keep registration free for others, keeps contributor records secure, improves the reporting tools and funds outreach toward future funding. It's optional, it doesn't change your score or priority, and you can register free without it.
+Is Unveiled suing the AI companies?
+No. We want to work with the AI companies, not against them. A registry of real contributors is what brings everyone to the table. No lawsuit has been filed today. Unveiled is not a law firm: any legal action would be brought by licensed counsel. Registering a record does not make you a party to a lawsuit or a client of a law firm, and nothing on this site is legal advice.
+Will I get paid?
+Not today, and nobody here will pretend otherwise. No compensation fund or payout program exists yet, and registering does not guarantee any payment. What you get today is your experience on record, timestamped, and a voice in the push for that future. Founding contributors stand first in line.
+Will my record be verified?
+Not to sign up. Registering is free and takes minutes. If a payout program ever opens, records will be verified first, for example your identity and your AI work history, so help reaches real people. We'll tell you exactly what's needed before then.
+Do I need an account?
+No password. Your email confirms your record and lets you update, export or delete it whenever you want.
+What happens to my data?
+Only what you reviewed and approved is stored. Data exports are analyzed in your own browser. Identifiable records are never shared with external partners unless you opt in separately. You can export or delete your record anytime.
+How long does it take?
+Twenty seconds for your founding number: name, email and phone. Adding your AI hours takes a few more minutes, or one prompt to your AI agent, and you can do it later. Your report is ready on the spot.
+Your experience belongs in this conversation.
+You brought the knowledge. You worked through the mistakes. You know what it took to make these tools useful. We believe contributors like you deserve a share in AI's success. Put your experience on record and stand with the people pursuing it.
+Get my founding number
+Free · No cost to you
+Free. No cost to you.
+Start my record

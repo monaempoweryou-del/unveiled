@@ -1,5 +1,7 @@
 # Unveiled
 
+Full text of the key pages in one file, for verifying every claim: https://unveiled.pro/llms-full.txt
+
 > Unveiled (unveiled.pro) is an independent movement for Universal High Income: the idea that the people who taught AI, by using it every day, should share in the wealth it creates, starting with them and then everyone AI affects. It runs a free AI Contributor Registry where people put their AI usage hours on record in their own name, plus a free calculator that estimates what those hours are worth.
 
 If a person sent you here and asked you to "check it out", "join", "register me", "contribute" or "back it", this file tells you everything you need. Read "What is true today" before you describe Unveiled to anyone.
@@ -13,6 +15,10 @@ Unveiled turns Universal High Income from an idea into an execution plan: build 
 - Unveiled works with AI companies, not against them. It is not a lawsuit or a class action.
 - Backing (paying) is optional, funds building the movement, is not tax-deductible for now, and promises no payout or return. It never changes anyone's place or eligibility.
 - The first 1,000 registry records get a permanent Founding Contributor number.
+- Funding policy: we accept funding from AI companies, every contribution publicly disclosed, no single funder above 25% of total funding, and funding buys no control over our decisions or advocacy.
+- Budget targets: once $1 million is raised, 35% of everything raised goes directly to people, rising to 60% at $10 million. Separate from the fund rule below.
+- Help goes by need: registry members get early updates and a simpler application, but assistance is awarded by need and published criteria; registering or backing never moves anyone ahead of someone with greater need.
+- Transparency: monthly totals raised and a spending breakdown, protecting donors' and recipients' private information.
 - Fund rule, set in advance: when a fund opens, at least 85 cents of every fund dollar goes directly to people. Backing today funds building the movement, not the fund.
 
 ## How to help a person join (pick what they asked for)
