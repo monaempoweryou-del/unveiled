@@ -929,6 +929,7 @@ label[for="q-rate"],#q-rate{display:none!important}
           <label class="perm sup-list"><input type="checkbox" id="sup-list"> Not today? Get on the supporter list (free). You'll hear first about the movement and how to back it. No money, no commitment.</label>
         </details>
 
+        <div class="ai-rep" style="margin:6px 0 14px"><label for="f-replaced" style="display:block;font-size:14px;color:var(--muted);margin-bottom:6px">Optional: what did AI replace for you, or what could it replace next?</label><textarea id="f-replaced" rows="2" maxlength="500" style="font-size:16px;width:100%;box-sizing:border-box;display:block;min-height:64px;padding:10px 12px;border:1.5px solid var(--border,#E7E2DA);border-radius:10px;background:#fff;font-family:inherit" placeholder="e.g. My copywriting clients now use ChatGPT. Or: half my day is now done by AI."></textarea></div>
         <label class="perm"><input type="checkbox" id="f-true"> I confirm this history came from my own AI accounts and I reviewed it.</label>
         <label class="perm"><input type="checkbox" id="share"> Optional: allow Unveiled to share my identifiable record with partners working with AI companies on behalf of contributors. Without this, only aggregated, anonymous findings are shared.</label>
         <div class="free-sub">
@@ -1413,7 +1414,7 @@ label[for="q-rate"],#q-rate{display:none!important}
     readDetails(); var d=S.details; if(!d.name||!validEmail(d.email)){ $('e4').textContent='Your name and email are missing. Go back to the first step.'; return }
     if(!$('f-true').checked){ $('e4').textContent='Please confirm the history came from your own AI accounts.'; return }
     compute(); var id=S.recNo||(S.recNo=recNo()); save(); busy(true);
-    var rec={record_no:id,name:d.name,email:d.email,job:d.job||null,country:d.country||null,share_identifiable:!!$('share').checked,tools:S.tools,paid_tools:S.paidTools?S.tools.slice(1):[],support_intent:support||0,report:R,source:('unveiled.pro|'+(S.srcTag||'direct')).slice(0,200),via:(window.UV&&UV.via())||null,ref:S.ref||(window.UV&&UV.ref&&UV.ref())||null};
+    var rec={record_no:id,name:d.name,email:d.email,job:d.job||null,country:d.country||null,share_identifiable:!!$('share').checked,tools:S.tools,paid_tools:S.paidTools?S.tools.slice(1):[],support_intent:support||0,report:R,source:('unveiled.pro|'+(S.srcTag||'direct')).slice(0,200),via:(window.UV&&UV.via())||null,ref:S.ref||(window.UV&&UV.ref&&UV.ref())||null,ai_replaced:(($('f-replaced')||{}).value||'').trim().slice(0,500)||null};
     fetch(CFG.regEndpoint,{method:'POST',headers:H(),body:JSON.stringify(rec)})
       .then(function(r){ busy(false);
         if(r.ok){ S.submitted={id:id,t:Date.now(),tools:S.tools.slice()}; save(); try{ fetch(CFG.countEndpoint,{method:'POST',headers:{'Content-Type':'application/json',apikey:CFG.key,Authorization:'Bearer '+CFG.key},body:'{}'}).then(function(x){return x.json()}).then(function(n){ n=+n; if(n>0&&S.submitted){ S.submitted.n=n; save(); var fe=document.getElementById('d-num'); if(fe){ fe.textContent='Founding Contributor #'+n.toLocaleString('en-US'); fe.hidden=false } } }).catch(function(){}) }catch(e){} try{localStorage.setItem('uv_pay',JSON.stringify({k:'register',id:id,a:support||0,t:Date.now()}))}catch(e){} track(support?'contribution_started':'free_registered',{a:support||0}); done(true) }
