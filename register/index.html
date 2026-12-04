@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Register your AI contribution · Unveiled</title>
+<meta property="og:url" content="https://unveiled.pro/register/">
+<link rel="canonical" href="https://unveiled.pro/register/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Unveiled">
 <meta property="og:title" content="Register your AI hours. Stand first in line.">
@@ -14,7 +16,6 @@
 <meta name="twitter:image" content="https://unveiled.pro/movement/assets/og-register.jpg">
 
 <meta name="description" content="Put your AI experience on record. Free: your report, your record and every AI platform you add.">
-<meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
@@ -691,6 +692,7 @@ label[for="q-rate"],#q-rate{display:none!important}
 .skip-row{text-align:center;margin:14px 0 0}
 .skip-btn{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;font-size:14px;cursor:pointer;padding:10px}
 #app [data-step="2"] .tools{margin:4px 0 20px}
+.submit-box{border-top:1px solid var(--border);margin-top:22px;padding-top:20px}
 </style>
 <link rel="stylesheet" href="/movement/assets/site-chrome.css?v=20">
 <link rel="icon" href="/movement/assets/favicon.png">
@@ -791,14 +793,14 @@ label[for="q-rate"],#q-rate{display:none!important}
   </ol>
 </div>
     <ol class="stepper" id="stepper" aria-label="Progress">
-      <li data-s="1" class="on">Your number</li><li data-s="2">Your AI hours</li><li data-s="3">Your profile</li><li data-s="4">Save</li>
+      <li data-s="1" class="on">Your number</li><li data-s="2">Your AI hours</li><li data-s="3">Back the movement</li><li data-s="4">Your profile</li>
     </ol>
 
     <div class="panel card" id="app">
 
       <!-- 1 IDENTIFY -->
       <div class="step" data-step="1">
-        <p class="agent-note" id="agent-note" hidden><b>Your AI assistant filled this in.</b> Check your details, then tap Get my founding number. Nothing is saved until you do.</p>
+        <p class="agent-note" id="agent-note" hidden><b>Your AI assistant filled this in.</b> Check your details, then tap Next. Nothing is saved until you do.</p>
         <h3 id="s1-h">Get your founding number. It takes 20 seconds.</h3>
         <p class="hint">Name, email and phone, and you're in. Every person on record adds weight to our seat at the table when we negotiate for funding, so you joining makes all of us stronger.</p>
         <div class="form-grid id-grid">
@@ -808,7 +810,7 @@ label[for="q-rate"],#q-rate{display:none!important}
         </div>
         <label class="perm"><input type="checkbox" id="f-optin" checked> Send me my member benefits: research first, monthly briefings, AI privacy alerts and member votes. Unsubscribe anytime.</label>
         <p class="err" id="e1" aria-live="polite"></p>
-        <div class="nav-row"><span class="note">No password. Your email keeps your record yours, and you can update or delete it anytime.</span><button type="button" class="btn" id="lockbtn">Get my founding number</button></div>
+        <div class="nav-row"><span class="note">Tapping Next creates your founding number. No password, and you can update or delete it anytime.</span><button type="button" class="btn" id="lockbtn">Next</button></div>
       </div>
 
       <!-- 2 DOCUMENT -->
@@ -865,12 +867,65 @@ label[for="q-rate"],#q-rate{display:none!important}
 </div>
         </div>
         <p class="err" id="e2" aria-live="polite"></p>
-        <div class="nav-row"><button type="button" class="back" data-next="1">Back</button><button type="button" class="btn" data-next="3">Build my contribution profile</button></div>
+        <div class="nav-row"><button type="button" class="back" data-next="1">Back</button><button type="button" class="btn" data-next="3">Next</button></div>
         <p class="skip-row"><button type="button" class="skip-btn" id="skiphours">Skip for now. I'll add my hours later</button></p>
       </div>
 
       <!-- 3 REVIEW (analyze, reveal, review) -->
+      <!-- 3 BACK THE MOVEMENT -->
       <div class="step" data-step="3" hidden>
+        <h3 style="font-size:clamp(24px,3.6vw,32px)">Back the movement, if you can.</h3>
+        <p class="hint">Your number is locked in and registering stays free. Backing helps us get ready before the layoffs hit: the team, the experts at the negotiating table, and a fair distribution system. Any amount helps, or skip it and keep going.</p>
+        <div class="mini card" id="mini"></div>
+
+        <details class="support-wrap" id="support-wrap" open>
+          <summary id="support-sum">Registering is free. If you can, fund the movement.</summary>
+          <div class="supvid" id="supvid" hidden><video id="supvideo" controls playsinline preload="auto" poster="/movement/assets/support-video-poster.jpg" aria-label="Why support Unveiled, with captions"></video><button type="button" class="supsnd" id="supsnd" hidden>🔊 Tap for sound</button></div>
+          <p class="hint">Help get the movement up and running. Slide or type any amount, from $10 to $50,000 or more.</p>
+          <div id="reg-amt"></div>
+          <details class="goes"><summary>Where your money goes</summary><ul><li><b>The people of the movement.</b> The team building it, day to day.</li><li><b>Professionals.</b> Experts to grow outreach and lead the negotiations with the AI companies.</li><li><b>New revenue streams.</b> Securing lasting sources of revenue for the movement.</li><li><b>Our distribution system.</b> Transparent, seamless and automated, and above all fair: user-first and human-first.</li></ul></details>
+          <button type="button" class="btn sup-pay" id="paybtn" hidden>Contribute $10 and register</button>
+          <div class="big-gift" id="reg-big-gift" hidden>
+        <b>Large gift? Let's talk.</b>
+        <p>For gifts of $5,000 or more, we'll follow up personally and can send an invoice or wire details, which avoids heavy card fees. Same honest terms: not tax-deductible for now, no payout or return.</p>
+        <form class="lead-form bg-form" data-topic="major_gift" data-src="supporter-list:large-gift">
+          <input type="hidden" name="topic" value="major_gift"><input type="hidden" name="detail" class="bg-detail" value="">
+          <div class="bg-row"><input name="name" autocomplete="name" placeholder="Your name" aria-label="Your name"><input name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-label="Email" required></div>
+          <input name="amount" class="bg-amt" inputmode="numeric" placeholder="Amount" aria-label="Amount">
+          <textarea name="message" rows="3" required placeholder="A few words about your gift" aria-label="Message"></textarea>
+          <button class="btn btn-quiet" type="submit">Let's talk</button>
+          <p class="join-msg" aria-live="polite"></p>
+        </form>
+      </div>
+          <label class="perm sup-list"><input type="checkbox" id="sup-list"> Not today? Get on the supporter list (free). You'll hear first about the movement and how to back it. No money, no commitment.</label>
+        </details>
+        <div class="nav-row"><button type="button" class="back" data-next="2">Back</button><button type="button" class="btn" id="supnext">Next</button></div>
+        <p class="transp-s">Backing is optional and funds building the movement. It is not tax-deductible for now, no fund or payout program exists today, and it never changes anyone's place or eligibility.</p>
+
+        <div class="sg-ov" id="sg" role="dialog" aria-modal="true" aria-labelledby="sg-h" hidden>
+          <div class="sg-box">
+            <span class="eyebrow">One last step · takes 10 seconds</span>
+            <h3 id="sg-h">No contribution? No problem. Bring one person with you.</h3>
+            <p>Unveiled stays free because members do one of three things: fund the movement, join the supporter list, or share it. Think of one person who uses AI a lot, a coworker, a friend, someone in your family, and send them the link. Every new record adds weight at the table, including yours.</p>
+            <div class="sg-grid" id="sg-grid">
+              <button type="button" class="sg-wide" data-m="native" id="sg-native" hidden>Share with someone</button>
+              <a href="#" data-m="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+              <a href="#" data-m="sms">Text message</a>
+              <a href="#" data-m="facebook" target="_blank" rel="noopener">Facebook</a>
+              <a href="#" data-m="x" target="_blank" rel="noopener">X</a>
+              <a href="#" data-m="linkedin" target="_blank" rel="noopener">LinkedIn</a>
+              <button type="button" data-m="copy">Copy link</button>
+            </div>
+            <p class="sg-st" id="sg-st" aria-live="polite">Share once to finish your registration.</p>
+            <button type="button" class="btn sg-done" id="sg-done" disabled>Complete my registration</button>
+            <p class="err" id="sg-err" aria-live="polite"></p>
+            <button type="button" class="sg-alt" id="sg-list">Join the supporter list instead (free)</button>
+            <button type="button" class="sg-alt" id="sg-alt" style="margin-top:0">I'd rather fund the movement</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="step" data-step="4" hidden>
         <div class="analyze" id="analyze" hidden>
           <h3>Building your contribution profile.</h3>
           <ul class="an-list" id="an-list"></ul>
@@ -880,9 +935,8 @@ label[for="q-rate"],#q-rate{display:none!important}
 
           <div class="ready card" id="ready">
             <span class="eyebrow">Your first contribution profile is ready</span>
-            <h3>Make sure it's right, then save it to your record.</h3>
-            <p>Saving adds these hours to your founding record, dated and in your name. You stay in control: add platforms, correct details or export your record whenever you choose.</p>
-            <button type="button" class="btn" data-next="4">Review and save</button>
+            <h3>Make sure it's right, then submit it.</h3>
+            <p>Submitting adds these hours to your founding record, dated and in your name. You stay in control: add platforms, correct details or export your record whenever you choose.</p>
           </div>
 
           <div class="dontstop" id="dontstop">
@@ -907,68 +961,19 @@ label[for="q-rate"],#q-rate{display:none!important}
 
           <p class="err" id="e3" aria-live="polite"></p>
           <div class="report-actions"><button type="button" class="ghostbtn" id="dl">Download my report</button></div>
-        </div>
-      </div>
-
-      <!-- 4 REGISTER -->
-      <div class="step" data-step="4" hidden>
-        <h3 style="font-size:clamp(24px,3.6vw,32px)">Save your hours to your record.</h3>
-        <p class="hint">Free, no cost to you. Your founding number is already yours; this adds your hours, the data that gives all of us weight at the table.</p>
-        <div class="mini card" id="mini"></div>
-
-        <details class="support-wrap" id="support-wrap" open>
-          <summary id="support-sum">Registering is free. If you can, fund the movement.</summary>
-          <div class="supvid" id="supvid" hidden><video id="supvideo" controls playsinline preload="auto" poster="/movement/assets/support-video-poster.jpg" aria-label="Why support Unveiled, with captions"></video><button type="button" class="supsnd" id="supsnd" hidden>🔊 Tap for sound</button></div>
-          <p class="hint">Help get the movement up and running. Slide or type any amount, from $10 to $50,000 or more.</p>
-          <div id="reg-amt"></div>
-          <details class="goes"><summary>Where your money goes</summary><ul><li><b>The people of the movement.</b> The team building it, day to day.</li><li><b>Professionals.</b> Experts to grow outreach and lead the negotiations with the AI companies.</li><li><b>New revenue streams.</b> Securing lasting sources of revenue for the movement.</li><li><b>Our distribution system.</b> Transparent, seamless and automated, and above all fair: user-first and human-first.</li></ul></details>
-          <button type="button" class="btn sup-pay" id="paybtn" hidden>Contribute $10 and register</button>
-          <div class="big-gift" id="reg-big-gift" hidden>
-        <b>Large gift? Let's talk.</b>
-        <p>For gifts of $5,000 or more, we'll follow up personally and can send an invoice or wire details, which avoids heavy card fees. Same honest terms: not tax-deductible for now, no payout or return.</p>
-        <form class="lead-form bg-form" data-topic="major_gift" data-src="supporter-list:large-gift">
-          <input type="hidden" name="topic" value="major_gift"><input type="hidden" name="detail" class="bg-detail" value="">
-          <div class="bg-row"><input name="name" autocomplete="name" placeholder="Your name" aria-label="Your name"><input name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-label="Email" required></div>
-          <input name="amount" class="bg-amt" inputmode="numeric" placeholder="Amount" aria-label="Amount">
-          <textarea name="message" rows="3" required placeholder="A few words about your gift" aria-label="Message"></textarea>
-          <button class="btn btn-quiet" type="submit">Let's talk</button>
-          <p class="join-msg" aria-live="polite"></p>
-        </form>
-      </div>
-          <label class="perm sup-list"><input type="checkbox" id="sup-list"> Not today? Get on the supporter list (free). You'll hear first about the movement and how to back it. No money, no commitment.</label>
-        </details>
-
+          <div class="submit-box" id="submit-box">
         <div class="ai-rep" style="margin:6px 0 14px"><label for="f-replaced" style="display:block;font-size:14px;color:var(--muted);margin-bottom:6px">Optional: what did AI replace for you, or what could it replace next?</label><textarea id="f-replaced" rows="2" maxlength="500" style="font-size:16px;width:100%;box-sizing:border-box;display:block;min-height:64px;padding:10px 12px;border:1.5px solid var(--border,#E7E2DA);border-radius:10px;background:#fff;font-family:inherit" placeholder="e.g. My copywriting clients now use ChatGPT. Or: half my day is now done by AI."></textarea></div>
         <label class="perm"><input type="checkbox" id="f-true"> I confirm this history came from my own AI accounts and I reviewed it.</label>
         <label class="perm"><input type="checkbox" id="share"> Optional: allow Unveiled to share my identifiable record with partners working with AI companies on behalf of contributors. Without this, only aggregated, anonymous findings are shared.</label>
         <div class="free-sub">
-          <button type="button" class="btn btn-free" id="freebtn">Save my hours to my record</button>
-          <p>Saving is free. Funding the movement is optional and never changes your place.</p>
-        </div>
-        <div class="sg-ov" id="sg" role="dialog" aria-modal="true" aria-labelledby="sg-h" hidden>
-          <div class="sg-box">
-            <span class="eyebrow">One last step · takes 10 seconds</span>
-            <h3 id="sg-h">No contribution? No problem. Bring one person with you.</h3>
-            <p>Unveiled stays free because members do one of three things: fund the movement, join the supporter list, or share it. Think of one person who uses AI a lot, a coworker, a friend, someone in your family, and send them the link. Every new record adds weight at the table, including yours.</p>
-            <div class="sg-grid" id="sg-grid">
-              <button type="button" class="sg-wide" data-m="native" id="sg-native" hidden>Share with someone</button>
-              <a href="#" data-m="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
-              <a href="#" data-m="sms">Text message</a>
-              <a href="#" data-m="facebook" target="_blank" rel="noopener">Facebook</a>
-              <a href="#" data-m="x" target="_blank" rel="noopener">X</a>
-              <a href="#" data-m="linkedin" target="_blank" rel="noopener">LinkedIn</a>
-              <button type="button" data-m="copy">Copy link</button>
-            </div>
-            <p class="sg-st" id="sg-st" aria-live="polite">Share once to finish your registration.</p>
-            <button type="button" class="btn sg-done" id="sg-done" disabled>Complete my registration</button>
-            <p class="err" id="sg-err" aria-live="polite"></p>
-            <button type="button" class="sg-alt" id="sg-list">Join the supporter list instead (free)</button>
-            <button type="button" class="sg-alt" id="sg-alt" style="margin-top:0">I'd rather fund the movement</button>
-          </div>
+          <button type="button" class="btn btn-free" id="freebtn">Submit my profile</button>
+          <p id="free-note">Free. Backing the movement is optional and never changes your place.</p>
         </div>
         <p class="err" id="e4" aria-live="polite"></p>
         <p class="transp-s">Registering is free. No compensation fund or payout program exists today; registering does not prove model training or create a right to compensation. Your contribution funds building the movement. It is not tax-deductible for now, it is not a donation to any fund (no fund exists yet), and no payout or return is promised. Contributions are voluntary.</p>
-        <div class="nav-row"><button type="button" class="back" data-next="3">Back to my profile</button><span></span></div>
+                  </div>
+        </div>
+        <div class="nav-row"><button type="button" class="back" data-next="3">Back</button><span></span></div>
       </div>
 
       <!-- 5 DONE -->
@@ -994,7 +999,7 @@ label[for="q-rate"],#q-rate{display:none!important}
               <button type="button" class="chip" data-v="25" aria-pressed="true">$25</button>
               <button type="button" class="chip" data-v="50" aria-pressed="false">$50</button>
               <button type="button" class="chip" data-v="100" aria-pressed="false">$100</button>
-              <a class="chip" href="/support/">Other or monthly</a>
+              <a class="chip" href="/back/">Other or monthly</a>
             </div>
             <button type="button" class="btn" id="ps-go">Support with $25</button>
           </div>
@@ -1127,15 +1132,15 @@ label[for="q-rate"],#q-rate{display:none!important}
   function go(n){
     if(n>S.step && !valid(S.step)) return;
     S.step=n; save(); show(n); enterFlow();
-    if(n===3) runAnalyze();
-    if(n===4){ buildReport(); buildMini(); track('support_view'); }
+    if(n===4) runAnalyze();
+    if(n===3){ buildMini(); track('support_view'); }
     else { var sv=$('supvideo'); if(sv&&!sv.paused) sv.pause() }
     var top=$('submit').getBoundingClientRect().top+window.scrollY-10; window.scrollTo({top:top,behavior:'smooth'});
   }
   function show(n){
     [].forEach.call(document.querySelectorAll('#app .step'),function(el){el.hidden=+el.dataset.step!==n});
     [].forEach.call(document.querySelectorAll('#stepper li'),function(li){var s=+li.dataset.s;li.className=s===n?'on':(s<n||n===5?'done':'')});
-    var qq=$('qq'); if(qq){ (n===3?$('qq-slot2'):$('quick-panel')).appendChild(qq) }
+    var qq=$('qq'); if(qq){ (n===4?$('qq-slot2'):$('quick-panel')).appendChild(qq) }
     $('resume').hidden=true;
     var pk=document.querySelector('.perks'); if(pk) pk.hidden=n>1;
     if(n===2) lockedBanner();
@@ -1148,7 +1153,7 @@ label[for="q-rate"],#q-rate{display:none!important}
   function validEmail(e){return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e||'')}
   function valid(step){
     if(step===1){
-      if(!S.submitted){$('e1').textContent='Tap Get my founding number first.';return false}
+      if(!S.submitted){$('e1').textContent='Tap Next to get your founding number.';return false}
       $('e1').textContent=''; prefillQ();
     }
     if(step===2){
@@ -1160,7 +1165,7 @@ label[for="q-rate"],#q-rate{display:none!important}
       if(!anyExp && !anySum && !hasQ()){ $('e2').textContent=S.mode!=='quick'?'Paste the answer from your AI, or switch to the quick record.':'Answer the three questions.'; return false }
       $('e2').textContent=''; track('summary_submitted',{exp:anyExp,sum:anySum,q:hasQ()});
     }
-    if(step===3){ readDetails(); track('review') }
+    if(step===3){ readDetails(); track('review',{a:S.amt||0}) }
     return true;
   }
   [].forEach.call(document.querySelectorAll('#app [data-next]'),function(b){b.addEventListener('click',function(){go(+b.dataset.next)})});
@@ -1410,7 +1415,7 @@ label[for="q-rate"],#q-rate{display:none!important}
   // ---------- register ----------
   function buildMini(){
     var d=S.details; $('mini').innerHTML='<div><span class="tag">Your contribution record</span><b>'+esc(d.name?d.name+'\'s':'Your')+' AI contribution profile</b><small>'+esc(S.tools.map(function(t){return NAMES[t]}).join(', '))+(R&&R.hours?' · about '+fmt(R.hours)+' hours':'')+' · '+(R?R.date:'')+'</small></div>';
-    var paid=!!S.paidTools; $('support-wrap').open=!paid; $('support-sum').textContent=paid?'Optional: fund the movement':'Registering is free. If you can, fund the movement.';
+    var paid=!!S.paidTools; $('support-wrap').open=true; $('support-sum').textContent=paid?'Optional: fund the movement':'Registering is free. If you can, fund the movement.';
     if(CFG.supportVideo && !$('support-wrap').hidden){ var v=$('supvideo'); var first=!v.getAttribute('src'); if(first){ v.src=CFG.supportVideo } $('supvid').hidden=false; if(first && $('support-wrap').open) uvAutoplay(v,$('supsnd')) }
   }
   $('support-wrap').addEventListener('toggle',function(){ var v=$('supvideo'); if(!v.getAttribute('src')) return; if(this.open && v.paused && v.currentTime===0) uvAutoplay(v,$('supsnd')); else if(!this.open) v.pause() });
@@ -1419,7 +1424,7 @@ label[for="q-rate"],#q-rate{display:none!important}
   function money(v){return '$'+(v%1?v.toFixed(2):String(v))}
   function supJoin(){ if(!$('sup-list').checked) return; var d=S.details||{}; post(CFG.participantsEndpoint,{first_name:d.name,email:d.email,updates_opt_in:true,source:('supporter-list:register|'+(S.srcTag||'')).slice(0,200)}).catch(function(){}); track('supporter_list',{src:'register'}) }
     function bgSync(id,v,freq){ var b=document.getElementById(id); if(!b) return; b.hidden=!(v>=5000); var a=b.querySelector('.bg-amt'); if(a&&!a._t) a.value=v?('$'+Math.round(v).toLocaleString('en-US')):''; a&&(a.oninput=function(){a._t=1}); b.querySelector('.bg-detail').value=freq?('frequency: '+freq):'from registration' }
-  function setAmt(v){ S.amt=v||0; save(); bgSync('reg-big-gift',S.amt); var pb=$('paybtn'); pb.hidden=!v; if(v) pb.textContent='Fund the movement with $'+Math.round(v).toLocaleString('en-US')+' and register' }
+  function setAmt(v){ S.amt=v||0; save(); bgSync('reg-big-gift',S.amt); var pb=$('paybtn'); pb.hidden=!v; if(v) pb.textContent='Back with $'+Math.round(v).toLocaleString('en-US')+' and continue'; freeLabel() }
   (function w(){ if(window.UVAmt) UVAmt($('reg-amt'),function(v){ setAmt(v>=MIN?v:0) }); else addEventListener('load',w,{once:true}) })();
   function genTok(){ var a=new Uint8Array(18); try{ crypto.getRandomValues(a) }catch(e){ for(var i=0;i<a.length;i++) a[i]=Math.floor(Math.random()*256) } return Array.prototype.map.call(a,function(b){return ('0'+b.toString(16)).slice(-2)}).join('') }
   function validPhone(p){ p=p||''; return p.replace(/\D/g,'').length>=7 && p.length<=30 }
@@ -1435,15 +1440,15 @@ label[for="q-rate"],#q-rate{display:none!important}
     var b=this; b.disabled=true; b.textContent='Locking in your number…';
     var rec={record_no:id,edit_token:tok,name:d.name,email:d.email,phone:d.phone,tools:[],source:('unveiled.pro|'+(S.srcTag||'direct')).slice(0,200),via:(window.UV&&UV.via())||null,ref:S.ref||(window.UV&&UV.ref&&UV.ref())||null};
     fetch(CFG.regEndpoint,{method:'POST',headers:H(),body:JSON.stringify(rec)}).then(function(r){
-      b.disabled=false; b.textContent='Get my founding number';
+      b.disabled=false; b.textContent='Next';
       if(r.ok){ S.submitted={id:id,t:Date.now(),tools:[]}; save(); track('free_registered',{stage:'lockin'}); getCount(); go(2) }
       else if(r.status===409){ $('e1').textContent='This email already has a founding record. Check your inbox for your number, or email hello@unveiled.pro and we\'ll help.' }
       else { $('e1').textContent='We couldn\'t save just now. Please try again.' }
-    },function(){ b.disabled=false; b.textContent='Get my founding number'; $('e1').textContent='Connection problem. Please try again.' });
+    },function(){ b.disabled=false; b.textContent='Next'; $('e1').textContent='Connection problem. Please try again.' });
   });
   $('skiphours').addEventListener('click',function(){ if(!S.submitted) return; track('hours_skipped'); showDone(0) });
   function recNo(){var c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',o='';for(var i=0;i<8;i++)o+=c[Math.floor(Math.random()*c.length)];return 'UVR-'+o}
-  function busy(on){ $('freebtn').disabled=on; $('paybtn').disabled=on; $('freebtn').textContent=on?'Saving your hours…':'Save my hours to my record' }
+  function busy(on){ $('freebtn').disabled=on; $('paybtn').disabled=on; if(on) $('freebtn').textContent='Submitting your profile…'; else freeLabel() }
   function register(support,done){
     if(S.hoursSaved) return done(true);
     readDetails(); var d=S.details; if(!d.name||!validEmail(d.email)){ $('e4').textContent='Your name and email are missing. Go back to the first step.'; return }
@@ -1492,11 +1497,14 @@ label[for="q-rate"],#q-rate{display:none!important}
   $('sg-list').addEventListener('click',function(){ $('sup-list').checked=true; var b=this; b.disabled=true; b.textContent='Saving your record…'; $('sg-err').textContent='';
     register(0,function(){ supJoin(); sgClose(); track('share_gate_list'); showDone(0) }) });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!$('sg').hidden) sgClose() });
-  $('freebtn').addEventListener('click',function(){ if(S.hoursSaved) return showDone(0);
-    register(0,function(){ if($('sup-list').checked) supJoin(); showDone(0) }); return;
+  $('freebtn').addEventListener('click',function(){ var v=S.amt||0;
+    if(S.hoursSaved && !v) return showDone(0);
+    register(v,function(){ if(v){ supJoin(); var l=CFG.supportLinks[v]||CFG.supportLinks.custom; S.pendingSupport=v; save(); location.href=l; return } if($('sup-list').checked) supJoin(); showDone(0) }); return;
     if($('sup-list').checked){ readDetails(); var d=S.details; if(!d.name||!validEmail(d.email)){ $('e4').textContent='Your name and email are missing. Go back to the first step.'; return } if(!$('f-true').checked){ $('e4').textContent='Please confirm the history came from your own AI accounts.'; return } register(0,function(){ supJoin(); showDone(0) }); return }
     sgOpen() });
-  $('paybtn').addEventListener('click',function(){ var v=S.amt; if(!v) return; register(v,function(){ supJoin(); var l=CFG.supportLinks[v]||CFG.supportLinks.custom; S.pendingSupport=v; save(); location.href=l }) });
+  function freeLabel(){ var v=S.amt||0, b=$('freebtn'); if(!b) return; b.textContent=v?'Submit my profile and back with $'+Math.round(v).toLocaleString('en-US'):'Submit my profile'; var fn=$('free-note'); if(fn) fn.textContent=v?'After submitting, you go to our secure checkout for your $'+Math.round(v).toLocaleString('en-US')+'. Not tax-deductible for now, no payout or return.':'Free. Backing the movement is optional and never changes your place.' }
+  $('paybtn').addEventListener('click',function(){ if(!S.amt) return; go(4) });
+  $('supnext').addEventListener('click',function(){ go(4) });
 
   // ---------- done + share ----------
   var INV="I just registered my AI hours with Unveiled. Thought of you, because I know how much time you spend working with AI. Those weren't just chats, they were training hours. AI is coming for millions of jobs, and the people who trained it stand first in line. It's free. Take a look: ";
@@ -1543,7 +1551,7 @@ label[for="q-rate"],#q-rate{display:none!important}
   var psAmt=25, psChips=[].slice.call(document.querySelectorAll('.ps-amts .chip[data-v]'));
   psChips.forEach(function(c){c.addEventListener('click',function(){psAmt=+c.dataset.v; psChips.forEach(function(o){o.setAttribute('aria-pressed',o===c?'true':'false')}); $('ps-go').textContent='Support with $'+psAmt})});
   $('ps-go').addEventListener('click',function(){ track('post_support_click',{a:psAmt}); try{localStorage.setItem('uv_pay',JSON.stringify({k:'register',id:(S.submitted||{}).id,a:psAmt,t:Date.now()}))}catch(e){} location.href=CFG.supportLinks[psAmt]||CFG.supportLinks.custom });
-  $('addmore').addEventListener('click',function(){ if(!S.hoursSaved){ S.step=2; save(); show(2); enterFlow(); $('submit').scrollIntoView(); return } S.step=3; save(); show(3); buildReport(); $('analyze').hidden=true; $('reveal').hidden=false; renderMoreTools(); $('dontstop').scrollIntoView({behavior:'smooth'}) });
+  $('addmore').addEventListener('click',function(){ if(!S.hoursSaved){ S.step=2; save(); show(2); enterFlow(); $('submit').scrollIntoView(); return } S.step=4; save(); show(4); buildReport(); $('analyze').hidden=true; $('reveal').hidden=false; renderMoreTools(); $('dontstop').scrollIntoView({behavior:'smooth'}) });
   $('inv-copy').addEventListener('click',function(){ var b=this, t=$('inv-msg').value; track('share',{m:'copy'}); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied ✓'},function(){$('inv-msg').select();b.textContent='Selected, press copy'}) });
   $('inv-wa').addEventListener('click',function(){ track('share',{m:'whatsapp'}) });
   $('inv-share').addEventListener('click',function(){ track('share',{m:'native'}); navigator.share({text:INV,url:invLink()}).catch(function(){}) });
@@ -1569,7 +1577,7 @@ label[for="q-rate"],#q-rate{display:none!important}
     renderCollect(); S.step=2; save(); show(2); enterFlow(); setTimeout(function(){ $('submit').scrollIntoView() },50);
   } else if(S.submitted && (S.hoursSaved || S.step>=5)){ showDone(0); exitFlow(); }
   else if(location.hash==='#start' && (S.step||1)<=1){ var rh=document.querySelector('.reg-hero'); if(rh) rh.hidden=true; var ch=document.querySelector('.calc-home'); if(ch) ch.hidden=true; $('s1-h').textContent='Get your founding number. It takes 20 seconds.'; show(1); enterFlow(); setTimeout(function(){ window.scrollTo(0,0) },30) }
-  else if(S.step>1){ if(S.tools.length) renderCollect(); if(S.mode) setMode(S.mode); if(S.step>=3){ buildReport(); $('analyze').hidden=true; $('reveal').hidden=false; renderMoreTools() } if(S.step===4) buildMini(); show(S.step); $('resume').hidden=false }
+  else if(S.step>1){ if(S.tools.length) renderCollect(); if(S.mode) setMode(S.mode); if(S.step===4){ buildReport(); $('analyze').hidden=true; $('reveal').hidden=false; renderMoreTools() } if(S.step===3) buildMini(); freeLabel(); show(S.step); $('resume').hidden=false }
   $('resume-go').addEventListener('click',function(){ $('resume').hidden=true; show(S.step); enterFlow(); $('submit').scrollIntoView() });
   if(CFG.countEndpoint){ fetch(CFG.countEndpoint,{method:'POST',headers:{'Content-Type':'application/json',apikey:CFG.key,Authorization:'Bearer '+CFG.key},body:'{}'}).then(function(r){return r.json()}).then(function(n){ n=+n; if(n>=25){ [].forEach.call(document.querySelectorAll('.f-count'),function(el){el.textContent=n.toLocaleString('en-US')+' of '+CFG.foundingLimit.toLocaleString('en-US')+' founding registrations completed';el.hidden=false}) } }).catch(function(){}) }
 })();
