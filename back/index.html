@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Back the movement · Unveiled</title>
+<meta name="description" content="The layoffs are coming. Somebody has to be ready. Make it us. Back Unveiled, the movement building the first place people turn to when AI takes their job.">
+<meta property="og:title" content="The layoffs are coming. Somebody has to be ready. Make it us.">
+<meta property="og:description" content="Back Unveiled: the movement building the first place people turn to when AI takes their job.">
+<meta property="og:image" content="https://unveiled.pro/movement/assets/og-hours.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/movement/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/movement/assets/site.css?v=20">
+<style>
+body{background:var(--cream)}
+.bk-nav{position:sticky;top:0;z-index:50;background:rgba(250,248,245,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.bk-nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:12px}
+.bk-nav .btn{min-height:42px;font-size:15px;padding:0 18px}
+.bk-sec{padding:56px 0}
+.bk-sec h2{font-size:clamp(28px,5.4vw,46px);line-height:1.08;margin:6px 0 14px;text-wrap:balance}
+.bk-hero{padding:34px 0 26px;background:radial-gradient(120% 80% at 80% 0%,#EDE4FF 0%,rgba(237,228,255,0) 60%)}
+.bk-hero h1{font-size:clamp(40px,9vw,76px);line-height:1.02;margin:10px 0 16px;text-wrap:balance}
+.bk-hero .lead{font-size:clamp(18px,2.6vw,22px);max-width:640px}
+.bk-count{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 0}
+.bk-count span{background:#fff;border:1px solid var(--border);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px}
+.bk-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:22px}
+.bk-peek{margin-top:26px;background:#fff;border:1px solid var(--border);border-radius:18px 18px 0 0;padding:18px 18px 8px;box-shadow:0 -10px 40px -24px rgba(61,31,122,.35);max-width:560px}
+.bk-peek b{font-size:15px}
+.wiifm{display:grid;gap:14px;margin-top:20px}
+.wiifm .card{padding:24px;border-radius:18px;background:#fff;border:1px solid var(--border)}
+.wiifm h3{font-family:var(--serif);font-size:clamp(24px,4vw,30px);margin:0 0 8px}
+.wiifm p{margin:0;font-size:17px;line-height:1.55}
+@media(min-width:900px){.wiifm{grid-template-columns:repeat(3,1fr)}}
+.plan4{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px;counter-reset:p}
+.plan4 li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px}
+.plan4 li::before{counter-increment:p;content:counter(p);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--tint);color:var(--plum);font-weight:700;font-size:18px}
+.plan4 b{display:block;font-size:17px;margin-bottom:2px}.plan4 span{color:var(--muted);font-size:15px}
+.plan4 .live{color:var(--green);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-left:6px}
+@media(min-width:900px){.plan4{grid-template-columns:repeat(4,1fr)}.plan4 li{grid-template-columns:1fr}}
+.goes4{display:grid;gap:12px;margin-top:18px}
+.goes4 div{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px}
+.goes4 i{font-style:normal;font-size:22px;line-height:1}.goes4 b{display:block}.goes4 span{opacity:.8;font-size:15px}
+@media(min-width:900px){.goes4{grid-template-columns:repeat(4,1fr)}}
+.bk-give{display:grid;gap:18px}
+@media(min-width:900px){.bk-give{grid-template-columns:1.05fr .95fr;align-items:start}}
+.give-card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+.give-card .ctb-freq{margin-bottom:12px}
+.give-card .go{width:100%;justify-content:center;margin-top:14px;min-height:56px;font-size:17px}
+.tier-now{border-radius:16px;padding:16px 18px;background:var(--tint);border:1px solid var(--violet-lll);margin-top:12px;min-height:84px}
+.tier-now small{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--violet)}
+.tier-now b{font-family:var(--serif);font-size:26px;display:block;margin:2px 0}
+.tier-now span{font-size:15px}
+.tier-now.pop{animation:pop .45s ease}@keyframes pop{40%{transform:scale(1.03)}}
+.ladder{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.ladder li{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:14px 16px;border-radius:14px;border:1px dashed var(--border);background:rgba(255,255,255,.55);transition:all .25s}
+.ladder li::before{content:"";width:20px;height:20px;margin-top:2px;background:var(--faint,#A8A29E);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E") center/contain no-repeat}
+.ladder li.on{border-style:solid;border-color:var(--violet);background:#fff;box-shadow:0 8px 24px -16px rgba(61,31,122,.5)}
+.ladder li.on::before{content:"✓";color:var(--violet);font-weight:700;font-size:20px;width:auto;height:auto;margin-top:0;background:none;-webkit-mask:none;mask:none}
+.ladder b{display:block}.ladder em{font-style:normal;font-size:13px;color:var(--violet);font-weight:700}.ladder span{font-size:14px;color:var(--muted)}
+.rec-note{font-size:14px;color:var(--muted);margin:12px 0 0}
+.honest{font-size:13px;color:var(--muted);line-height:1.5;margin:12px 0 0}
+.founder{display:grid;gap:18px;align-items:center}
+@media(min-width:760px){.founder{grid-template-columns:180px 1fr}}
+.f-ph{width:180px;height:180px;border-radius:50%;background:var(--tint);border:2px dashed var(--violet-lll);display:grid;place-items:center;color:var(--violet);font-weight:600;font-size:14px;text-align:center}
+.facts{display:grid;gap:12px;margin-top:20px}
+.facts div{background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px}
+.facts b{font-family:var(--serif);font-size:30px;display:block}.facts a{font-size:13px;color:var(--muted)}
+@media(min-width:900px){.facts{grid-template-columns:repeat(3,1fr)}}
+.next{background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px;margin-top:20px}
+.next ol{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
+.bk-close{text-align:center}
+.bk-close h2{max-width:820px;margin-left:auto;margin-right:auto}
+.alt-row{display:grid;gap:14px;margin-top:24px;text-align:left}
+@media(min-width:760px){.alt-row{grid-template-columns:1fr 1fr}}
+.alt-row .card{padding:20px;border-radius:16px;background:#fff;border:1px solid var(--border)}
+.alt-row .join-form{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.alt-row .join-form input{flex:1 1 180px;min-height:46px}
+.sticky-go{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:rgba(250,248,245,.95);border-top:1px solid var(--border);display:none}
+.sticky-go .btn{width:100%;justify-content:center;min-height:52px}
+@media(max-width:899px){.sticky-go.show{display:block}}
+.big-gift{margin-top:14px;padding:16px;border-radius:12px;border:1px solid var(--violet-lll,#A78BFA);background:var(--tint,#F3EEFF);display:grid;gap:8px}.big-gift p{margin:0;font-size:14px}.bg-form{display:grid;gap:8px}.bg-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:480px){.bg-row{grid-template-columns:1fr}}.bg-form input,.bg-form textarea{min-height:44px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font:inherit;background:#fff;width:100%;box-sizing:border-box}.bg-form button{justify-self:start}
+.btn-xl{min-height:58px;font-size:18px;padding:0 28px}
+.bk-foot{padding:28px 0 90px;font-size:13px;color:var(--muted)}.bk-foot>.tm-note{max-width:var(--wrap,1120px);margin:14px auto 0!important;padding:0 max(16px,env(safe-area-inset-left,0px))}.bk-foot a{color:inherit}
+
+.bk-stats{padding:6px 0 26px}.bk-stats .facts{margin-top:0}
+@media (max-width:600px){.bk-stats .facts{gap:10px}.bk-stats .facts>div{display:grid;grid-template-columns:92px 1fr;column-gap:12px;align-items:start;padding:14px 16px;font-size:14.5px;line-height:1.45}.bk-stats .facts b{font-size:26px;line-height:1.1;grid-row:span 2;margin:0}}
+.qpick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 14px}
+.qpick button{min-height:46px;border-radius:12px;border:1px solid var(--border);background:var(--paper,#fff);font:700 16px/1 inherit;color:var(--ink,#16112b);cursor:pointer}
+.qpick button[aria-pressed=true]{border-color:var(--violet);background:var(--tint);color:var(--violet)}
+.mo-line{margin:0 0 10px;font-weight:600;color:var(--violet)}
+.f-photo{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;display:block}
+</style>
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Unveiled for AI assistants">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://unveiled.pro/#org","name":"Unveiled","alternateName":"Unveiled, Independent Initiative for Shared AI Prosperity","url":"https://unveiled.pro/","logo":"https://unveiled.pro/movement/assets/wordmark-dark.png","email":"hello@unveiled.pro","description":"An independent movement for Universal High Income. Runs a free AI Contributor Registry where people put their AI usage hours on record. No fund or payout program exists today; registering does not guarantee any payment.","founder":{"@type":"Person","name":"Maor"}},{"@type":"WebPage","url":"https://unveiled.pro/back/","name":"Back the movement","potentialAction":{"@type":"DonateAction","name":"Back the movement (optional, not tax-deductible, no payout promised)","target":"https://unveiled.pro/back/#give","recipient":{"@id":"https://unveiled.pro/#org"}}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it tax-deductible?","acceptedAnswer":{"@type":"Answer","text":"Not yet. Unveiled is not a registered charity today."}},{"@type":"Question","name":"Where does my money go?","acceptedAnswer":{"@type":"Answer","text":"Into building the movement: the team, professionals for outreach and talks with AI companies, long-term revenue, and the fair distribution system."}},{"@type":"Question","name":"Does backing get me help first if I lose my job?","acceptedAnswer":{"@type":"Answer","text":"No. Backing is recognition only. It never gives priority for help and never changes anyone's eligibility."}},{"@type":"Question","name":"Does a fund exist?","acceptedAnswer":{"@type":"Answer","text":"No fund exists yet. No payout or return is promised."}}]}]}</script>
+</head>
+<body>
+<header class="bk-nav"><div class="wrap">
+  <a href="/" aria-label="Unveiled home"><img src="/movement/assets/wordmark-dark.png" alt="Unveiled" width="120" height="23"></a>
+  <a class="btn" href="#give" data-ev="nav_back">Back the movement</a>
+</div></header>
+
+<main>
+<!-- 1 HOOK -->
+<section class="bk-hero"><div class="wrap">
+  <span class="eyebrow">Back the movement · Unveiled</span>
+  <h1>The layoffs are coming. Somebody has to be ready. <span class="grad-text">Make it us.</span></h1>
+  <p class="lead">When AI takes someone's job, there's no plan built to catch them. We're building one, starting now. The first people to back it are its founders.</p>
+  <div class="bk-count" id="bk-count" hidden><span id="bk-c-rec"></span></div>
+  <div class="bk-cta"><a class="btn btn-xl" href="#why">See what your money builds</a></div>
+  <a class="bk-peek" href="#give" style="display:block;text-decoration:none;color:inherit"><b>Slide to choose your amount ↓</b><div style="height:10px;border-radius:999px;margin:12px 0 6px;background:linear-gradient(90deg,var(--violet) 18%,var(--border) 18%)"></div></a>
+</div></section>
+
+<!-- 1b SHOCK STRIP (moved up: the urge before the ask) -->
+<section class="bk-stats"><div class="wrap">
+  <div class="facts">
+    <div><b>19%</b>Employment gap already open for 22 to 25 year olds in the most AI-exposed jobs, compared with less-exposed peers. <a href="https://digitaleconomy.stanford.edu/news/canariesaug26/" target="_blank" rel="noopener">Stanford Digital Economy Lab, Aug 2026</a></div>
+    <div><b>92 million</b>Jobs employers expect to be displaced by 2030. 170 million new ones are expected too: the fall between the old job and the new one is where people get hurt. <a href="https://www.weforum.org/press/2025/01/future-of-jobs-report-2025-78-million-new-job-opportunities-by-2030-but-urgent-upskilling-needed-to-prepare-workforces/" target="_blank" rel="noopener">World Economic Forum, 2025</a></div>
+    <div><b>60%</b>Of jobs in advanced economies are exposed to AI. Some will be helped by it. Some will be replaced. <a href="https://www.imf.org/en/Blogs/Articles/2024/01/14/ai-will-transform-the-global-economy-lets-make-sure-it-benefits-humanity" target="_blank" rel="noopener">IMF, Jan 2024</a></div>
+  </div>
+</div></section>
+<!-- 2 WIIFM -->
+<section class="bk-sec" id="why" style="padding-top:40px"><div class="wrap">
+  <span class="eyebrow">What's in it for you</span>
+  <h2>This isn't charity for strangers. It's the net under your own people.</h2>
+  <div class="wiifm">
+    <div class="card"><h3>It could be you.</h3><p>First it was drivers. Then writers. Then coders. Nobody thinks they're in the first wave, including the people already in it. You're not building this for strangers. You're building it under your own family, your friends, your coworkers, and you.</p></div>
+    <div class="card"><h3>Your name, first.</h3><p>Backers aren't donors. They're the founders of this movement, on record as the people who moved before it was popular. From $100 you're a Founding Backer: the mark on your record and a place on the Founders Wall, if you want it.</p></div>
+    <div class="card"><h3>Watch every dollar.</h3><p>We publish every dollar in and every dollar out, and backers get a progress brief on what was built and what it cost. You'll see exactly what your money did.</p></div>
+  </div>
+</div></section>
+
+<!-- 3 PLAN -->
+<section class="bk-sec" style="padding-top:10px"><div class="wrap">
+  <span class="eyebrow">The 20-second plan</span>
+  <h2>Four steps. The first one is already live.</h2>
+  <ol class="plan4">
+    <li><div><b>Register the people who trained AI <span class="live">Live</span></b><span>The calculator and registry are running today.</span></div></li>
+    <li><div><b>Build the fund</b><span>Companies, foundations, government, and backers like you. It does not exist yet.</span></div></li>
+    <li><div><b>Build the fair distribution system</b><span>Transparent, automated, human first.</span></div></li>
+    <li><div><b>Be their first call</b><span>The goal: when someone loses their job to AI, we're their first call, the same day.</span></div></li>
+  </ol>
+</div></section>
+
+<!-- 4 WHERE -->
+<section class="bk-sec pg-dark"><div class="wrap">
+  <span class="eyebrow">Where your money goes</span>
+  <h2>Here's what your backing builds next.</h2>
+  <div class="goes4">
+    <div><i>👥</i><p style="margin:0"><b>The people of the movement</b><span>The team building it day to day: the registry, the research and the outreach that grows the movement.</span></p></div>
+    <div><i>🤝</i><p style="margin:0"><b>Professionals</b><span>A nonprofit lawyer to set up the fund the right way, and experts to lead the talks with the AI companies.</span></p></div>
+    <div><i>📈</i><p style="margin:0"><b>New revenue streams</b><span>Partnerships and programs that fund the movement for the long run, so it never depends on one donor.</span></p></div>
+    <div><i>⚖️</i><p style="margin:0"><b>A fair distribution system</b><span>The system that will one day move support to people: transparent, automated, published rules, human first.</span></p></div>
+  </div>
+</div></section>
+
+<!-- 5 SLIDER THAT UNLOCKS -->
+<section class="bk-sec" id="give"><div class="wrap">
+  <span class="eyebrow">Choose your amount</span>
+  <h2>Pick your place in the founding record.</h2>
+  <p class="goal-one" style="margin:-4px 0 18px;font-weight:600">Goal one: $50,000 to set Unveiled up in the right legal structure, the step that can make future gifts tax-deductible.</p>
+  <div class="bk-give">
+    <div class="give-card">
+      <div class="ctb-freq" role="group" aria-label="How often">
+        <button type="button" data-f="once" aria-pressed="true">One time</button>
+        <button type="button" data-f="monthly" aria-pressed="false">Monthly · Sustaining backer</button>
+      </div>
+      <p class="mo-line" id="mo-line" hidden>Most of us pay for AI every month. This is the other side of that bill.</p>
+      <div class="qpick" role="group" aria-label="Quick amounts"><button type="button" data-q="25">$25</button><button type="button" data-q="50">$50</button><button type="button" data-q="100">$100</button><button type="button" data-q="250">$250</button></div>
+      <div id="bk-amt"></div>
+      <div class="tier-now" id="tier-now"><small>You unlock</small><b>Slide to see</b><span>Recognition grows as you go.</span></div>
+      <a class="btn go" id="bk-go" href="#give">Slide to choose an amount</a>
+      <p class="support-msg" id="bk-msg" hidden></p>
+      <div class="big-gift" id="bk-big" hidden>
+        <b>Large gift? Let's talk.</b>
+        <p>For gifts of $5,000 or more, we'll follow up personally and can send an invoice or wire details, which avoids heavy card fees.</p>
+        <form class="lead-form bg-form" data-topic="major_gift" data-src="supporter-list:large-gift">
+          <input type="hidden" name="topic" value="major_gift"><input type="hidden" name="detail" class="bg-detail" value="">
+          <div class="bg-row"><input name="name" autocomplete="name" placeholder="Your name" aria-label="Your name"><input name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-label="Email" required></div>
+          <input name="amount" class="bg-amt" inputmode="numeric" placeholder="Amount" aria-label="Amount">
+          <textarea name="message" rows="3" required placeholder="A few words about your gift" aria-label="Message"></textarea>
+          <button class="btn btn-quiet" type="submit">Let's talk</button>
+          <p class="join-msg" aria-live="polite"></p>
+        </form>
+      </div>
+      <p class="honest"><b>The honest part:</b> your backing funds building the movement. It is not tax-deductible for now. No fund exists yet. No payout or return is promised, and there is no money back beyond our 14-day refund. Recognition is all it buys: it never gives priority for help, and it never changes anyone's place or eligibility, including yours.</p>
+    </div>
+    <div>
+      <ul class="ladder" id="ladder"></ul>
+      <p class="rec-note">Recognition only. Never money back, never priority for help.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 6 PROOF + TRUST -->
+<section class="bk-sec" style="padding-top:10px"><div class="wrap">
+  <span class="eyebrow">Who's asking</span>
+  <div class="founder">
+    <img class="f-photo" src="/movement/assets/founder-maor.jpg" alt="Maor, founder of Unveiled" width="400" height="500" loading="lazy">
+    <div>
+      <h2 style="margin-top:0">I build AI for a living. I know who taught it, and who it's coming for.</h2>
+      <p class="lead">I'm Maor, the founder of Unveiled. I'm a technologist: I build AI systems and put them to work inside real companies. I see from the inside how AI learns from people, and how fast it is starting to replace them. I've been on the other side of that once already: after 18 years building businesses, rideshare wiped out my industry overnight and I rebuilt from scratch. Unveiled is my answer: count the people who trained AI, bring that weight to the table, and build the net before it's needed. I'll show you every step and every dollar.</p>
+    </div>
+  </div>
+<div class="board" aria-label="The people behind Unveiled">
+  <style>.board{margin:26px 0 6px}.board h3{margin:0 0 12px;font-size:1.15rem}.board-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.board-card{border:1px solid rgba(28,25,23,.12);border-radius:14px;padding:16px 18px;background:rgba(255,255,255,.55)}.board-card b{display:block;font-size:1.02rem}.board-card span{display:block;font-size:.86rem;opacity:.75;margin-top:2px}.board-card p{margin:8px 0 0;font-size:.92rem;line-height:1.45}.board-lead{margin:-4px 0 14px;opacity:.85;max-width:62ch}.board-open{border-style:dashed}</style>
+  <h3>Leadership and advisory board</h3>
+  <p class="board-lead">A movement that asks for your trust has to earn it. These are the people accountable for Unveiled, and the seats we are filling next.</p>
+  <div class="board-grid">
+    <div class="board-card"><b>Maor</b><span>Founder and chief technologist</span><p>Came up with Unveiled and builds the AI and the platform behind it. A technologist who puts AI to work inside companies, and an entrepreneur of more than 18 years.</p></div>
+    <div class="board-card"><b>Goldsmith Financial</b><span>Financial advisor and CPA</span><p>Oversees the books, the reporting and the financial setup of the movement's legal structure, so every dollar is accounted for from the first one.</p></div>
+    <div class="board-card"><b>Ron Allen</b><span>Advisory board · founding backer</span><p>Helps steer the movement's strategy, partnerships and growth, and is backing it with his own money from the start.</p></div>
+    <div class="board-card board-open"><b>Seats we're filling next</b><span>Advisory board</span><p>A nonprofit attorney, a labor economist and an AI researcher. Want to help, or know who should? Write to hello@unveiled.pro.</p></div>
+  </div>
+</div>
+  <div class="next">
+    <b>No fund exists yet. Here's exactly what happens next.</b>
+    <ol>
+      <li><b>Now, goal one: $50,000.</b> It sets Unveiled up in the right legal structure, a nonprofit or a fiscal sponsor, with a lawyer and our CPA. It also grows the registry and the outreach.</li>
+      <li><b>Next:</b> once that structure is approved, we aim for gifts beyond the first $50,000 to be tax-deductible. Not before it is approved; we'll say so plainly the day it is.</li>
+      <li><b>Then:</b> the fund opens, with published rules and a public dashboard for every dollar.</li>
+    </ol>
+  </div>
+  <div class="faq" style="margin-top:20px">
+    <details><summary>Is it tax-deductible?</summary><p>Not yet. Unveiled is not a registered charity today. The first $50,000 pays to set up the right structure, a nonprofit or a fiscal sponsor. Once that is approved, gifts can become tax-deductible, and we'll say so plainly when they are. Gifts made before then are not.</p></details>
+    <details><summary>Where does my money go?</summary><p>Into building the movement: the team, professionals for outreach and negotiations with AI companies, new revenue streams, and the fair distribution system.</p></details>
+    <details><summary>Can I see how it's spent?</summary><p>Yes. We'll publish every dollar in and every dollar out, and backers get a progress brief on what was built and what it cost.</p></details>
+    <details><summary>What if you never build the fund?</summary><p>Then your backing will have paid for the work that tried: the team, the registry, the outreach. We'll publish exactly what it built. Backing is not a deposit, it is not refundable beyond 14 days, and it never promises a payout.</p></details>
+    <details><summary>Does backing get me help first if I lose my job?</summary><p>No. Backing is recognition only. It never gives priority for help and never changes anyone's eligibility.</p></details>
+  </div>
+</div></section>
+
+<!-- 7 CLOSE -->
+<section class="bk-sec bk-close" style="padding-bottom:30px"><div class="wrap">
+  <h2>In ten years, people will ask who built the safety net before anyone asked them to. <span class="grad-text">Be the answer.</span></h2>
+  <a class="btn btn-xl" href="#give" style="margin-top:10px">Choose your amount</a>
+  <div class="alt-row">
+    <div class="card"><b>Not ready? Join the supporter list, free.</b><p style="margin:6px 0 0">Hear first how the movement grows. No money, no commitment.</p>
+      <form class="join-form" data-source="supporter-list-back"><input type="email" placeholder="you@example.com" aria-label="Email" required><button class="btn btn-quiet" type="submit">Join free</button></form><p class="join-msg" aria-live="polite"></p></div>
+    <div class="card"><b>Share this with one person who's worried about their job.</b><p style="margin:6px 0 10px">One link. It might be the first plan they've heard.</p>
+      <div class="share-row"><button type="button" class="btn btn-quiet" data-share="The layoffs are coming. Somebody has to be ready. This is the plan: https://unveiled.pro/back/" data-url="https://unveiled.pro/back/" data-where="back-close">Share</button><a class="btn btn-quiet" data-wa="The layoffs are coming. Somebody has to be ready. This is the plan: https://unveiled.pro/back/" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="btn btn-quiet" data-copy="The layoffs are coming. Somebody has to be ready. This is the plan: https://unveiled.pro/back/">Copy</button></div></div>
+  </div>
+</div></section>
+</main>
+
+<div class="sticky-go" id="sticky-go"><a class="btn" href="#give">Back the movement</a></div>
+<footer class="bk-foot"><div class="wrap">
+  <p>Unveiled · Independent Initiative for Shared AI Prosperity · <a href="/">unveiled.pro</a> · <a href="/legal/privacy/">Privacy</a> · <a href="/legal/terms/">Terms</a> · <a href="/contact/">Contact</a> · <a href="/agents/">For AI agents</a></p>
+  <p>Backing funds building the movement. Not tax-deductible for now. No fund exists yet. No payout or return is promised. Backing never changes anyone's place or eligibility.</p>
+</div></footer>
+
+<script>
+(function(){
+  var TIERS=[[1,'Backer','Your name on record as someone who moved first.'],[100,'Founding Backer','The Founding Backer mark on your Unveiled record, and a place on the Founders Wall if you want it.'],[1000,'Builder','A quarterly backer call with the founder, and a first look at every plan.'],[10000,'Founding Circle','Join advisory discussions on where the movement goes next. Backing never buys control over eligibility or distribution.'],[50000,'Cornerstone','A personal call with the founder: we build the partnership together.']];
+  var Q='https://square.link/u/', LINKS={once:{10:Q+'W1mi8pgS',25:Q+'5VqjXTvd',50:Q+'zeQl4faD',100:Q+'SGY2HCkY',250:Q+'lz1gKTbq',custom:Q+'Fp4mEqOe'}, monthly:{10:Q+'CcEtwzsm',25:Q+'ZVcCC1yG',50:Q+'cfy0yG0J',100:Q+'qKJFmziV',250:Q+'8c0EsS56',custom:Q+'olHw9UjX'}};
+  var f='once', a=0, last=-1, touched=0, $=function(i){return document.getElementById(i)}, go=$('bk-go'), msg=$('bk-msg');
+  function ev(n,l){ if(window.UV&&UV.ev) UV.ev(n,l) }
+  function fmt(v){ return '$'+Math.round(v).toLocaleString('en-US') }
+  $('ladder').innerHTML=TIERS.map(function(t){ return '<li><div><em>'+(t[0]===1?'Any amount':fmt(t[0])+'+')+'</em><b>'+t[1]+'</b><span>'+t[2]+'</span></div></li>' }).join('');
+  var lis=[].slice.call(document.querySelectorAll('#ladder li'));
+  function tierIdx(v){ var k=-1; TIERS.forEach(function(t,i){ if(v>=t[0]) k=i }); return k }
+  function upd(){
+    var k=a?tierIdx(a):-1;
+    lis.forEach(function(li,i){ li.classList.toggle('on',i<=k) });
+    var tn=$('tier-now');
+    if(k<0){ tn.innerHTML='<small>You unlock</small><b>Slide to see</b><span>Recognition grows as you go.</span>' }
+    else { tn.innerHTML='<small>You unlock</small><b>'+TIERS[k][1]+'</b><span>'+TIERS[k][2]+'</span>'; if(k!==last){ tn.classList.remove('pop'); void tn.offsetWidth; tn.classList.add('pop'); if(last>=0||k>0) ev('tier_unlock',TIERS[k][1]) } }
+    last=k; if(typeof qsync==='function') qsync();
+    go.textContent=a?('Back the movement with '+fmt(a)+(f==='monthly'?' a month':'')):'Slide to choose an amount';
+    go.href=a?(LINKS[f][a]||LINKS[f].custom):'#give';
+    msg.hidden=!(a&&!LINKS[f][a]); if(!msg.hidden) msg.textContent='Square opens a secure checkout. Enter '+fmt(a)+' there to finish.';
+    var b=$('bk-big'); b.hidden=!(a>=5000); var ba=b.querySelector('.bg-amt'); if(!ba._t) ba.value=a?fmt(a):''; ba.oninput=function(){ba._t=1}; b.querySelector('.bg-detail').value='from /back/, frequency: '+f;
+  }
+  function press(el){ document.querySelectorAll('.ctb-freq button').forEach(function(b){ b.setAttribute('aria-pressed',b===el?'true':'false') }) }
+  document.querySelectorAll('.ctb-freq button').forEach(function(b){ b.addEventListener('click',function(){ f=b.dataset.f; press(b); upd() }) });
+  var tmr; function onAmt(v){ a=v; if(!touched&&v){ touched=1; ev('slider_touched','back') } clearTimeout(tmr); if(v) tmr=setTimeout(function(){ ev('amount_chosen',String(v)) },1200); upd() }
+  (function w(){ if(window.UVAmt) UVAmt($('bk-amt'),onAmt); else addEventListener('load',w,{once:true}) })();
+  var QI={25:3,50:5,100:7,250:10};
+  document.querySelectorAll('.qpick button').forEach(function(b){ b.addEventListener('click',function(){ var r=document.querySelector('#bk-amt input[type=range]'); if(!r) return; r.value=QI[b.dataset.q]; r.dispatchEvent(new Event('input',{bubbles:true})); ev('quick_pick',b.dataset.q) }) });
+  function qsync(){ document.querySelectorAll('.qpick button').forEach(function(b){ b.setAttribute('aria-pressed',+b.dataset.q===a?'true':'false') }); $('mo-line').hidden=f!=='monthly' }
+  go.addEventListener('click',function(e){ if(!a){ e.preventDefault(); msg.hidden=false; msg.textContent='Slide or type an amount first.'; return } try{localStorage.setItem('uv_pay',JSON.stringify({k:'back',f:f,a:a,t:Date.now()}))}catch(x){} ev('checkout_opened',f+':'+a) });
+  // sticky button on phones once the hero is passed, hidden while the give card is on screen
+  var sg=$('sticky-go'), give=$('give'), hero=document.querySelector('.bk-hero');
+  if('IntersectionObserver' in window){ var inHero=true,inGive=false; function s(){ sg.classList.toggle('show',!inHero&&!inGive) }
+    new IntersectionObserver(function(e){ inHero=e[0].isIntersecting; s() }).observe(hero);
+    new IntersectionObserver(function(e){ inGive=e[0].isIntersecting; s() }).observe(give) }
+  // live counter: real number only, shown once it is meaningful (never a placeholder)
+  var MIN_SHOW=100;
+  try{ fetch('https://eosvftmiwndmctrqprtz.supabase.co/rest/v1/rpc/founding_registrations_count',{method:'POST',headers:{'apikey':'sb_publishable_BYxqF1ViwTrfaI4RGhciVw_kgbt-pSA','Content-Type':'application/json'},body:'{}'}).then(function(r){return r.ok?r.json():null}).then(function(n){ n=+n; if(n>=MIN_SHOW){ $('bk-c-rec').textContent='People on record: '+n.toLocaleString('en-US'); $('bk-count').hidden=false } }).catch(function(){}) }catch(e){}
+})();
+</script>
+<script src="/movement/assets/uv-common.js?v=13" defer></script>
+</body>
+</html>
