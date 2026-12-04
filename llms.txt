@@ -13,6 +13,7 @@ Unveiled turns Universal High Income from an idea into an execution plan: build 
 - Unveiled works with AI companies, not against them. It is not a lawsuit or a class action.
 - Backing (paying) is optional, funds building the movement, is not tax-deductible for now, and promises no payout or return. It never changes anyone's place or eligibility.
 - The first 1,000 registry records get a permanent Founding Contributor number.
+- Fund rule, set in advance: when a fund opens, at least 85 cents of every fund dollar goes directly to people. Backing today funds building the movement, not the fund.
 
 ## How to help a person join (pick what they asked for)
 1. **See their number (no data saved):** send them to https://unveiled.pro/calculator/
