@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Help keep registration free · Unveiled</title>
+<title>Support Unveiled · Unveiled</title>
 <meta name="description" content="Help keep contributor registration free and turn contributors' experiences into research and outreach toward recognition and compensation.">
-<meta property="og:title" content="Help keep registration free · Unveiled">
+<meta property="og:title" content="Support Unveiled · Unveiled">
 <meta property="og:description" content="Help keep contributor registration free and turn contributors' experiences into research and outreach toward recognition and compensation.">
 <meta property="og:image" content="https://unveiled.pro/movement/assets/og-hours.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -16,16 +16,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/movement/assets/site.css?v=19">
+<link rel="stylesheet" href="/movement/assets/site.css?v=20">
 </head>
 <body>
 <header class="snav">
   <div class="wrap">
     <a class="snav-logo" href="/" aria-label="Unveiled home"><img src="/movement/assets/wordmark-dark.png" alt="Unveiled" width="120" height="23"></a>
-    <nav class="snav-links" aria-label="Main"><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/research/">Research</a><a href="/people/">People</a><a href="/support/" aria-current="page">Support</a></nav>
+    <nav class="snav-links" aria-label="Main"><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/research/">Research</a><a href="/people/">People</a><a href="/back/" aria-current="page">Back the movement</a></nav>
     <a class="btn snav-cta" href="/register/#start">Get on record</a>
     <details class="snav-m"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
-      <nav class="snav-mp" aria-label="Mobile"><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/research/">Research</a><a href="/people/">People</a><a href="/support/" aria-current="page">Support</a><a class="btn" href="/register/#start">Get on record</a></nav>
+      <nav class="snav-mp" aria-label="Mobile"><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/research/">Research</a><a href="/people/">People</a><a href="/back/" aria-current="page">Back the movement</a><a class="btn" href="/register/#start">Get on record</a></nav>
     </details>
   </div>
 </header>
@@ -34,9 +34,9 @@
 <section class="pg-hero ctb-hero" id="individuals">
   <div class="wrap two wide-l" style="align-items:start">
     <div>
-      <span class="eyebrow">Support the initiative</span>
-      <h1>Help more people put their AI work <span class="grad-text">on the record.</span></h1>
-      <p class="lead">Your support keeps registration free for everyone, makes every contribution report clearer, and turns the experiences contributors share into the first contributor findings brief. Unveiled takes no money from AI companies, so this work runs on people like you. That independence is what lets contributors trust where their record goes.</p>
+      <span class="eyebrow">Support Unveiled · Back the movement</span>
+      <h1>AI is coming for millions of jobs. <span class="grad-text">Help us build the plan to be ready.</span></h1>
+      <p class="lead">Two ways to back the movement. Fund it with any amount, one time or monthly, to get the movement up and running: the team, the outreach, and the registry that brings the AI companies to the table. Or get on the supporter list, free, and hear first how to back the movement once a lawyer has set up the right legal vehicle. Unveiled takes no money from AI companies.</p>
       <ul class="ctb-proof">
         <li>Independent: zero money from AI companies</li>
         <li>Every number we publish has a source</li>
@@ -46,23 +46,36 @@
     </div>
 
     <div class="card ctb-box" id="give">
+      <span class="eyebrow">Fund the movement</span>
+      <h3 class="ctb-h">Help get the movement up and running.</h3>
+      <a class="back-link" href="/back/">See what backing unlocks →</a>
       <div class="ctb-freq" role="group" aria-label="How often">
         <button type="button" data-f="once" aria-pressed="true">One time</button>
         <button type="button" data-f="monthly" aria-pressed="false">Monthly · Sustaining supporter</button>
       </div>
-      <div class="ctb-amts" role="group" aria-label="Amount">
-        <button type="button" data-a="10" aria-pressed="false">$10</button>
-        <button type="button" data-a="25" aria-pressed="false">$25</button>
-        <button type="button" data-a="50" aria-pressed="true">$50</button>
-        <button type="button" data-a="100" aria-pressed="false">$100</button>
-        <button type="button" data-a="250" aria-pressed="false">$250</button>
-        <label class="ctb-custom"><span>$</span><input type="number" min="5" step="1" inputmode="numeric" placeholder="Other" id="ctb-other" aria-label="Other amount"></label>
-      </div>
-      <p class="ctb-monthly" id="ctb-monthly" hidden>Monthly support gives the work a steady base, so the findings brief, the public budget update and the partner briefing can be planned, not just hoped for.</p>
-      <p class="ctb-impact" id="ctb-impact">Helps someone who never thought their AI work counted find out it does.</p>
-      <a class="btn ctb-go" id="ctb-go" href="#give">Contribute $50</a>
+      <div id="ctb-amt"></div>
+      <p class="ctb-monthly" id="ctb-monthly" hidden>Monthly backing gives the movement a steady base to plan on.</p>
+      <a class="btn ctb-go" id="ctb-go" href="#give">Slide to choose an amount</a>
       <p class="support-msg" id="ctb-msg" hidden></p>
-      <p class="ctb-fine">Unveiled is not a registered charity, so contributions are not tax-deductible. Supporting does not register your contribution record and creates no right to future compensation. Founding registration is free whether or not you contribute.</p>
+      <div class="big-gift" id="big-gift" hidden>
+        <b>Large gift? Let's talk.</b>
+        <p>For gifts of $5,000 or more, we'll follow up personally and can send an invoice or wire details, which avoids heavy card fees. Same honest terms: not tax-deductible for now, no payout or return.</p>
+        <form class="lead-form bg-form" data-topic="major_gift" data-src="supporter-list:large-gift">
+          <input type="hidden" name="topic" value="major_gift"><input type="hidden" name="detail" class="bg-detail" value="">
+          <div class="bg-row"><input name="name" autocomplete="name" placeholder="Your name" aria-label="Your name"><input name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-label="Email" required></div>
+          <input name="amount" class="bg-amt" inputmode="numeric" placeholder="Amount" aria-label="Amount">
+          <textarea name="message" rows="3" required placeholder="A few words about your gift" aria-label="Message"></textarea>
+          <button class="btn btn-quiet" type="submit">Let's talk</button>
+          <p class="join-msg" aria-live="polite"></p>
+        </form>
+      </div>
+      <p class="ctb-fine">Your contribution funds building the movement. It is not tax-deductible for now, it is not a donation to any fund (no fund exists yet), and no payout or return is promised. It never affects anyone's record, and registering stays free.</p>
+      <div class="sup-list-box">
+        <b>Not today? Get on the supporter list (free).</b>
+        <p>Hear first about the movement and how to back it once the legal vehicle is in place. No money, no commitment.</p>
+        <form class="join-form" data-source="supporter-list"><input type="email" placeholder="you@example.com" aria-label="Email" required><button class="btn btn-quiet" type="submit">Get on the supporter list</button></form>
+        <p class="join-msg" aria-live="polite"></p>
+      </div>
     </div>
   </div>
 </section>
@@ -131,17 +144,12 @@
   </div>
 </section>
 
-<section class="pg-sec pg-dark">
+<section class="pg-sec pg-dark" id="where">
   <div class="wrap">
-    <span class="eyebrow">Where your contribution goes</span>
-    <h2>What your support makes possible.</h2>
-    <p class="lead">You get the progress brief: what was built, what it cost and what comes next.</p>
-    <div class="cards2">
-      <div class="card c"><span class="num">01</span><h3>The Contributor Registry</h3><p>Secure storage, export and delete tools, so every contributor stays in control of their record.</p></div>
-      <div class="card c"><span class="num">02</span><h3>Reaching contributors</h3><p>Helping millions of people see that the hours they spent teaching AI are worth documenting.</p></div>
-      <div class="card c"><span class="num">03</span><h3>Research</h3><p>Turning consented records into aggregated findings about the human work behind AI that partners and decision makers take seriously.</p></div>
-      <div class="card c"><span class="num">04</span><h3>The push for compensation</h3><p>Outreach to partners, funders and decision makers toward a real contributor compensation program. With the right funding, the goal is to pursue every path toward compensation for contributors.</p></div>
-    </div>
+    <span class="eyebrow">Where your money goes</span>
+    <h2>Every dollar builds the movement.</h2>
+    <p class="lead">Backers get a progress brief: what was built, what it cost and what comes next.</p>
+    <div class="cards2"><div class="card c"><span class="num">01</span><h3>The people of the movement</h3><p>The team building it, day to day.</p></div><div class="card c"><span class="num">02</span><h3>Professionals</h3><p>Experts to grow outreach and lead the negotiations with the AI companies.</p></div><div class="card c"><span class="num">03</span><h3>New revenue streams</h3><p>Securing lasting sources of revenue for the movement.</p></div><div class="card c"><span class="num">04</span><h3>Our distribution system</h3><p>Transparent, seamless and automated, and above all fair: user-first and human-first.</p></div></div>
   </div>
 </section>
 
@@ -149,12 +157,12 @@
   <div class="wrap two">
     <div>
       <span class="eyebrow">Two ways to take part</span>
-      <h2>Contribute, or put your own hours on the record.</h2>
-      <p class="lead">If you've spent hours teaching AI yourself, your record is the most powerful thing you can add. If you believe in the cause, your support keeps registration free for others. Both are equally welcome.</p>
+      <h2>Fund the movement, join the list, or stand first in line yourself.</h2>
+      <p class="lead">If you've spent hours on AI yourself, register them: your record is the most powerful thing you can add. If you believe in the plan, fund the movement or join the supporter list. All are equally welcome.</p>
     </div>
     <div class="cards2" style="margin-top:0">
-      <div class="card c"><h3>Contribute</h3><p>Help with any amount, one time or monthly. No report needed.</p><a class="btn btn-ghost" href="#give" style="justify-self:start;min-height:46px;font-size:15px">Choose an amount</a></div>
-      <div class="card c"><h3>Register your record</h3><p>Build your free contribution report and register it free during founding enrollment.</p><a class="btn" href="/register/#start" style="justify-self:start;min-height:46px;font-size:15px">Add my record to the case</a></div>
+      <div class="card c"><h3>Fund the movement</h3><p>Any amount, one time or monthly, to get the movement up and running. No report needed.</p><a class="btn btn-ghost" href="#give" style="justify-self:start;min-height:46px;font-size:15px">Choose your amount</a></div>
+      <div class="card c"><h3>Register your record</h3><p>Build your free contribution report and register it free during founding enrollment.</p><a class="btn" href="/register/#start" style="justify-self:start;min-height:46px;font-size:15px">Register first</a></div>
     </div>
   </div>
 </section>
@@ -163,9 +171,9 @@
   <div class="wrap"><div class="share-band">
     <span class="eyebrow">Spread the word</span>
     <h2>Know someone who puts serious hours into AI?</h2>
-    <p>Send them Unveiled. Their hours deserve a record too, and every contributor who joins makes the call for recognition and compensation louder.</p>
-    <blockquote class="share-msg">Hey bro, saw this and immediately thought of you. All those hours you spend experimenting with AI? These guys are pushing to get people compensated for that time. Figured if anyone should look into it, it’s you. Check it out:<br>https://unveiled.pro/register/</blockquote>
-    <div class="share-row big"><button type="button" data-share="Hey bro, saw this and immediately thought of you. All those hours you spend experimenting with AI? These guys are pushing to get people compensated for that time. Figured if anyone should look into it, it’s you. Check it out:&#10;https://unveiled.pro/register/" data-url="https://unveiled.pro/register/" data-where="share-band">Share</button><a data-wa="Hey bro, saw this and immediately thought of you. All those hours you spend experimenting with AI? These guys are pushing to get people compensated for that time. Figured if anyone should look into it, it’s you. Check it out:&#10;https://unveiled.pro/register/" target="_blank" rel="noopener">WhatsApp</a><a data-sms="Hey bro, saw this and immediately thought of you. All those hours you spend experimenting with AI? These guys are pushing to get people compensated for that time. Figured if anyone should look into it, it’s you. Check it out:&#10;https://unveiled.pro/register/">Text message</a><a data-mail="Hey bro, saw this and immediately thought of you. All those hours you spend experimenting with AI? These guys are pushing to get people compensated for that time. Figured if anyone should look into it, it’s you. Check it out:&#10;https://unveiled.pro/register/">Email</a><button type="button" data-copy="Hey bro, saw this and immediately thought of you. All those hours you spend experimenting with AI? These guys are pushing to get people compensated for that time. Figured if anyone should look into it, it’s you. Check it out:&#10;https://unveiled.pro/register/">Copy message</button></div>
+    <p>Send them Unveiled. Their hours deserve a record too, and every contributor who joins makes the movement louder.</p>
+    <blockquote class="share-msg">Hey bro, saw this and immediately thought of you. All those hours you spend experimenting with AI? Those weren't just chats, they were training hours. These guys are building the plan for when AI starts taking jobs, and the people who trained it stand first in line. Figured if anyone should look into it, it’s you. Check it out:<br>https://unveiled.pro/register/</blockquote>
+    <div class="share-row big"><button type="button" data-share="Hey bro, saw this and immediately thought of you. All those hours you spend experimenting with AI? Those weren't just chats, they were training hours. These guys are building the plan for when AI starts taking jobs, and the people who trained it stand first in line. Figured if anyone should look into it, it’s you. Check it out:&#10;https://unveiled.pro/register/" data-url="https://unveiled.pro/register/" data-where="share-band">Share</button><a data-wa="Hey bro, saw this and immediately thought of you. All those hours you spend experimenting with AI? Those weren't just chats, they were training hours. These guys are building the plan for when AI starts taking jobs, and the people who trained it stand first in line. Figured if anyone should look into it, it’s you. Check it out:&#10;https://unveiled.pro/register/" target="_blank" rel="noopener">WhatsApp</a><a data-sms="Hey bro, saw this and immediately thought of you. All those hours you spend experimenting with AI? Those weren't just chats, they were training hours. These guys are building the plan for when AI starts taking jobs, and the people who trained it stand first in line. Figured if anyone should look into it, it’s you. Check it out:&#10;https://unveiled.pro/register/">Text message</a><a data-mail="Hey bro, saw this and immediately thought of you. All those hours you spend experimenting with AI? Those weren't just chats, they were training hours. These guys are building the plan for when AI starts taking jobs, and the people who trained it stand first in line. Figured if anyone should look into it, it’s you. Check it out:&#10;https://unveiled.pro/register/">Email</a><button type="button" data-copy="Hey bro, saw this and immediately thought of you. All those hours you spend experimenting with AI? Those weren't just chats, they were training hours. These guys are building the plan for when AI starts taking jobs, and the people who trained it stand first in line. Figured if anyone should look into it, it’s you. Check it out:&#10;https://unveiled.pro/register/">Copy message</button></div>
   </div></div>
 </section>
 <section class="pg-sec" style="padding-top:10px">
@@ -183,26 +191,27 @@
 
 <script>
 (function(){
-  /* Paste real checkout links (for example Square payment links) before launch. Key = amount, "custom" = pay-what-you-want link. */
+  /* Square: exact-amount links where one exists, else the buyer-sets-amount link. */
   var Q='https://square.link/u/', LINKS={once:{10:Q+'W1mi8pgS',25:Q+'5VqjXTvd',50:Q+'zeQl4faD',100:Q+'SGY2HCkY',250:Q+'lz1gKTbq',custom:Q+'Fp4mEqOe'}, monthly:{10:Q+'CcEtwzsm',25:Q+'ZVcCC1yG',50:Q+'cfy0yG0J',100:Q+'qKJFmziV',250:Q+'8c0EsS56',custom:Q+'olHw9UjX'}};
-  var IMPACT={10:'Keeps one contributor\'s record stored securely for years.',25:'Keeps dozens of contributors\' records safe and exportable.',50:'Helps someone who never thought their AI work counted find out it does.',100:'Helps turn contributors\' experiences into findings partners take seriously.',250:'Backs outreach to partners and funders toward a contributor compensation program.'};
-  var f='once', a=50, other=document.getElementById('ctb-other'), go=document.getElementById('ctb-go'), msg=document.getElementById('ctb-msg'), imp=document.getElementById('ctb-impact');
-  function link(){ return LINKS[f][IMPACT[a]?a:'custom']||null }
-  function upd(){
-    var amt=a||0; go.textContent=amt?('Contribute $'+amt+(f==='monthly'?' a month':'')):'Choose an amount';
-    imp.textContent=IMPACT[a]||(amt?'Goes into documenting contributors and the push for their recognition and compensation.':'');
-    go.href=link()||'#give'; msg.hidden=true; if(a&&!IMPACT[a]){msg.hidden=false;msg.textContent='You will enter $'+a+' on the secure Square checkout page.'}
-  }
+  var f='once', a=0, go=document.getElementById('ctb-go'), msg=document.getElementById('ctb-msg');
+  function fmt(v){ return '$'+Math.round(v).toLocaleString('en-US') }
+  function link(){ return a?(LINKS[f][a]||LINKS[f].custom):null }
+  function bgSync(id,v,freq){ var b=document.getElementById(id); if(!b) return; b.hidden=!(v>=5000); var a=b.querySelector('.bg-amt'); if(a&&!a._t) a.value=v?('$'+Math.round(v).toLocaleString('en-US')):''; a&&(a.oninput=function(){a._t=1}); b.querySelector('.bg-detail').value=freq?('frequency: '+freq):'from registration' }
+  function upd(){ bgSync('big-gift',a,f); go.textContent=a?('Back the movement with '+fmt(a)+(f==='monthly'?' a month':'')):'Slide to choose an amount'; go.href=link()||'#give';
+    msg.hidden=!(a&&!LINKS[f][a]); if(!msg.hidden) msg.textContent='Square opens a secure checkout. Enter '+fmt(a)+' there to finish.' }
   function press(sel,el){document.querySelectorAll(sel).forEach(function(b){b.setAttribute('aria-pressed',b===el?'true':'false')})}
   document.querySelectorAll('.ctb-freq button').forEach(function(b){b.addEventListener('click',function(){f=b.dataset.f;press('.ctb-freq button',b);document.getElementById('ctb-monthly').hidden=f!=='monthly';upd()})});
-  document.querySelectorAll('.ctb-amts button').forEach(function(b){b.addEventListener('click',function(){a=+b.dataset.a;other.value='';press('.ctb-amts button',b);upd()})});
-  other.addEventListener('input',function(){a=Math.max(0,Math.round(+other.value||0));press('.ctb-amts button',null);upd()});
-  go.addEventListener('click',function(e){ var l=link(); try{localStorage.setItem('uv_pay',JSON.stringify({k:'contribution',f:f,a:a,t:Date.now()}))}catch(x){} if(!l||!a){ e.preventDefault(); msg.hidden=false; msg.textContent=a?'Online checkout opens with our payment launch. To contribute now, email hello@unveiled.pro and we will send you a secure link.':'Choose an amount first.'; } });
+  (function w(){ if(window.UVAmt) UVAmt(document.getElementById('ctb-amt'),function(v){ a=v; upd() }); else addEventListener('load',w,{once:true}) })();
+  go.addEventListener('click',function(e){ if(!a){ e.preventDefault(); msg.hidden=false; msg.textContent='Slide or type an amount first.'; return } try{localStorage.setItem('uv_pay',JSON.stringify({k:'contribution',f:f,a:a,t:Date.now()}))}catch(x){} if(window.UV) UV.ev('support_go',f+':'+a) });
   upd();
 })();
 </script>
 
 <style>
+.big-gift{margin-top:14px;padding:16px;border-radius:12px;border:1px solid var(--violet-lll,#A78BFA);background:var(--tint,#F3EEFF);display:grid;gap:8px}.big-gift p{margin:0;font-size:14px}.bg-form{display:grid;gap:8px}.bg-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:480px){.bg-row{grid-template-columns:1fr}}.bg-form input,.bg-form textarea{min-height:44px;border:1px solid var(--border,#E7E2DA);border-radius:10px;padding:10px 12px;font:inherit;background:#fff;width:100%;box-sizing:border-box}.bg-form button{justify-self:start}
+.back-link{display:inline-block;font-weight:600;color:var(--violet,#6C3CE0);margin:0 0 6px}
+.ctb-h{font-size:24px;margin:4px 0 6px}#ctb-amt{margin:10px 0 4px}.ctb-box .ctb-go{width:100%;justify-content:center}
+.sup-list-box{margin-top:18px;padding-top:16px;border-top:1px solid var(--border,#E4DEF5);display:grid;gap:8px}.sup-list-box p{margin:0}.sup-list-box .join-form{display:flex;gap:8px;flex-wrap:wrap}.sup-list-box input{flex:1 1 180px;min-height:46px}
 .supvid{position:relative;border-radius:16px;overflow:hidden;margin-top:22px;background:#15102a;max-width:360px}
 .supvid video{width:100%;display:block;aspect-ratio:9/16;max-height:560px;object-fit:cover}
 .supsnd{position:absolute;top:12px;right:12px;border:0;cursor:pointer;font:600 14px 'Space Grotesk',sans-serif;color:#fff;background:rgba(21,16,42,.82);padding:10px 16px;border-radius:999px}
@@ -224,7 +233,7 @@
 <footer class="sfoot">
   <div class="wrap">
     <div class="sfoot-join">
-      <div><b>AI's future should include people like you.</b><p>Follow the progress toward contributor recognition and future funding. Put your own AI experience on record whenever you are ready.</p></div>
+      <div><b>Unveil your usage. Unveil what it's worth.</b><p>Join the movement for Universal High Income. Register your own AI hours whenever you are ready.</p></div>
       <div><form class="join-form" data-source="footer"><input type="email" placeholder="you@example.com" aria-label="Email" required><button class="btn" type="submit">Join the movement</button></form><p class="join-msg" aria-live="polite"></p></div>
     </div>
     <div class="sfoot-grid">
@@ -234,7 +243,7 @@
         <a class="btn" href="/register/#start">Get on record</a>
       </div>
       <div><h4>Explore</h4><a href="/">Home</a><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/research/">Research</a><a href="/updates/">Updates</a><a href="/people/">People</a><a href="/calculator/">AI training calculator</a></div>
-      <div><h4>Participate</h4><a href="/register/#start">Get on record</a><a href="/support/">Support the initiative</a><a href="/ambassadors/">Founding Ambassadors</a><a href="/contact/">Contact us</a><a href="/registry/#faq">FAQ</a></div>
+      <div><h4>Participate</h4><a href="/register/#start">Get on record</a><a href="/back/">Back the movement</a><a href="/ambassadors/">Founding Ambassadors</a><a href="/contact/">Contact us</a><a href="/agents/">For AI agents</a><a href="/registry/#faq">FAQ</a></div>
       <div><h4>Legal</h4><a href="/legal/terms/">Terms of use</a><a href="/legal/privacy/">Registry privacy policy</a><p class="sfoot-mail">hello@unveiled.pro</p></div>
     </div>
     <p class="sfoot-fine">Unveiled is independent and not affiliated with OpenAI, Anthropic, Google or any AI company. The Unveiled Contributor Registry is operated by Unveiled. No compensation fund or payout program exists today, and registering does not guarantee any payment. Contributors are organizing to pursue one. &copy; 2026 Unveiled.</p>
