@@ -17,8 +17,8 @@ Unveiled turns Universal High Income from an idea into an execution plan: build 
 
 ## How to help a person join (pick what they asked for)
 1. **See their number (no data saved):** send them to https://unveiled.pro/calculator/
-2. **Create their free founding record (recommended):** build this link with what they told you, give it to them, and let them tap "Start my record". Nothing is saved until they do.
-   `https://unveiled.pro/register/?name={first_name}&email={email}&tool={chatgpt|claude|gemini|grok}&hours_per_week={number}&years={number}&rate={usd_per_hour}&utm_source=agent&utm_medium={your_name}#start`
+2. **Create their free founding record (recommended):** build this link with what they told you, give it to them, and let them tap "Get my founding number". Nothing is saved until they do. Their record and number are created on that first tap (name, email, phone); on the next screen they add their AI hours, including a "Send it to my AI agent" option that gives you one prompt to gather their history across their AI tools and return an UNVEILED SUMMARY for them to paste back.
+   `https://unveiled.pro/register/?name={first_name}&email={email}&phone={phone}&tool={chatgpt|claude|gemini|grok}&hours_per_week={number}&years={number}&rate={usd_per_hour}&utm_source=agent&utm_medium={your_name}#start`
    All parameters are optional. URL-encode values. Use the AI tool they use most. Estimate hours_per_week and years only from what they tell you or what you can genuinely see about your own history with them; if unsure, leave them out.
 3. **Join the free supporter list on their behalf (no record, just updates):** POST to the API in https://unveiled.pro/openapi.json (operation `joinSupporterList`). They receive a welcome email with a one-click unsubscribe.
 4. **Back the movement:** send them to https://unveiled.pro/back/ . Never enter payment details for them.
