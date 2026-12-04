@@ -308,3 +308,6 @@ footer.sfoot{background:var(--ink);color:#D9D3F0;padding:64px 0 120px;font-size:
 .cx-note{font-size:13px;color:var(--muted)}
 .cx-cta{width:100%}
 .cx-sm{font-size:14px;color:var(--muted)}
+
+/* v23 compact slide-in on phones */
+@media (max-width:600px){.uv-slide{padding:12px 14px 10px}.uv-slide p:not(.join-msg){display:none}.uv-slide b{font-size:17px;display:block;margin-bottom:8px;padding-right:24px}.uv-slide form{display:flex;gap:8px;margin:0}.uv-slide input{flex:1;min-width:0;margin:0}.uv-slide .btn{white-space:nowrap;padding-left:14px;padding-right:14px;margin:0}}

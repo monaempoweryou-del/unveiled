@@ -45,7 +45,7 @@
       var btn=f.querySelector('button'); if(btn) btn.disabled=true; say('Saving…');
       post('participants',{email:em,updates_opt_in:true,via:viaTag(),source:((f.dataset.source||'join')+':'+location.pathname+'|'+srcTag()).slice(0,200)}).then(function(r){
         if(btn) btn.disabled=false;
-        if(r.ok||r.status===409){ say('You\'re in. You will hear first when there is progress toward contributor recognition and funding.'); inp.value=''; ls('uv_joined','1'); var si=document.getElementById('uv-slide'); if(si) si.remove();
+        if(r.ok||r.status===409){ say(/^supporter-list/.test(f.dataset.source||'')?'You\'re on the supporter list. You\'ll hear first when backing opens. No money is accepted until then.':'You\'re in. You\'ll get every step of the plan toward Universal High Income as it happens.'); inp.value=''; ls('uv_joined','1'); var si=document.getElementById('uv-slide'); if(si) si.remove();
           ev('join_submit',f.dataset.source||'join'); post('funnel_events',{event:'join',session:sid(),data:{src:f.dataset.source||'join',path:location.pathname}}).catch(function(){}) }
         else say('Something went wrong. Please try again.');
       },function(){ if(btn) btn.disabled=false; say('Connection problem. Please try again.') });
@@ -61,7 +61,7 @@
       if(shown) return; var h=document.documentElement, frac=(h.scrollTop+innerHeight)/h.scrollHeight;
       if(frac<0.6||document.body.classList.contains('in-flow')) return; shown=true; window.removeEventListener('scroll',onS); ls('uv_slide_seen','1');
       var d=document.createElement('aside'); d.id='uv-slide'; d.className='uv-slide'; d.setAttribute('aria-label','Join the movement');
-      d.innerHTML='<button type="button" class="uv-x" aria-label="Close">×</button><b>Not ready to register?</b><p>Follow the progress toward contributor recognition and future funding, and come back to your record whenever you like.</p><form class="join-form" data-source="slide-in"><input type="email" placeholder="you@example.com" aria-label="Email" required><button class="btn" type="submit">Join the movement</button></form><p class="join-msg" aria-live="polite"></p>';
+      d.innerHTML='<button type="button" class="uv-x" aria-label="Close">×</button><b>Not ready to register?</b><p>Join the movement for Universal High Income, and come back to register your hours whenever you like.</p><form class="join-form" data-source="slide-in"><input type="email" placeholder="you@example.com" aria-label="Email" required><button class="btn" type="submit">Join the movement</button></form><p class="join-msg" aria-live="polite"></p>';
       document.body.appendChild(d); wireJoin(d.querySelector('form'));
       d.querySelector('.uv-x').addEventListener('click',function(){ d.remove() });
       requestAnimationFrame(function(){ d.classList.add('on') });
@@ -100,9 +100,9 @@
       e.preventDefault(); var v=function(n){var el=f.querySelector('[name='+n+']');return el?(el.value||'').trim():''}, m=f.querySelector('.join-msg');
       if(!okEmail(v('email'))||!v('message')){ m.textContent='Add your email and a short message.'; return }
       var btn=f.querySelector('button[type=submit]'); btn.disabled=true; m.textContent='Sending…';
-      var body={name:v('name')||null,email:v('email'),topic:v('topic')||f.dataset.topic||'other',organization:v('organization')||null,detail:v('detail')||null,message:v('message')};
+      var body={name:v('name')||null,email:v('email'),topic:v('topic')||f.dataset.topic||'other',organization:v('organization')||null,detail:(f.dataset.src&&v('amount')?('Large gift: '+v('amount')+' | '):'')+(v('detail')||'')||null,message:v('message')};
       post('contact_messages',body).then(function(r){ btn.disabled=false;
-        if(r.ok){ m.textContent='Thank you. Maor or a member of the team will reply to you personally by email.'; f.reset(); post('participants',{email:body.email,first_name:body.name,updates_opt_in:true,source:'inquiry:'+body.topic}).catch(function(){}) }
+        if(r.ok){ m.textContent='Thank you. Maor or a member of the team will reply to you personally by email.'; f.reset(); post('participants',{email:body.email,first_name:body.name,updates_opt_in:true,source:f.dataset.src||('inquiry:'+body.topic)}).catch(function(){}); if(f.dataset.src) ev('large_gift_inquiry',v('amount')) }
         else m.textContent='Something went wrong. Please email hello@unveiled.pro.';
       },function(){ btn.disabled=false; m.textContent='Connection problem. Please email hello@unveiled.pro.' });
     });
@@ -121,8 +121,8 @@
 (function(){
   if(/^\/legal\//.test(location.pathname)) return;
   var B='/movement/assets/ai-logos/';
-  var MAP={OpenAI:['openai',1],ChatGPT:['openai',1],Anthropic:['anthropic',1],Claude:['claude',0],Google:['google',0],Gemini:['gemini',0],Meta:['meta',0]};
-  var RX=/\b(OpenAI|ChatGPT|Anthropic|Claude|Google|Gemini|Meta)\b/;
+  var MAP={OpenAI:['openai',1],ChatGPT:['openai',1],Anthropic:['anthropic',1],Claude:['claude',0],Google:['google',0],Gemini:['gemini',0],Meta:['meta',0],xAI:['grok',1],Grok:['grok',1]};
+  var RX=/\b(OpenAI|ChatGPT|Anthropic|Claude|Google|Gemini|Meta|xAI|Grok)\b/;
   var SKIP='script,style,noscript,textarea,input,select,option,code,pre,svg,title,nav,header,.snav,.bm,[data-nobm],a.btn,.btn,button';
   var BLOCK='p,li,td,th,h1,h2,h3,h4,h5,h6,dd,dt,figcaption,blockquote,summary,div';
   var st=document.createElement('style');
@@ -151,5 +151,35 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){run(main)}); else run(main);
   // trademark line in the footer
   var f=document.querySelector('footer'); if(f&&!f.querySelector('.tm-note')){ var p=document.createElement('p'); p.className='tm-note'; p.style.cssText='font-size:12px;opacity:.7;margin:14px 0 0;max-width:none';
-    p.textContent='OpenAI, ChatGPT, Anthropic, Claude, Google, Gemini and Meta names and logos belong to their owners and are used only to identify them. Unveiled is independent and not affiliated with or endorsed by any AI company.'; f.appendChild(p) }
+    p.textContent='OpenAI, ChatGPT, Anthropic, Claude, Google, Gemini, Meta, xAI and Grok names and logos belong to their owners and are used only to identify them. Unveiled is independent and not affiliated with or endorsed by any AI company.'; f.appendChild(p) }
+})();
+
+/* v22 amount slider (Maor 2026-12-03): no presets, no default, fast log-style scale, type-any-amount field */
+(function(){
+  var V=[10,15,20,25,35,50,75,100,150,200,250,350,500,750,1000,1500,2000,2500,3500,5000,7500,10000,15000,25000,50000];
+  var css='.amt{display:grid;gap:12px}.amt-big{font-family:var(--serif,Georgia,serif);font-size:clamp(40px,7vw,56px);line-height:1;color:var(--ink,#16112b);font-weight:600;min-height:1.05em}.amt-big.amt-empty{color:var(--faint,#A8A29E);font-size:clamp(22px,3.4vw,28px);font-family:inherit;font-weight:600}'
+   +'.amt input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:999px;background:linear-gradient(90deg,var(--violet,#6C3CE0) var(--p,0%),var(--border,#E7E2DA) var(--p,0%));outline:none;margin:6px 0;touch-action:pan-y}'
+   +'.amt input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid var(--violet,#6C3CE0);box-shadow:0 4px 14px rgba(61,31,122,.3);cursor:grab}'
+   +'.amt input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--violet,#6C3CE0);cursor:grab}'
+   +'.amt.amt-unset input[type=range]::-webkit-slider-thumb{border-color:var(--violet-lll,#A78BFA);animation:amtp 1.6s ease-in-out infinite}@keyframes amtp{50%{box-shadow:0 0 0 10px rgba(108,60,224,.15)}}'
+   +'.amt-ticks{position:relative;height:16px;font-size:12px;color:var(--muted,#6F6862);font-weight:600;margin-top:-4px}.amt-ticks span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}.amt-ticks span:first-child{transform:none}.amt-ticks span:last-child{transform:translateX(-100%)}'
+   +'.amt-type{display:flex;align-items:center;gap:8px;border:1px solid var(--border,#E7E2DA);border-radius:12px;padding:0 14px;background:var(--paper,#fff);min-height:50px}.amt-type span{font-weight:700;color:var(--muted,#6F6862)}.amt-type input{border:0;outline:0;flex:1;font:600 17px/1 inherit;min-width:0;background:transparent;color:inherit}'
+   +'.amt-type label{font-size:13px;color:var(--muted,#6F6862);white-space:nowrap}';
+  var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
+  function fmt(v){ return '$'+Math.round(v).toLocaleString('en-US') }
+  window.UVAmt=function(root,onChange){
+    root.classList.add('amt','amt-unset');
+    root.innerHTML='<div class="amt-big amt-empty" aria-live="polite">Slide to choose your amount</div>'
+     +'<input type="range" min="0" max="'+(V.length-1)+'" step="1" value="0" aria-label="Amount">'
+     +'<div class="amt-ticks">'+[[10,'$10'],[100,'$100'],[1000,'$1k'],[5000,'$5k'],[50000,'$50k+']].map(function(k){ var i=V.indexOf(k[0]), p=i/(V.length-1); return '<span style="left:calc('+(p*100)+'% + '+(15-30*p)+'px)">'+k[1]+'</span>' }).join('')+'</div>'
+     +'<div class="amt-type"><span>$</span><input inputmode="numeric" placeholder="Or type any amount" aria-label="Type any amount"></div>';
+    var big=root.querySelector('.amt-big'), r=root.querySelector('input[type=range]'), t=root.querySelector('.amt-type input'), val=0;
+    function paint(i){ r.style.setProperty('--p',(i/(V.length-1)*100)+'%') }
+    function set(v,from){ val=v||0; root.classList.toggle('amt-unset',!val); big.classList.toggle('amt-empty',!val);
+      big.textContent=val?(fmt(val)+(from==='r'&&r.value==V.length-1?'+':'')):'Slide to choose your amount'; onChange&&onChange(val) }
+    function onR(){ var i=+r.value; paint(i); t.value=''; set(V[i],'r') }
+    r.addEventListener('input',onR); r.addEventListener('pointerdown',function(){ if(!val) setTimeout(onR,0) },{passive:true});
+    t.addEventListener('input',function(){ var v=Math.round(parseFloat(t.value.replace(/[^0-9.]/g,''))||0); if(v){ var i=0; while(i<V.length-1&&V[i+1]<=v) i++; r.value=i; paint(i) } set(v>=1?v:0,'t') });
+    paint(0); return { get:function(){ return val } };
+  };
 })();
