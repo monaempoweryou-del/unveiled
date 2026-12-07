@@ -45,7 +45,7 @@
       var btn=f.querySelector('button'); if(btn) btn.disabled=true; say('Saving…');
       post('participants',{email:em,updates_opt_in:true,via:viaTag(),source:((f.dataset.source||'join')+':'+location.pathname+'|'+srcTag()).slice(0,200)}).then(function(r){
         if(btn) btn.disabled=false;
-        if(r.ok||r.status===409){ say(/^supporter-list/.test(f.dataset.source||'')?'You\'re on the supporter list. You\'ll hear first when backing opens. No money is accepted until then.':'You\'re in. You\'ll get every step of the plan toward Universal High Income as it happens.'); inp.value=''; ls('uv_joined','1'); var si=document.getElementById('uv-slide'); if(si) si.remove();
+        if(r.ok||r.status===409){ say(/^supporter-list/.test(f.dataset.source||'')?'You\'re on the supporter list. You\'ll hear first when backing opens. No money is accepted until then.':'You\'re in. You\'ll get every step of the Act and the Fund as it happens.'); inp.value=''; ls('uv_joined','1'); var si=document.getElementById('uv-slide'); if(si) si.remove();
           ev('join_submit',f.dataset.source||'join'); post('funnel_events',{event:'join',session:sid(),data:{src:f.dataset.source||'join',path:location.pathname}}).catch(function(){}) }
         else say('Something went wrong. Please try again.');
       },function(){ if(btn) btn.disabled=false; say('Connection problem. Please try again.') });
@@ -61,7 +61,7 @@
       if(shown) return; var h=document.documentElement, frac=(h.scrollTop+innerHeight)/h.scrollHeight;
       if(frac<0.6||document.body.classList.contains('in-flow')) return; shown=true; window.removeEventListener('scroll',onS); ls('uv_slide_seen','1');
       var d=document.createElement('aside'); d.id='uv-slide'; d.className='uv-slide'; d.setAttribute('aria-label','Join the movement');
-      d.innerHTML='<button type="button" class="uv-x" aria-label="Close">×</button><b>Not ready to register?</b><p>Join the movement for Universal High Income, and come back to register your hours whenever you like.</p><form class="join-form" data-source="slide-in"><input type="email" placeholder="you@example.com" aria-label="Email" required><button class="btn" type="submit">Join the movement</button></form><p class="join-msg" aria-live="polite"></p>';
+      d.innerHTML='<button type="button" class="uv-x" aria-label="Close">×</button><b>Not ready to sign?</b><p>Get the briefing: every step of the Act and the Fund. Come back to sign the Act and put your hours on record whenever you like.</p><form class="join-form" data-source="slide-in"><input type="email" placeholder="you@example.com" aria-label="Email" required><button class="btn" type="submit">Keep me posted</button></form><p class="join-msg" aria-live="polite"></p>';
       document.body.appendChild(d); wireJoin(d.querySelector('form'));
       d.querySelector('.uv-x').addEventListener('click',function(){ d.remove() });
       requestAnimationFrame(function(){ d.classList.add('on') });
@@ -113,7 +113,7 @@
   [].forEach.call(document.querySelectorAll('[data-copy]'),function(b){ b.addEventListener('click',function(){ var t=b.dataset.copy; post('funnel_events',{event:'share',session:'web',data:{path:location.pathname,where:'copy'}}).catch(function(){}); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){var o=b.textContent;b.textContent='Copied ✓';setTimeout(function(){b.textContent=o},1800)},function(){prompt('Copy this:',t)}) }) });
 
   // ---- real counter, only once it means something ----
-  if(document.querySelector('.f-count')) fetch(SB+'rpc/founding_registrations_count',{method:'POST',headers:{'Content-Type':'application/json',apikey:K,Authorization:'Bearer '+K},body:'{}'}).then(function(r){return r.json()}).then(function(n){ n=+n; if(n>=25){ [].forEach.call(document.querySelectorAll('.f-count'),function(el){el.textContent=n.toLocaleString('en-US')+' of 1,000 founding contributors already on record';el.hidden=false}) } }).catch(function(){});
+  if(document.querySelector('.f-count')) fetch(SB+'rpc/founding_registrations_count',{method:'POST',headers:{'Content-Type':'application/json',apikey:K,Authorization:'Bearer '+K},body:'{}'}).then(function(r){return r.json()}).then(function(n){ n=+n; if(n>=25){ [].forEach.call(document.querySelectorAll('.f-count'),function(el){el.textContent=n.toLocaleString('en-US')+' of 4,000 founding signers already on record';el.hidden=false}) } }).catch(function(){});
 })();
 
 
@@ -151,7 +151,7 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){run(main)}); else run(main);
   // trademark line in the footer
   var f=document.querySelector('footer'); if(f&&!f.querySelector('.tm-note')){ var p=document.createElement('p'); p.className='tm-note'; p.style.cssText='font-size:12px;opacity:.7;margin:14px 0 0;max-width:none';
-    p.textContent='OpenAI, ChatGPT, Anthropic, Claude, Google, Gemini, Meta, xAI and Grok names and logos belong to their owners and are used only to identify them. Unveiled is independent and not affiliated with or endorsed by any AI company.'; f.appendChild(p) }
+    p.textContent='OpenAI, ChatGPT, Anthropic, Claude, Google, Gemini, Meta, xAI and Grok names and logos belong to their owners and are used only to identify them. The Singularity Act is independent and not affiliated with or endorsed by any AI company.'; f.appendChild(p) }
 })();
 
 /* v22 amount slider (Maor 2026-12-03): no presets, no default, fast log-style scale, type-any-amount field */
