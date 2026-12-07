@@ -2,1324 +2,787 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Unveiled · You put hours into AI. What comes back to you?</title>
-<meta property="og:url" content="https://unveiled.pro/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Singularity Act</title>
+<meta name="description" content="AI is the biggest adventure of this century, and all of us built it together. Sign the Singularity Act, put your hours on record, and help build the Singularity Fund.">
 <link rel="canonical" href="https://unveiled.pro/">
+<meta property="og:url" content="https://unveiled.pro/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Unveiled">
-<meta property="og:title" content="You put in the hours. Find out what they could be worth.">
-<meta property="og:description" content="Every correction you make teaches AI. See what your AI hours are worth, put them on record free, and join the movement for Universal High Income.">
-<meta property="og:image" content="https://unveiled.pro/movement/assets/og-hours.jpg">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:site_name" content="The Singularity Act">
+<meta property="og:title" content="The Singularity Act: all of us built AI. Sign the Act.">
+<meta property="og:description" content="Every question, every correction, every late-night session taught AI how the world works. The Singularity Act puts the people who built it on record. The first 4,000 signers write the rules.">
+<meta property="og:image" content="https://unveiled.pro/movement/assets/og-act.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://unveiled.pro/movement/assets/og-hours.jpg">
-
-<meta name="description" content="You put time and expertise into working with AI. AI is coming for millions of jobs, and nobody is ready. See what your AI hours are worth, put them on record free, and join the movement for Universal High Income.">
+<link rel="icon" href="movement/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
 <style>
 :root{
-  --cream:#FAF8F5; --paper:#FFFFFF; --text:#1C1917; --muted:#6F6862; --faint:#A8A29E; --border:#E7E2DA;
-  --violet:#6C3CE0; --violet-l:#8B5CF6; --violet-lll:#A78BFA; --indigo:#4338CA; --ink:#16112b; --green:#10B981; --tint:#F3EEFF;
-  --grad:linear-gradient(135deg,#6C3CE0 0%,#4338CA 100%);
-  --grad-soft:linear-gradient(135deg,#8B5CF6 0%,#6C3CE0 60%,#4338CA 100%);
-  --radius:18px;
-  --shadow:0 50px 110px -42px rgba(67,32,160,.34),0 14px 40px -28px rgba(28,25,23,.18);
-  --wrap:1120px;
+  --ink:#0E1A2B; --navy:#16325C; --navy-2:#1F4377;
+  --paper:#F6F2E8; --paper-2:#EDE6D5; --card:#FFFDF7; --rule:#D8CEB8; --rule-2:#C4B89D;
+  --red:#A8262E; --red-d:#861C23; --muted:#4A5466; --faint:#858C99;
+  --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
+  --sans:'Public Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --sig:'Mrs Saint Delafield','Snell Roundhand','Apple Chancery',cursive;
+  --wrap:1160px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Space Grotesk',-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--cream);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{max-width:100%;display:block}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{max-width:100%;display:block}
 a{color:inherit}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
-section{padding:80px 0}
-.eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--violet)}
-h1,h2,h3{letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
-h1{font-size:clamp(38px,7vw,68px);font-weight:700}
-h2{font-size:clamp(30px,5vw,46px);font-weight:700;margin:10px 0 14px}
-h3{font-size:20px;font-weight:600}
-.lead{font-size:clamp(17px,2.2vw,20px);color:var(--muted);max-width:640px}
-.grad-text{background:var(--grad-soft);-webkit-background-clip:text;background-clip:text;color:transparent}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;background:var(--grad);color:#fff;font:600 17px 'Space Grotesk',sans-serif;text-decoration:none;border:0;cursor:pointer;box-shadow:0 18px 40px -16px rgba(108,60,224,.6);transition:transform .15s ease,box-shadow .15s ease;text-align:center}
-.btn:hover{transform:translateY(-1px);box-shadow:0 22px 46px -16px rgba(108,60,224,.7)}
-.btn:focus-visible,summary:focus-visible,input:focus-visible,.chip:focus-visible{outline:3px solid var(--violet-lll);outline-offset:3px}
-.note{font-size:14px;color:var(--muted)}
-.card{background:var(--paper);border:1px solid var(--border);border-radius:var(--radius)}
-.center{text-align:center}.center .lead{margin:0 auto}
-.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--tint);color:var(--violet)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+section{padding-block:104px;position:relative}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.012em;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(32px,4.2vw,50px);max-width:820px}
+h3{font-size:clamp(21px,2.2vw,26px)}
+p{text-wrap:pretty}
+.lead{font-size:clamp(17.5px,1.5vw,19.5px);color:var(--muted);max-width:660px;margin-top:18px}
+.src{font-size:12px;color:var(--faint);text-decoration:none;border-bottom:1px dotted var(--faint)}
+.mark{display:flex;align-items:center;gap:14px;font-size:12.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--navy);margin-bottom:22px}
+.mark b{font-family:var(--serif);font-size:15px;letter-spacing:.02em;color:var(--red);font-weight:600}
+.mark::after{content:"";flex:1;height:5px;max-width:260px;border-block:1px solid var(--rule-2)}
+.dark .mark{color:#C9D5E8}.dark .mark::after{border-color:rgba(255,255,255,.22)}.dark .mark b{color:#F0A5A9}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 16px/1 var(--sans);letter-spacing:.01em;padding:18px 28px;border-radius:4px;background:var(--navy);color:#fff;text-decoration:none;border:0;cursor:pointer;transition:background .15s,transform .15s;white-space:nowrap}
+.btn:hover{background:var(--ink);transform:translateY(-1px)}
+.btn svg{width:18px;height:18px}
+.btn-red{background:var(--red)}.btn-red:hover{background:var(--red-d)}
+.btn-line{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+.btn-line:hover{background:var(--navy);color:#fff}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.gl{position:absolute;pointer-events:none;color:var(--navy);opacity:.09;overflow:visible}
+.gl path{fill:none;stroke:currentColor;stroke-width:.35}
 
-/* nav */
-.nav{position:sticky;top:0;z-index:20;background:rgba(250,248,245,.88);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(231,226,218,.7)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.nav img{height:22px;width:auto}
-.nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+.banner{background:var(--ink);color:#C9D5E8;font-size:13px}
+.banner .wrap{display:flex;align-items:center;gap:10px;min-height:34px;padding-block:6px}
+.banner svg{width:16px;height:16px;flex:none}
+.banner b{color:#fff;font-weight:600}
+.banner a{margin-left:auto;color:#fff;font-weight:600;white-space:nowrap}
+@media(max-width:640px){.banner a{display:none}}
 
-/* sticky mobile cta */
-.mcta{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(250,248,245,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--border);display:flex;gap:12px;align-items:center;transform:translateY(110%);transition:transform .25s ease}
-.mcta.show{transform:none}
-.mcta .btn{flex:1;min-height:50px;font-size:15px;padding:0 16px}
-.mcta small{font-size:12px;color:var(--muted);line-height:1.3;max-width:100px}
-@media(min-width:860px){.mcta{display:none}}
+.nav{position:sticky;top:0;z-index:50;background:rgba(246,242,232,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;align-items:center;gap:26px;height:68px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand .mini{width:38px;height:38px;color:var(--navy);flex:none}
+.bname b{display:block;font-family:var(--serif);font-size:20px;font-weight:700;font-variant:small-caps;letter-spacing:.03em;line-height:1;color:var(--ink)}
+.brand small{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:3px;font-weight:700}
+.nav-links{display:flex;gap:26px;margin-left:auto;font-size:15px;font-weight:600}
+.nav-links a{text-decoration:none;color:var(--muted)}
+.nav-links a:hover{color:var(--navy)}
+.nav .btn{padding:13px 20px;font-size:15px}
+.progress{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:var(--red)}
+@media(max-width:920px){.nav-links{display:none}.nav .btn{margin-left:auto}}
+@media(max-width:420px){.brand small{display:none}.bname b{font-size:17px}.nav .btn{padding:12px 14px}}
 
-/* hero */
-.hero{padding:52px 0 70px;position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;inset:-120px -20% auto;height:620px;background:radial-gradient(closest-side,rgba(139,92,246,.18),transparent 70%);pointer-events:none}
-.hero-grid{position:relative;display:grid;gap:40px;align-items:center}
-.hero h1{margin:16px 0 20px}
-.strip{display:flex;flex-wrap:wrap;gap:6px 0;align-items:center;font-size:14px;font-weight:600;color:var(--text);background:var(--paper);border:1px solid var(--border);border-radius:14px;padding:10px 14px;max-width:max-content}
-.strip span{display:inline-flex;align-items:center}
-.strip span+span:before{content:"·";margin:0 10px;color:var(--faint)}
-.strip .live:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(16,185,129,.18);margin-right:10px}
-.hero .actions{margin:26px 0 10px}
-.calc-link{display:inline-block;margin-top:14px;font-weight:600;color:var(--violet);text-decoration:none;border-bottom:1.5px solid var(--violet-lll)}
-.btn-xl{min-height:62px;font-size:18px;padding:0 30px}
-.cta-promise{font-size:15px;color:var(--text);margin:2px 0 10px;max-width:520px}
-.trust{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--muted);margin-top:4px}
-.trust span:before{content:"✓";color:var(--violet);font-weight:700;margin-right:6px}
-.cta-sub{font-size:14px;color:var(--muted)}
-.video{position:relative;aspect-ratio:9/16;max-height:640px;width:100%;max-width:380px;margin:0 auto;border-radius:28px;overflow:hidden;background:#15102a;box-shadow:var(--shadow)}
-.video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#15102a}
-.vwrap{display:grid;justify-items:center;gap:14px}.snd{position:static;border:0;cursor:pointer;font:600 14px 'Space Grotesk',sans-serif;color:#fff;background:var(--ink);padding:11px 20px;border-radius:999px;white-space:nowrap}
-.calc-after{display:grid;gap:4px;margin:18px 0 4px;padding-top:16px;border-top:1px solid rgba(61,31,122,.14)}.calc-after b{font-family:'Source Serif 4',Georgia,serif;font-size:21px;line-height:1.25;color:var(--ink)}.calc-after span{font-size:15px;color:var(--muted)}
-#calc{scroll-margin-top:72px}
-.vision-close{margin-top:26px;max-width:760px;font-size:17px;line-height:1.6}.vision-close b{display:block;font-family:'Source Serif 4',Georgia,serif;font-size:22px;margin-bottom:4px;color:var(--ink)}.vision-close small{display:block;margin-top:10px;font-size:13px;color:var(--muted,#6F6862)}
-.snd:focus-visible{outline:3px solid var(--violet-lll);outline-offset:3px}
-@media(min-width:900px){.hero-grid{grid-template-columns:1.15fr .85fr}.hero{padding:84px 0 96px}}
+.hero{padding-block:76px 30px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;position:relative;z-index:1}
+.hero-tag{display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 12px;border:1px solid var(--rule-2);border-radius:999px;background:var(--card);font-size:13.5px;font-weight:600;color:var(--navy)}
+.hero-tag i{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(168,38,46,.15);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(168,38,46,0)}}
+.hero h1{font-size:clamp(42px,5.3vw,70px);margin:24px 0 22px;line-height:1.03}
+.hero h1 em{font-style:italic;color:var(--navy-2)}
+.hero-line{font-size:clamp(18px,1.6vw,20.5px);color:var(--muted);max-width:540px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.facts{display:flex;flex-wrap:wrap;margin-top:40px;border-top:1px solid var(--rule)}
+.facts div{padding:16px 26px 0 0;margin-right:26px;border-right:1px solid var(--rule)}
+.facts div:last-child{border-right:0;margin-right:0}
+.facts b{display:block;font-family:var(--serif);font-size:30px;font-weight:600;color:var(--navy);line-height:1}
+.facts span{font-size:13px;color:var(--muted);font-weight:500}
+.cert-wrap{position:relative;padding:30px 0 60px}
+.cert{position:relative;background:var(--card);border-radius:3px;padding:14px;box-shadow:0 50px 90px -50px rgba(14,26,43,.55);transform:rotate(-1.4deg)}
+.cert-in{border:1.5px solid var(--navy);padding:6px}
+.cert-in2{position:relative;border:1px solid var(--rule-2);padding:36px 30px 30px;overflow:hidden;text-align:center}
+.cert .gl{left:50%;top:50%;width:150%;transform:translate(-50%,-50%);opacity:.08}
+.cert small,.cert .title,.cert .by,.cert .orn,.cert .clause,.cert .sigrow{position:relative}
+.cert small{display:block;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.cert .title{font-family:var(--serif);font-size:clamp(28px,3vw,38px);font-weight:700;color:var(--ink);margin:10px 0 2px;font-variant:small-caps;letter-spacing:.03em}
+.cert .by{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:15.5px}
+.orn{margin:16px auto;width:70%;height:12px;color:var(--rule-2)}
+.cert .clause{font-family:var(--serif);font-size:16px;line-height:1.5;max-width:400px;margin:0 auto}
+.sigrow{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;margin-top:28px;text-align:left}
+.sl{border-bottom:1.5px solid var(--ink);height:50px;position:relative}
+.sl em{position:absolute;left:2px;bottom:-6px;font-family:var(--sig);font-style:normal;font-size:46px;color:var(--navy);white-space:nowrap;overflow:hidden;max-width:100%}
+.sl em.ph{color:#C9C0AE}
+.sl.d em{font-family:var(--serif);font-size:17px;bottom:6px;color:var(--ink)}
+.sigrow small{display:block;text-align:left;letter-spacing:.14em;margin-top:8px;font-size:10px;text-transform:uppercase;color:var(--faint);font-weight:700}
+.seal-hero{position:absolute;right:-22px;bottom:0;width:170px;height:170px;color:var(--red);transform:rotate(-12deg);z-index:2;mix-blend-mode:multiply;opacity:.92}
+.hero>.gl{right:-280px;top:-160px;width:920px;opacity:.07}
+@media(max-width:980px){.hero-grid{grid-template-columns:1fr;gap:14px}.hero{padding-block:44px 20px}.cert-wrap{max-width:520px}.seal-hero{width:128px;height:128px;right:-4px}}
+@media(max-width:520px){.facts div{padding-right:14px;margin-right:14px}.facts b{font-size:24px}.cert-in2{padding:26px 16px 22px}.sigrow{gap:14px}.seal-hero{width:100px;height:100px;bottom:10px}}
 
-/* recognition */
-.recog{background:var(--ink);color:#F4F1FF}
-.recog .eyebrow{color:var(--violet-lll)}
-.quotes{display:grid;gap:14px;margin-top:34px}
-.q{padding:24px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-size:19px;font-weight:500;color:#fff;line-height:1.4}
-.q:before{content:"\201C";display:block;font-size:44px;line-height:.6;color:var(--violet-lll);margin-bottom:10px}
-.pains .q b{font-size:20px;line-height:1.3}.getback{background:var(--cream);color:var(--text)}.getback .eyebrow{color:var(--violet)}.getback h2{color:var(--text)}.getback .q{background:var(--paper);border:1px solid var(--border)}.getback .gets .q b{color:var(--text)}.getback .gets .q p{color:var(--muted)}.getback .visible h3{color:var(--text)}.getback .visible p{color:var(--muted)}
-.turn{margin-top:56px;padding-top:44px;border-top:1px solid rgba(255,255,255,.12);display:grid;gap:16px;max-width:820px}.turn h3{font-size:clamp(28px,4.4vw,44px);line-height:1.08;color:#fff;text-wrap:balance}.turn h3 span{color:#FCD38A}.turn p{color:#D9D3F0;font-size:18px}.turn .belief{font-size:clamp(20px,2.6vw,26px);color:#fff;font-weight:500}.turn .belief b{color:var(--violet-lll)}.turn .btn{justify-self:start;margin-top:8px}
-@media(min-width:860px){.pains{grid-template-columns:repeat(2,1fr)!important}}
-.gets .q:before{display:none}.gets .q{display:grid;gap:10px;align-content:start}.gets .q b{font-size:21px;color:#fff}.gets .q p{margin:0;font-size:16px;font-weight:400;color:#D9D3F0;line-height:1.55}.gn{font:700 13px "Space Grotesk",sans-serif;letter-spacing:.14em;color:var(--violet-lll)}.visible .btn{justify-self:start;margin-top:6px}
-.visible{margin-top:40px;display:grid;gap:14px;max-width:820px}
-.visible h3{font-size:clamp(24px,3.4vw,32px);color:#fff}
-.visible p{color:#D9D3F0;font-size:18px}
-@media(min-width:860px){.quotes{grid-template-columns:repeat(3,1fr)}}
+.preamble{background:var(--paper-2);padding-block:84px 96px;overflow:hidden;border-block:1px solid var(--rule)}
+.preamble .mark{justify-content:center}.preamble .mark::before{content:"";flex:1;height:5px;max-width:260px;border-block:1px solid var(--rule-2)}
+.preamble p{font-family:var(--serif);font-size:clamp(21px,2.4vw,30px);line-height:1.48;max-width:900px;margin:0 auto}
+.preamble p::first-letter{font-size:2.7em;float:left;line-height:.88;padding:6px 10px 0 0;color:var(--red);font-weight:700}
+.preamble>.gl{left:50%;top:50%;width:1100px;transform:translate(-50%,-50%);opacity:.05}
+.preamble .cta-in{margin-top:34px;display:flex;justify-content:center}
+@media(max-width:560px){.preamble .cta-in .btn{white-space:normal;text-align:center;line-height:1.3}}
 
-/* calculator */
-.calc-grid{display:grid;gap:30px;align-items:center}
-.calc{padding:28px;border-radius:24px;background:var(--paper);border:1px solid var(--border);box-shadow:var(--shadow)}
-.calc label{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--muted);margin:18px 0 10px}
-.calc label:first-of-type{margin-top:0}
-.calc label b{color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
-.calc input[type=range]{width:100%;accent-color:var(--violet);height:28px}
-.result{margin-top:22px;padding-top:22px;border-top:1px solid var(--border)}
-.result .lbl{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--violet);background:var(--tint);padding:5px 10px;border-radius:999px}
-.result .big{font-size:clamp(52px,10vw,80px);font-weight:700;letter-spacing:-.03em;line-height:1;margin-top:12px;font-variant-numeric:tabular-nums}
-.result .weeks{font-size:18px;color:var(--muted);margin-top:8px}
-.val-l{margin-top:22px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--violet)}
-.val{font-size:clamp(52px,11vw,84px);font-weight:700;letter-spacing:-.03em;line-height:1;margin-top:6px;font-variant-numeric:tabular-nums;background:var(--grad-soft);-webkit-background-clip:text;background-clip:text;color:transparent}
-.val-d{font-size:15px;color:var(--text);margin-top:10px;font-weight:500}
-.cph{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--tint);font-size:15px;font-weight:600;color:var(--violet)}
-.worth{margin-top:22px}
-.thesis{display:grid;gap:14px;margin-top:6px;max-width:560px}
-.thesis p{font-size:17px;color:var(--muted);line-height:1.6}
-.thesis b{color:var(--text)}
+.calc-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:start}
+.form-doc{background:var(--card);border:1px solid var(--rule);border-radius:4px;box-shadow:0 30px 60px -45px rgba(14,26,43,.45)}
+.form-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 22px;border-bottom:1.5px solid var(--navy);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--navy)}
+.form-head span:last-child{color:var(--faint);letter-spacing:.08em}
+.form-body{padding:26px 26px 28px}
+.field{padding:14px 0;border-bottom:1px dashed var(--rule)}
+.field:first-child{padding-top:0}
+.field label{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;font-weight:600;color:var(--muted)}
+.field label i{font-style:normal;font-size:11px;color:var(--faint);font-weight:700;letter-spacing:.1em;margin-right:8px}
+.field label b{color:var(--ink);font-family:var(--serif);font-size:18px;white-space:nowrap}
+.field input{width:100%;margin-top:10px;accent-color:var(--navy);height:26px}
+.tally{margin-top:20px}
+.tally div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.tally span{font-size:14.5px;color:var(--muted)}
+.tally b{font-family:var(--serif);font-size:clamp(24px,2.6vw,30px);font-weight:600;font-variant-numeric:tabular-nums}
+.tally .val{border-bottom:3px double var(--ink)}
+.tally .val b{font-size:clamp(38px,5vw,56px);color:var(--navy)}
+.tally .zero b{color:var(--red)}
+.calc-after{margin-top:20px;font-size:15.5px;color:var(--muted)}
+.calc-after b{color:var(--ink)}
+.form-body .btn{width:100%;margin-top:18px}
+.honest{font-size:13px;color:var(--faint);margin-top:12px;text-align:center}
+.calc-art{margin-top:38px;max-width:380px;color:var(--navy)}
+@media(max-width:900px){.calc-grid{grid-template-columns:1fr;gap:28px}.calc-art{display:none}.form-body{padding:20px}}
 
-.worth p{color:var(--muted);margin:6px 0 18px}
-@media(min-width:900px){.calc-grid{grid-template-columns:.9fr 1.1fr;gap:56px}}
+.dark{background:var(--ink);color:#DCE3EE;overflow:hidden}
+.dark h2{color:#fff}
+.dark>.gl{color:#8FA9D0;opacity:.08}
+.live{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:34px 0 0;padding:22px 0;border-block:1px solid rgba(255,255,255,.14)}
+.live b{font-family:var(--serif);font-size:clamp(42px,6vw,76px);font-weight:600;font-variant-numeric:tabular-nums;color:#fff;line-height:1.1}
+.live span{font-size:15px;color:#A9B6CB}
+.live i{width:10px;height:10px;border-radius:50%;background:#E5484D;animation:pulse 1.4s infinite}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:38px}
+.stat-grid div{border-top:1px solid rgba(255,255,255,.3);padding-top:16px}
+.stat-grid b{display:block;font-family:var(--serif);font-size:clamp(40px,4.4vw,58px);font-weight:600;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.stat-grid p{font-size:15px;color:#C3CDDC;margin-top:10px}
+.stat-grid a{font-size:12px;color:#8FA9D0;text-decoration:none;display:inline-block;margin-top:6px}
+.stat-grid .z{border-top:3px solid #E5484D}
+.stat-grid .z b{color:#FF8A8F;font-size:clamp(56px,6vw,82px)}
+.stats-tie{margin-top:46px;font-size:clamp(18px,1.6vw,20px);color:#C3CDDC;max-width:740px}
+.stats-close{font-family:var(--serif);font-size:clamp(24px,2.8vw,34px);color:#fff;margin-top:14px;max-width:800px;line-height:1.2}
+@media(max-width:900px){.stat-grid{grid-template-columns:1fr 1fr}}
 
-/* steps */
-.steps3{display:grid;gap:16px;margin-top:36px}
-.s3{padding:28px}
-.s3 .n{width:40px;height:40px;border-radius:12px;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:700;margin-bottom:18px}
-.s3 p{color:var(--muted);margin-top:8px}
-@media(min-width:760px){.steps3{grid-template-columns:repeat(3,1fr)}}
+.quotes{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:42px}
+.quote{background:var(--card);border:1px solid var(--rule);border-top:4px solid var(--navy);padding:22px 22px 24px;display:flex;flex-direction:column;gap:12px}
+.quote b{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--navy)}
+.quote q,.quote p{font-family:var(--serif);font-size:18px;line-height:1.4;flex:1}
+.quote q{quotes:"\201C" "\201D"}
+.exhibit{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--red);text-transform:uppercase}
+.proof-close{font-family:var(--serif);font-size:clamp(20px,2vw,24px);line-height:1.42;max-width:860px;margin-top:36px}
+.proof-close b{color:var(--navy)}
+.price{margin-top:80px;padding-top:60px;border-top:1px solid var(--rule)}
+.receipts{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px}
+.receipt{background:var(--card);padding:24px 24px 34px;filter:drop-shadow(0 14px 18px rgba(14,26,43,.12));-webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 10px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 10px repeat-x;mask:linear-gradient(#000,#000) top/100% calc(100% - 10px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 10px repeat-x}
+.receipt small{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);border-bottom:1px dashed var(--rule-2);padding-bottom:10px}
+.receipt b{display:block;font-family:var(--serif);font-size:clamp(40px,4.4vw,56px);line-height:1;font-weight:600;margin:16px 0 10px}
+.receipt p{color:var(--muted);font-size:15.5px}
+.receipt .paid{display:flex;justify-content:space-between;margin-top:16px;padding-top:12px;border-top:1px dashed var(--rule-2);font-size:13.5px;font-weight:700;color:var(--muted)}
+.receipt .paid em{font-style:normal;color:var(--red);font-size:16px}
+.row-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:38px}
+.row-cta a.more{font-weight:700;color:var(--navy)}
+@media(max-width:980px){.quotes{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.quotes,.receipts{grid-template-columns:1fr}}
 
-/* example report */
-.demo-grid{display:grid;gap:36px;align-items:center}
-.profile{padding:26px;box-shadow:var(--shadow);position:relative}
-.profile .tag{position:absolute;top:18px;right:18px}
-.p-head{display:flex;gap:14px;align-items:center;margin-bottom:22px}
-.avatar{width:48px;height:48px;border-radius:50%;background:var(--grad-soft);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
-.p-head small{display:block;color:var(--muted);font-size:13px}
-.score{display:flex;align-items:center;gap:18px;padding:18px;border-radius:14px;background:var(--cream);margin-bottom:22px}
-.ring{--v:72;width:84px;height:84px;border-radius:50%;background:conic-gradient(var(--violet) calc(var(--v)*1%),#E9E3F8 0);display:grid;place-items:center;flex:none}
-.ring span{width:66px;height:66px;border-radius:50%;background:var(--cream);display:grid;place-items:center;font-size:24px;font-weight:700}
-.score small{color:var(--muted);font-size:13px;display:block}
-.bars{display:grid;gap:12px;margin-bottom:22px}
-.bar label{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
-.bar label span{color:var(--muted)}
-.track{height:8px;border-radius:99px;background:#EFEAE2;overflow:hidden}
-.track i{display:block;height:100%;border-radius:99px;background:var(--grad-soft)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.pchip{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:var(--paper)}
-.checklist{list-style:none;display:grid;gap:14px;margin-top:24px}
-.checklist li{display:flex;gap:12px}
-.checklist li:before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--grad) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat}
-@media(min-width:900px){.demo-grid{grid-template-columns:1fr 1fr}}
+.act-sec{background:var(--paper-2);overflow:hidden;border-block:1px solid var(--rule)}
+.act-sec>.gl{left:-320px;top:140px;width:900px;opacity:.05}
+.act-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start;margin-top:44px;position:relative}
+.charter{background:var(--card);padding:14px;box-shadow:0 40px 80px -50px rgba(14,26,43,.55)}
+.charter-in{border:1.5px solid var(--navy);padding:5px}
+.charter-in2{border:1px solid var(--rule-2);padding:40px 38px 34px;position:relative;overflow:hidden}
+.charter-in2>.gl{right:-180px;bottom:-180px;width:520px;opacity:.06}
+.charter-head{text-align:center;position:relative}
+.charter-head small{display:block;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.charter-head b{display:block;font-family:var(--serif);font-size:clamp(28px,3vw,36px);font-weight:700;font-variant:small-caps;letter-spacing:.03em;margin:10px 0 2px}
+.charter-head i{font-family:var(--serif);color:var(--muted)}
+.charter .pre{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:16.5px;line-height:1.55;position:relative}
+.art{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:16px 0;border-bottom:1px solid var(--rule);font-family:var(--serif);font-size:16.5px;line-height:1.5;position:relative}
+.art span{font-size:11.5px;font-family:var(--sans);font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--red);padding-top:4px}
+.charter .sigrow{position:relative;margin-top:24px}
+.charter .sl{height:58px}
+.charter .sl em{font-size:52px}.charter .sl.d em{font-size:17px}
+.stamp{position:absolute;right:16px;bottom:24px;width:150px;height:150px;color:var(--red);opacity:0;pointer-events:none;mix-blend-mode:multiply}
+.stamp.on{animation:stamp .5s cubic-bezier(.2,.9,.3,1.2) forwards}
+@keyframes stamp{0%{opacity:0;transform:rotate(-14deg) scale(1.9)}100%{opacity:.9;transform:rotate(-14deg) scale(1)}}
+.sign{position:sticky;top:118px;background:var(--card);border:1px solid var(--rule);border-top:6px solid var(--navy);border-radius:4px;box-shadow:0 40px 80px -50px rgba(14,26,43,.55)}
+.sign-head{padding:24px 28px 0}
+.sign-head small{font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.sign-head h3{font-size:32px;margin-top:6px}
+.sign-head p{color:var(--muted);font-size:15.5px;margin-top:6px}
+.seats{display:flex;align-items:center;gap:14px;margin:18px 28px 0;padding:14px 16px;background:var(--paper);border:1px solid var(--rule);border-radius:4px}
+.seats b{font-family:var(--serif);font-size:30px;color:var(--navy);line-height:1}
+.seats span{font-size:13.5px;color:var(--muted);line-height:1.35}
+.sign form{display:grid;gap:14px;padding:20px 28px 26px}
+.sign label{font-size:13px;font-weight:700;letter-spacing:.02em}
+.sign label small{font-weight:500;color:var(--faint)}
+.sign input{width:100%;font:500 17px var(--sans);padding:15px 14px;border-radius:4px;border:1.5px solid var(--rule-2);background:#fff;color:var(--ink);margin-top:6px}
+.sign input:focus{outline:3px solid rgba(22,50,92,.18);border-color:var(--navy)}
+.sign .why{font-size:12.5px;color:var(--faint);margin-top:6px;font-weight:500}
+.sign .btn{width:100%;padding:19px;margin-top:4px}
+.sign .fine{font-size:12.5px;color:var(--faint);text-align:center}
+.sign .err{font-size:14px;color:var(--red);min-height:1em;font-weight:600}
+.gets{padding:20px 28px 26px;border-top:1px solid var(--rule);display:grid;gap:12px;background:var(--paper)}
+.gets div{display:grid;grid-template-columns:24px 1fr;gap:10px;font-size:14.5px;color:var(--muted);line-height:1.45}
+.gets svg{width:20px;height:20px;color:var(--navy);margin-top:1px}
+.gets b{color:var(--ink)}
+@media(max-width:980px){.act-grid{grid-template-columns:1fr}.sign{position:static}}
+@media(max-width:560px){.charter-in2{padding:30px 18px 24px}.art{grid-template-columns:1fr;gap:2px}.sign-head,.sign form,.gets{padding-left:18px;padding-right:18px}.seats{margin-left:18px;margin-right:18px}.charter .sigrow{grid-template-columns:1fr}.stamp{width:110px;height:110px;right:8px;bottom:70px}}
 
-/* registry + mission */
-.registry{background:var(--ink);color:#F4F1FF}
-.registry .eyebrow{color:var(--violet-lll)}
-.registry .lead{color:#BDB4DA}
-.reg-grid{display:grid;gap:30px;align-items:start}
-.reg-card{padding:28px;border-radius:22px;background:linear-gradient(160deg,rgba(139,92,246,.25),rgba(67,56,202,.14));border:1px solid rgba(167,139,250,.35)}
-.reg-card h3{color:#fff}
-.reg-card ul{list-style:none;display:grid;gap:10px;margin-top:14px;color:#D9D3F0;font-size:15px}
-.reg-card li:before{content:"✓";color:#6EE7B7;font-weight:700;margin-right:10px}
-.reg-card .not{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);font-size:14px;color:#BDB4DA}
-.mission{margin-top:70px}
-.miles{list-style:none;display:grid;gap:14px;margin-top:34px;counter-reset:m}
-.miles li{position:relative;padding:22px 22px 22px 72px;border-radius:18px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
-.miles li:before{counter-increment:m;content:counter(m);position:absolute;left:20px;top:20px;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-weight:700;background:rgba(167,139,250,.18);color:var(--violet-lll)}
-.miles li.now{border-color:rgba(110,231,183,.45);background:rgba(16,185,129,.08)}
-.miles li.now:before{background:rgba(16,185,129,.25);color:#6EE7B7}
-.miles h3{display:flex;flex-wrap:wrap;align-items:center;gap:10px;color:#fff;font-size:19px}
-.miles p{color:#BDB4DA;margin-top:6px;font-size:15px}
-.pill{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
-.pill.now{background:rgba(16,185,129,.2);color:#6EE7B7}
-.pill.goal{background:rgba(255,255,255,.1);color:#D9D3F0}
-.sandbox{font-size:clamp(22px,3.4vw,30px);font-weight:600;color:#fff;line-height:1.3;max-width:780px;margin:6px 0 18px}
-.sandbox span{color:var(--violet-lll)}
-.join-now{margin-top:30px;font-size:clamp(20px,3vw,26px);font-weight:600;color:#fff;max-width:760px}
-@media(min-width:900px){.reg-grid{grid-template-columns:1.1fr .9fr;gap:48px}.miles{grid-template-columns:repeat(4,1fr)}.miles li{padding:70px 20px 22px}.miles li:before{top:20px}}
+.brief{padding-block:72px}
+.brief-in{display:grid;grid-template-columns:auto 1.2fr 1fr;gap:30px;align-items:center;padding:30px 34px;background:var(--card);border:1px solid var(--rule);border-left:6px solid var(--red)}
+.brief-ic{width:56px;height:56px;color:var(--red)}
+.brief h3{font-size:clamp(22px,2.4vw,28px)}
+.brief p{color:var(--muted);margin-top:8px;font-size:15.5px}
+.brief form{display:flex;gap:10px}
+.brief input{flex:1;min-width:0;font:500 16px var(--sans);padding:16px;border-radius:4px;border:1.5px solid var(--rule-2);background:#fff}
+.brief input:focus{outline:3px solid rgba(22,50,92,.18);border-color:var(--navy)}
+.brief .msg{font-size:14px;color:var(--navy);margin-top:10px;min-height:1em;font-weight:600}
+.brief .fine{font-size:13px;color:var(--faint);margin-top:6px}
+@media(max-width:900px){.brief-in{grid-template-columns:1fr;padding:26px 20px}.brief form{flex-direction:column}}
 
-/* pilot + submission */
-.pilot-head{display:grid;gap:24px;align-items:end}
-.offer{padding:28px;border-radius:24px;background:var(--grad-soft);color:#fff;box-shadow:var(--shadow)}
-.offer .tag{background:rgba(255,255,255,.2);color:#fff}
-.offer h3{font-size:clamp(24px,3.4vw,30px);margin-top:14px}
-.offer p{opacity:.92;margin-top:10px}
-.offer .planned{margin-top:16px;font-size:14px;opacity:.8}
-.cap{display:none;margin-top:16px;font-weight:600}
-@media(min-width:900px){.pilot-head{grid-template-columns:1fr 1fr;gap:48px}}
-.journey{list-style:none;display:grid;gap:12px;margin-top:40px;counter-reset:j}
-.journey li{position:relative;padding:20px 20px 20px 70px;border-radius:16px;background:var(--paper);border:1px solid var(--border)}
-.journey li:before{counter-increment:j;content:counter(j);position:absolute;left:20px;top:18px;width:34px;height:34px;border-radius:10px;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:700}
-.journey b{display:block}
-.journey span{color:var(--muted);font-size:15px}
-@media(min-width:900px){.journey{grid-template-columns:repeat(5,1fr)}.journey li{padding:66px 18px 20px}}
-.access{margin-top:14px;font-size:14px;color:var(--muted)}
-.submit-grid{display:grid;gap:24px;margin-top:40px;align-items:start}
-@media(min-width:960px){.submit-grid{grid-template-columns:1.1fr .9fr}}
-.contrib{padding:30px;border-radius:24px;background:var(--paper);border:2px solid var(--violet);box-shadow:var(--shadow)}
-.contrib h2{font-size:clamp(26px,4vw,36px);margin-top:0}
-.contrib .sub{color:var(--muted)}
-.amt{display:flex;align-items:baseline;gap:8px;margin-top:22px}
-.amt b{font-size:56px;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
-.amt span{color:var(--muted)}
-.contrib input[type=range]{width:100%;accent-color:var(--violet);height:30px;margin-top:14px}
-.chipset{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.chip{font:600 16px 'Space Grotesk',sans-serif;padding:10px 18px;border-radius:999px;border:1.5px solid var(--border);background:var(--cream);cursor:pointer;color:var(--text)}
-.chip[aria-pressed="true"]{border-color:var(--violet);background:var(--tint);color:var(--violet)}
-.custom{display:flex;align-items:center;gap:10px;margin-top:16px}
-.custom label{font-size:15px;color:var(--muted)}
-.custom .field{display:flex;align-items:center;border:1.5px solid var(--border);border-radius:12px;background:var(--cream);padding:0 12px;height:48px}
-.custom input{border:0;background:transparent;font:600 17px 'Space Grotesk',sans-serif;width:90px;color:var(--text);outline:none}
-.err{color:#B42318;font-size:14px;margin-top:8px;min-height:20px}
-.fair{margin-top:6px;font-size:14px;color:var(--muted)}
-.fields{display:grid;gap:12px;margin-top:20px}
-.fields label{font-size:14px;color:var(--muted)}
-.fields input[type=email]{width:100%;height:50px;border:1.5px solid var(--border);border-radius:12px;padding:0 14px;font:500 16px 'Space Grotesk',sans-serif;background:var(--cream)}
-.perm{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--muted);margin-top:4px}
-.perm input{margin-top:3px;accent-color:var(--violet);width:18px;height:18px;flex:none}
-.paybar{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:22px}
-.paybar .btn{flex:1;min-width:240px}
-.total{font-size:15px;color:var(--muted)}
-.total b{display:block;font-size:22px;color:var(--text);font-variant-numeric:tabular-nums}
-.stored{padding:26px}
-.stored h3{font-size:19px}
-.stored ul{list-style:none;display:grid;gap:10px;margin-top:14px;font-size:15px;color:var(--muted)}
-.stored li{display:flex;gap:10px}
-.stored li:before{content:"▣";color:var(--violet)}
-.transp{margin-top:16px;padding:22px 24px;border-radius:16px;background:var(--cream);border:1px dashed #D8D0C4;font-size:14px;color:var(--muted)}
-.transp b{color:var(--text)}
+.track{position:relative;margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.track::before{content:"";position:absolute;left:28px;right:0;top:27px;height:2px;background:repeating-linear-gradient(90deg,var(--rule-2) 0 8px,transparent 8px 14px)}
+.track .fill{position:absolute;left:28px;top:27px;height:2px;width:0;background:var(--navy);transition:width 1.4s ease,height 1.4s ease}
+.stop{position:relative}
+.dot{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:2px solid var(--rule-2);color:var(--faint);font:700 15px var(--sans);position:relative;z-index:1}
+.stop.now .dot{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 0 0 6px rgba(22,50,92,.14)}
+.stop.next .dot{border-color:var(--navy);color:var(--navy)}
+.stop .chip{display:inline-block;margin-top:18px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;border-radius:3px;background:var(--paper-2);color:var(--muted)}
+.stop.now .chip{background:var(--navy);color:#fff}
+.stop.end .chip{background:#F6DCDD;color:var(--red-d)}
+.stop h3{margin:12px 0 8px;font-size:25px}
+.stop p{color:var(--muted);font-size:15.5px}
+.stop p b{color:var(--ink)}
+.status{margin-top:52px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;padding:20px 22px;border:1px solid var(--rule);border-left:4px solid var(--navy);background:var(--card);font-size:15.5px;color:var(--muted);max-width:900px}
+.status b{color:var(--ink)}
+.status i{font-style:normal;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);padding-top:3px}
+@media(max-width:900px){.track{grid-template-columns:1fr;gap:0}.track::before{left:27px;right:auto;top:28px;bottom:28px;width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--rule-2) 0 8px,transparent 8px 14px)}.track .fill{left:27px;top:28px;width:2px;height:0}.stop{display:grid;grid-template-columns:56px 1fr;gap:0 18px;padding-bottom:30px}.stop .chip{margin-top:4px}.status{grid-template-columns:1fr;gap:6px}}
 
-/* story */
-.story{background:var(--ink);color:#F4F1FF;padding-bottom:20px}
-.story .eyebrow{color:var(--violet-lll)}
-.story h2{font-size:clamp(36px,6.4vw,64px)}
-.story-grid{position:relative;max-width:var(--wrap);margin:0 auto;padding:0 20px;display:grid}
-.story-stage{position:sticky;top:64px;height:52vh;min-height:320px;z-index:3;background:var(--ink);box-shadow:0 18px 24px -6px var(--ink)}
-.story-stage canvas{position:absolute;inset:0;width:100%;height:100%}
-.hud{position:absolute;left:0;right:0;top:8px;display:flex;justify-content:space-between;gap:12px;pointer-events:none}
-.hud small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9C93BC}
-.hud b{display:block;font-size:clamp(26px,5vw,40px);letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums;line-height:1.1}
-.hud-b{text-align:right;transition:opacity .6s}
-.hud-b b{color:#FCD38A}
-.hud-model{position:absolute;left:50%;bottom:34px;transform:translateX(-50%) translateY(8px);opacity:0;transition:all .5s;background:rgba(167,139,250,.16);border:1px solid rgba(167,139,250,.45);color:#E9E3FF;font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px;white-space:nowrap}
-.hud-model.show{opacity:1;transform:translateX(-50%)}
-.hud-key{position:absolute;left:0;bottom:6px;font-size:12px;color:#7E75A0}
-.story-steps{position:relative;z-index:1;padding-bottom:10vh}
-.sstep{min-height:62vh;display:flex;flex-direction:column;justify-content:center;max-width:560px;opacity:.28;transition:opacity .5s}
-.sstep.on{opacity:1}
-.sstep p{font-size:clamp(22px,3.4vw,32px);line-height:1.3;color:#D9D3F0;background:rgba(22,17,43,.82);padding:6px 0;border-radius:8px}
-.sstep b{color:#fff}
-.sdate{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6EE7B7;margin-bottom:10px}
-.sstep.last .btn{margin-top:22px;align-self:flex-start}
-@media(min-width:900px){.story-grid{grid-template-columns:.9fr 1.1fr;gap:48px}.story-stage{grid-column:2;grid-row:1;height:calc(100vh - 100px);top:80px;background:none;box-shadow:none;z-index:1}.story-steps{grid-column:1;grid-row:1}.sstep{min-height:80vh}}
-.g-more{margin-top:10px;background:transparent!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:18px!important;padding:0 20px!important}
-.g-more>summary{color:#fff!important;font-size:18px!important;flex-wrap:wrap}
-.g-more>summary small{display:block;width:100%;font-weight:400;font-size:14px;color:#9C93BC;margin-top:4px;order:3}
-.growth{padding-top:10px}
-@media(prefers-reduced-motion:reduce){.sstep{opacity:1}}
-/* growth */
-.growth{background:var(--ink);color:#F4F1FF}
-.growth .eyebrow{color:var(--violet-lll)}
-.growth .lead{color:#BDB4DA}
-.growth h2{font-size:clamp(34px,6vw,58px)}
-.g-hl{color:var(--violet-lll)}
-.g-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0 16px}
-.g-tabs button{display:inline-flex;align-items:center;gap:8px;border:1.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:#F4F1FF;border-radius:999px;padding:10px 16px;font:600 15px 'Space Grotesk',sans-serif;cursor:pointer}
-.g-tabs button img{width:20px;height:20px;background:#fff;border-radius:6px;padding:2px}
-.g-tabs button[aria-selected="true"]{background:#fff;color:var(--ink);border-color:#fff}
-.g-panel{position:relative;padding:22px;border-radius:24px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
-.g-stats{display:grid;gap:10px;margin-bottom:18px}
-.g-stats div{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.06)}
-.g-stats small{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#9C93BC}
-.g-stats b{display:block;font-size:22px;color:#fff;margin-top:4px;font-variant-numeric:tabular-nums}
-.g-stats em{font-style:normal;font-size:14px;color:var(--violet-lll);font-weight:600}
-@media(min-width:760px){.g-stats{grid-template-columns:repeat(3,1fr)}}
-.g-chart{width:100%;overflow:hidden}
-.g-chart svg{display:block}
-.g-chart .gg{stroke:rgba(255,255,255,.08);stroke-width:1}
-.g-chart .gy{fill:#9C93BC;font:12px 'Space Grotesk',sans-serif;text-anchor:end;font-variant-numeric:tabular-nums}
-.g-chart .gx{fill:#9C93BC;font:12px 'Space Grotesk',sans-serif;text-anchor:middle}
-.g-chart .gt{fill:#F4F1FF;font:600 13px 'Space Grotesk',sans-serif}
-.g-chart .ge{fill:#fff;font:700 14px 'Space Grotesk',sans-serif;text-anchor:end}
-.g-chart .gtick{stroke:rgba(255,255,255,.25)}
-.g-chart .gr{stroke:rgba(110,231,183,.55);stroke-width:1;stroke-dasharray:3 4}
-.g-chart .gr.on{stroke:#6EE7B7;stroke-width:2;stroke-dasharray:none}
-.g-chart .grd{fill:#6EE7B7;stroke:var(--ink);stroke-width:2}
-.g-chart .su-l{fill:none;stroke:#A78BFA;stroke-width:2.5;stroke-linejoin:round}
-.g-chart .su-a{fill:rgba(167,139,250,.16)}
-.g-chart .su-d{fill:#A78BFA;stroke:var(--ink);stroke-width:2}
-.g-chart .sv-l{fill:none;stroke:#F5C26B;stroke-width:2.5;stroke-linejoin:round}
-.g-chart .sv-a{fill:rgba(245,194,107,.14)}
-.g-chart .sv-d{fill:#F5C26B;stroke:var(--ink);stroke-width:2}
-.g-chart .hit{fill:transparent;cursor:pointer}
-.g-tip{position:absolute;z-index:5;pointer-events:none;background:#fff;color:var(--ink);border-radius:12px;padding:10px 12px;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);min-width:150px}
-.g-tip b{display:block;font-size:18px}
-.g-tip span{font-size:13px;color:var(--muted)}
-.g-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:10px;font-size:13px;color:#BDB4DA}
-.g-legend span[class^="lg"]{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:-8px}
-.lg-u{background:#A78BFA}.lg-v{background:#F5C26B}.lg-r{background:#6EE7B7;height:10px!important;width:10px!important;border-radius:50%!important}
-.g-note{font-size:13px;color:#9C93BC;margin-top:10px}
-.g-src{margin-top:12px;font-size:13px;color:#BDB4DA;background:transparent!important;border:0!important;padding:0!important}
-.g-src summary{padding:8px 0!important;font-size:14px!important}
-.g-src summary:after{color:var(--violet-lll)!important}
-.g-src summary{cursor:pointer;font-weight:600;color:#D9D3F0}
-.g-src ol{margin:10px 0 0 18px;display:grid;gap:4px}
-.g-src a{color:var(--violet-lll)}
-.g-close{margin-top:30px;font-size:clamp(20px,3vw,26px);font-weight:500;color:#D9D3F0;max-width:820px;line-height:1.4}
-.g-close b{color:#fff}
-/* app */
-.app-sec{background:linear-gradient(180deg,var(--cream),#F3EEFF 60%,var(--cream))}
-.stepper{list-style:none;display:flex;gap:6px;margin:34px 0 14px;overflow-x:auto;padding-bottom:4px}
-.stepper li{flex:1;min-width:84px;font-size:13px;font-weight:600;color:var(--faint);padding-top:10px;border-top:3px solid var(--border);white-space:nowrap}
-.stepper li.on{color:var(--violet);border-color:var(--violet)}
-.stepper li.done{color:var(--text);border-color:var(--violet-lll)}
-.panel{padding:18px;box-shadow:var(--shadow)}
-@media(min-width:760px){.panel{padding:28px}}
-.panel h3{font-size:clamp(22px,3vw,28px)}
-.hint{color:var(--muted);margin:6px 0 20px}
-.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.tcat{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:18px 0 8px}
-.tcat:first-child{margin-top:0}
-.tool img{width:26px;height:26px;flex:none;object-fit:contain}
-.tool-ic{width:26px;height:26px;border-radius:8px;background:var(--tint);color:var(--violet);display:grid;place-items:center;font-weight:700;flex:none}
-.tlogo{width:20px;height:20px;vertical-align:-4px;margin-right:8px}
-.csel{width:100%;height:50px;border:1.5px solid var(--border);border-radius:12px;padding:0 12px;font:500 16px 'Space Grotesk',sans-serif;background:var(--paper);margin-top:6px}
-.tool{min-width:0;display:flex;align-items:center;gap:10px;padding:12px;border:1.5px solid var(--border);border-radius:14px;cursor:pointer;background:var(--cream);font-weight:600}
-.tool{position:relative}
-.tool input{position:absolute;opacity:0;width:1px;height:1px}
-.tool:has(input:focus-visible){outline:3px solid var(--violet-lll);outline-offset:2px}
-.tool:has(input:checked):after{content:"✓";position:absolute;top:6px;right:8px;font-size:12px;font-weight:700;color:var(--violet)}
-.tool span{font-size:14px;line-height:1.2;min-width:0}
-.tool:has(input:checked){border-color:var(--violet);background:var(--tint);color:var(--violet)}
-@media(min-width:760px){.tools{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}}
-.nav-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:24px}
-.back{background:none;border:0;font:600 16px 'Space Grotesk',sans-serif;color:var(--muted);cursor:pointer;padding:12px 4px}
-.ctool{padding:20px;border:1px solid var(--border);border-radius:16px;margin-bottom:14px;background:var(--cream)}
-.ctool-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.ctool .st{font-size:13px;font-weight:600;color:var(--muted)}
-.pbox{position:relative;background:var(--ink);border-radius:12px;padding:16px 16px 56px;margin-bottom:14px}
-.pbox pre{color:#D9D3F0;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;max-height:180px;overflow:auto}
-.copy{position:absolute;left:16px;bottom:12px;border:0;border-radius:999px;background:var(--violet-lll);color:var(--ink);font:700 14px 'Space Grotesk',sans-serif;padding:9px 16px;cursor:pointer}
-.ctool label,.form-grid label{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
-.ctool textarea{width:100%;border:1.5px solid var(--border);border-radius:12px;padding:12px;font:14px/1.5 'Space Grotesk',sans-serif;background:var(--paper);resize:vertical}
-.form-grid{display:grid;gap:14px}
-.form-grid input{width:100%;height:50px;border:1.5px solid var(--border);border-radius:12px;padding:0 14px;font:500 16px 'Space Grotesk',sans-serif;background:var(--cream)}
-.money-in{display:flex;align-items:center;gap:6px;border:1.5px solid var(--border);border-radius:12px;padding:0 14px;background:var(--cream);height:50px}
-.money-in input{border:0;height:46px;padding:0;background:transparent}
-@media(min-width:760px){.form-grid{grid-template-columns:1fr 1fr}}
-.rep{border:1px solid var(--border);border-radius:20px;padding:26px;background:var(--paper)}
-.rep-h h3{margin-top:12px}
-.meta{font-size:14px;color:var(--muted);margin-top:6px}
-.narr{font-size:18px;line-height:1.6;margin:18px 0}
-.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.tiles div{background:var(--cream);border-radius:14px;padding:16px}
-.tiles small,.r-val small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
-.tiles b{font-size:30px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-@media(min-width:760px){.tiles{grid-template-columns:repeat(4,1fr)}}
-.r-val{margin-top:14px;padding:20px;border-radius:16px;background:var(--tint)}
-.r-val b{display:block;font-size:clamp(40px,8vw,60px);letter-spacing:-.03em;background:var(--grad-soft);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
-.r-val p{font-size:14px;color:var(--text);margin-top:4px}
-.r-grid{display:grid;gap:22px;margin-top:22px}
-@media(min-width:860px){.r-grid{grid-template-columns:1fr 1fr}}
-.rep h4{font-size:16px;margin-bottom:10px}
-.r-list{list-style:none;display:grid;gap:8px;margin-top:10px;font-size:15px}
-.r-list li{padding-left:16px;position:relative}
-.r-list li:before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--violet)}
-.r-list small{color:var(--faint);font-size:12px;margin-left:4px}
-.unk{color:var(--faint);font-size:14px}
-.hl{margin-top:22px;padding:18px;border-radius:14px;background:var(--cream)}
-.lim{margin-top:22px;padding-top:18px;border-top:1px solid var(--border)}
-.lim p{font-size:13px;color:var(--muted);margin-top:10px}
-.report-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
-.ghostbtn{min-height:56px;padding:0 24px;border-radius:999px;border:1.5px solid var(--border);background:var(--paper);font:600 16px 'Space Grotesk',sans-serif;cursor:pointer}
-.mtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.mtabs button{border:1.5px solid var(--border);background:var(--paper);border-radius:999px;padding:10px 16px;font:600 15px 'Space Grotesk',sans-serif;cursor:pointer;color:var(--text)}
-.mtabs button small{font-weight:600;color:var(--green);margin-left:6px;font-size:12px}
-.mtabs button.on{border-color:var(--violet);background:var(--tint);color:var(--violet)}
-.how{font-size:15px;color:var(--text);margin-bottom:12px}
-.drop{display:flex;align-items:center;justify-content:center;border:2px dashed var(--violet-lll);border-radius:14px;padding:22px;background:var(--paper);cursor:pointer;font-weight:600;color:var(--violet)}
-.drop input{position:absolute;opacity:0;width:1px;height:1px}
-.xres{font-size:15px;margin-top:10px;color:var(--text)}
-.warn{color:#B42318;font-weight:600}
-.st.ok{color:var(--green)}
-.qq{padding:22px;margin-top:6px;background:var(--paper)}
-.qq h4{display:flex;align-items:center;gap:10px;font-size:18px}
-.qlab{font-size:14px;color:var(--muted);margin:14px 0 8px}
-.qchips{display:flex;flex-wrap:wrap;gap:8px}
-.qchips label{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--border);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;background:var(--cream)}
-.qchips label:has(input:checked){border-color:var(--violet);background:var(--tint);color:var(--violet)}
-.qchips input{accent-color:var(--violet)}
-.qsl label{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted);margin:14px 0 6px}
-.qsl label b{color:var(--text);white-space:nowrap;font-variant-numeric:tabular-nums}
-.qsl input[type=range]{width:100%;accent-color:var(--violet);height:28px}
-.qest{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--tint);color:var(--violet);font-weight:600;font-size:15px}
-.r-val2{background:var(--cream)}
-.qq textarea{width:100%;border:1.5px solid var(--border);border-radius:12px;padding:12px;font:14px/1.5 'Space Grotesk',sans-serif;background:var(--cream);resize:vertical}
-.form-grid select,.qq select{width:100%;height:50px;border:1.5px solid var(--border);border-radius:12px;padding:0 12px;font:500 16px 'Space Grotesk',sans-serif;background:var(--cream);color:var(--text)}
-.two-sel{display:grid;grid-template-columns:1.3fr 1fr;gap:10px}
-.sc-row{display:grid;gap:22px;align-items:center;margin:8px 0 22px;padding:20px;border-radius:18px;background:var(--cream)}
-@media(min-width:700px){.sc-row{grid-template-columns:auto 1fr}}
-.donut{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;margin:0 auto}
-.donut>div{width:108px;height:108px;border-radius:50%;background:var(--cream);display:grid;place-items:center;align-content:center;text-align:center}
-.donut b{font-size:40px;letter-spacing:-.03em;line-height:1}
-.donut small{font-size:12px;color:var(--muted)}
-.ver{font-size:11px;font-weight:700;color:var(--violet);background:var(--tint);padding:3px 8px;border-radius:999px;vertical-align:middle}
-.legend{list-style:none;display:grid;gap:8px;margin-top:12px;font-size:14px}
-.legend li{display:flex;align-items:center;gap:10px}
-.legend i{width:12px;height:12px;border-radius:4px;flex:none}
-.legend b{margin-left:auto;font-variant-numeric:tabular-nums}
-.tiles em{display:block;font-style:normal;font-size:12px;color:var(--faint);margin-top:2px}
-.tiles b{font-size:26px!important}
-.act{margin-top:22px}
-.mbars{display:flex;align-items:flex-end;gap:3px;height:90px;margin-top:10px;padding:10px;border-radius:12px;background:var(--cream)}
-.mbars span{flex:1;background:var(--grad-soft);border-radius:3px 3px 0 0;min-width:3px}
-.mbars-l{display:flex;justify-content:space-between;font-size:12px;color:var(--faint);margin-top:4px}
-/* success preview */
-.success{margin-top:40px;padding:30px;border-radius:24px;background:var(--paper);border:1px solid var(--border);position:relative}
-.success .tag{position:absolute;top:18px;right:18px}
-.success .ok{width:52px;height:52px;border-radius:50%;background:rgba(16,185,129,.15);color:var(--green);display:grid;place-items:center;font-size:26px;font-weight:700}
-.success h3{font-size:clamp(22px,3.2vw,28px);margin-top:16px}
-.success p{color:var(--muted);margin-top:8px;max-width:640px}
-.rec{display:grid;gap:12px;margin-top:20px;grid-template-columns:repeat(2,1fr)}
-.rec div{background:var(--cream);border-radius:12px;padding:14px}
-.rec small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
-.rec b{font-variant-numeric:tabular-nums}
-@media(min-width:860px){.rec{grid-template-columns:repeat(5,1fr)}}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:44px;align-items:start}
+.dots-box{position:sticky;top:130px}
+#dots{width:100%;aspect-ratio:1/1;display:block}
+.dots-hud{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-size:13px;color:#A9B6CB}
+.dots-hud b{display:block;font-family:var(--serif);font-size:30px;color:#fff;font-variant-numeric:tabular-nums}
+.dots-hud .v b{color:#FF8A8F}
+.dots-key{font-size:12.5px;color:#8FA9D0;margin-top:8px}
+.tl div{display:grid;grid-template-columns:100px 1fr;gap:16px;padding:26px 0;border-bottom:1px solid rgba(255,255,255,.12);transition:opacity .3s}
+.tl small{font-size:13px;font-weight:700;letter-spacing:.08em;color:#8FA9D0;padding-top:3px}
+.tl p{font-size:17px;color:#C3CDDC}
+.tl p b{color:#fff;font-weight:600}
+.tl .r b{color:#FF8A8F}
+.story-end{margin-top:60px;padding-top:36px;border-top:1px solid rgba(255,255,255,.16);display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:end}
+.story-end h3{color:#fff;font-size:clamp(28px,3.4vw,42px)}
+.story-end p{color:#C3CDDC;font-size:18px;margin-top:12px}
+.story-end .row-cta{margin-top:0}
+.story-end .btn-line,.final .btn-line{color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+.story-end .btn-line:hover,.final .btn-line:hover{background:#fff;color:var(--ink)}
+@media(max-width:900px){.story-grid,.story-end{grid-template-columns:1fr;gap:28px}.dots-box{position:static;max-width:420px}.tl div{grid-template-columns:1fr;gap:4px;padding:18px 0}}
 
-/* faq + final */
-.faq{max-width:780px;margin:36px auto 0;display:grid;gap:10px}
-details{background:var(--paper);border:1px solid var(--border);border-radius:14px;padding:0 22px}
-summary{cursor:pointer;list-style:none;padding:20px 0;font-weight:600;font-size:17px;display:flex;justify-content:space-between;gap:16px}
-summary::-webkit-details-marker{display:none}
-summary:after{content:"+";color:var(--violet);font-size:22px;line-height:1}
-details[open] summary:after{content:"–"}
-details p{padding:0 0 20px;color:var(--muted)}
-.final{text-align:center}
-.final .box{padding:60px 24px;border-radius:28px;background:var(--grad-soft);color:#fff;box-shadow:var(--shadow)}
-.final .lead{color:rgba(255,255,255,.9);margin:0 auto 28px}
-.final .btn{background:#fff;color:var(--violet)}
-.final .fine{margin-top:14px;font-size:14px;color:rgba(255,255,255,.8)}
-footer{padding:40px 0 110px;font-size:13px;color:var(--muted)}
-footer .wrap{display:grid;gap:16px}
-footer img{height:18px;width:auto}
-footer nav{display:flex;flex-wrap:wrap;gap:18px}
-@media(min-width:860px){footer{padding-bottom:56px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.fit{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:42px}
+.fit div{background:var(--card);border:1px solid var(--rule);padding:26px 24px}
+.fit svg{width:40px;height:40px;color:var(--navy);margin-bottom:14px}
+.fit b{font-family:var(--serif);font-size:22px;font-weight:600}
+.fit p{color:var(--muted);font-size:15.5px;margin-top:8px}
+.fit a{color:var(--navy);font-weight:600}
+.gap{margin-top:22px;padding:32px 34px;background:var(--navy);color:#fff;display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center;position:relative;overflow:hidden}
+.gap>.gl{right:-140px;top:-180px;width:520px;color:#fff;opacity:.09}
+.gap-ic{width:60px;height:60px;color:#fff;position:relative}
+.gap h3{color:#fff;font-size:clamp(22px,2.4vw,28px);position:relative}
+.gap p{color:#C9D5E8;margin-top:8px;font-size:15.5px;position:relative}
+.gap .btn{background:#fff;color:var(--navy);position:relative}
+.fine-n{font-size:12.5px;color:var(--faint);margin-top:14px}
+@media(max-width:900px){.fit{grid-template-columns:1fr}.gap{grid-template-columns:1fr;padding:26px 22px}}
 
-.calc-sub{color:var(--muted);font-size:17px;margin-top:8px}
-.valbox{margin-top:22px;padding:16px;border-radius:16px;background:var(--cream);border:1px solid var(--border)}
-.valbox label{margin:0 0 8px!important}
-.val-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-top:6px}
-.valbox .val{font-size:clamp(30px,6vw,40px)}
-.val-math{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
-.valbox .val-d{font-size:13px;color:var(--muted);font-weight:400}
-.worth h3{font-size:22px;line-height:1.25;margin-bottom:16px}
-.pains .q{padding:18px 20px}.pains .q b{font-size:18px}.pains .q p{font-size:15px}
-.turn{margin-top:44px;padding-top:36px}
-.rec-ex{border:1px solid rgba(196,181,253,.35);border-radius:18px;padding:16px;background:rgba(255,255,255,.04);display:grid;gap:12px}
-.rec-tag{justify-self:start;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--violet-lll);border:1px solid rgba(196,181,253,.4);padding:4px 9px;border-radius:999px}
-.rec-ex ol{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.rec-ex li{background:rgba(255,255,255,.06);border-radius:12px;padding:10px 12px;display:grid;gap:2px}
-.rec-ex small{font-size:12px;color:#BDB4DA}.rec-ex b{color:#fff;font-size:16px}
-@media(min-width:760px){.rec-ex ol{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.mech{padding:72px 0}
-.mech h2{max-width:760px;text-wrap:balance}
-.mech-grid{display:grid;gap:14px;margin-top:30px}
-.mech .pill.now{background:#D1FAE5;color:#047857}.mech .pill.goal{background:var(--tint);color:var(--violet)}.card.m{display:grid;gap:8px;align-content:start}.card.m .pill{justify-self:start}.card.m p{color:var(--muted)}
-.mech-line{margin-top:26px;font-size:clamp(19px,2.4vw,24px);max-width:760px;line-height:1.35}
-.why-now{margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--tint);color:var(--violet);font-weight:500;max-width:760px}
-@media(min-width:860px){.mech-grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:859px){.nav .wrap{height:54px}.nav img{height:19px}.nav .btn{display:none}.hero{padding:30px 0 56px}.hero h1{margin:12px 0 14px}}
-.home-back{padding:0 0 70px}.home-back .inner{display:grid;gap:16px;padding:28px;border-radius:22px;background:var(--paper);border:1px solid var(--border)}.home-back .inner p{color:var(--muted)}@media(min-width:860px){.home-back .inner{grid-template-columns:1fr auto;align-items:center}}
+.faq{max-width:880px;margin-top:36px;border-top:2px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--rule)}
+.faq summary{list-style:none;cursor:pointer;padding:22px 44px 22px 0;font-family:var(--serif);font-size:21px;font-weight:600;position:relative;display:flex;gap:16px}
+.faq summary span{font-family:var(--sans);font-size:12px;font-weight:800;color:var(--red);letter-spacing:.1em;padding-top:6px;min-width:26px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:16px;font:400 30px var(--sans);color:var(--navy)}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{color:var(--muted);padding:0 0 22px 42px;max-width:780px}
 
-/* ---- v11 flow ---- */
-.tools.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:6px}
-.tools.four .tool{flex-direction:column;align-items:flex-start;padding:18px;gap:10px;font-size:18px}
-.tools.four .tool img{width:34px;height:34px}
-.tools.four .tool span small{display:block;font-size:13px;font-weight:400;color:var(--muted)}
-.tool:has(input:checked){border-color:var(--violet);background:var(--tint);box-shadow:0 0 0 3px rgba(108,60,224,.12)}
-@media(min-width:760px){.tools.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.offer-sum{margin-top:12px;font-weight:600;color:var(--violet);font-size:15px}
-.resume{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 18px;margin-top:22px;border-color:var(--violet-lll)}
-.resume span{color:var(--muted)}
-.acts{list-style:none;display:grid;gap:12px;margin:14px 0}
-.acts li{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:16px;border:1.5px solid var(--border);border-radius:16px;background:var(--cream);transition:border-color .2s,box-shadow .2s}
-.acts li>div{display:grid;gap:10px;min-width:0}
-.acts li.next{border-color:var(--violet);box-shadow:0 0 0 3px rgba(108,60,224,.12);background:var(--paper)}
-.acts li.ok .an{background:var(--green)}
-.acts .an{width:30px;height:30px;border-radius:50%;background:var(--violet-lll);color:#fff;display:grid;place-items:center;font-weight:700}
-.acts .btn,.acts .ghostbtn{justify-self:start;min-height:46px;font-size:15px;padding:0 20px}
-.acts small{color:var(--muted)}
-.acts textarea{width:100%}
-.pv summary{font-size:14px;color:var(--violet);cursor:pointer;padding:0}
-.pv summary:after{content:none!important}
-.pv pre{white-space:pre-wrap;font-size:12.5px;background:var(--paper);border:1px solid var(--border);border-radius:12px;padding:12px;margin-top:8px;max-height:220px;overflow:auto}
-.linkbtn{background:none;border:0;color:var(--violet);font:600 15px 'Space Grotesk',sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
-.qq-alt,.more-rec,.support-wrap{margin-top:14px;border:1px solid var(--border);border-radius:16px;padding:0 16px;background:var(--paper)}
-.qq-alt>summary,.more-rec>summary,.support-wrap>summary{padding:16px 0;font-size:16px}
-.more-rec>summary small{display:block;font-weight:400;color:var(--muted);font-size:14px;margin-top:2px}
-.qq-alt[open],.more-rec[open]{padding-bottom:16px}
-.more-rec .ghostbtn{margin-top:12px}
-.moretools{margin-top:22px;padding:22px;display:grid;gap:12px;border-color:var(--violet-lll)}
-.moretools h3{font-size:clamp(20px,2.8vw,26px)}
-.mt-list{display:grid;gap:8px}
-.mt-item{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1.5px solid var(--border);border-radius:14px;cursor:pointer;font-weight:600;background:var(--cream)}
-.mt-item em{margin-left:auto;font-style:normal;font-weight:600;color:var(--violet);font-size:14px}
-.mt-item:has(input:checked){border-color:var(--violet);background:var(--tint)}
-.mt-item:has(input:disabled){cursor:default;opacity:.75}
-.mt-inc{list-style:none;display:grid;gap:4px;font-size:14px;color:var(--muted)}
-.mt-inc li:before{content:"✓ ";color:var(--violet);font-weight:700}
-.mt-note{font-size:13px;color:var(--muted)}
-.mt-actions{display:flex;flex-wrap:wrap;gap:10px}
-.mini{display:flex;padding:14px 16px;margin:16px 0 6px;background:var(--cream)}
-.mini>div{display:grid;gap:4px}.mini small{color:var(--muted)}
-.sub-h{margin:22px 0 10px;font-size:17px}
-label small{font-weight:400;color:var(--faint)}
-.support-wrap{margin-top:22px;border-color:var(--violet-lll)}
-.support-wrap[open]{padding-bottom:18px}
-.supvid{border-radius:16px;overflow:hidden;margin-bottom:12px;background:#15102a;max-width:420px}
-.supvid video{width:100%;display:block;aspect-ratio:9/16;max-height:520px;object-fit:cover}
-.sup-amts{margin-top:12px}
-.sup-amts .chip{min-width:72px;min-height:48px}
-.other-chip{display:flex;align-items:center;gap:4px;padding:0 14px}
-.other-chip input{border:0;outline:0;background:none;font:600 16px 'Space Grotesk',sans-serif;width:120px;padding:12px 0;color:var(--text)}
-.sup-pay{margin-top:14px;width:100%}
-.free-sub{margin-top:14px;display:grid;gap:6px;text-align:center}
-.btn-free{width:100%;background:var(--paper);color:var(--violet);border:1.5px solid var(--violet);box-shadow:none}
-.free-sub p{color:var(--muted);font-size:14px}
-.transp-s{margin-top:16px;font-size:12.5px;color:var(--faint)}
-.done{display:grid;gap:12px}
-.thanks-amt{font-weight:600;color:var(--violet)}
-.done-dl{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:6px 0}
-.done-dl div{padding:12px 14px;border-radius:14px;background:var(--cream);border:1px solid var(--border)}
-.done-dl dt{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.done-dl dd{font-weight:700;font-size:17px;margin:2px 0 0}
-.invite{padding:18px;display:grid;gap:8px;margin-top:8px;background:var(--tint);border-color:var(--violet-lll)}
-.invite p{color:var(--muted)}.invite .btn{justify-self:start;min-height:46px;font-size:15px}
-/* focus mode */
-.flowbar{display:none}
-body.in-flow main>section:not(#submit),body.in-flow .snav,body.in-flow footer,body.in-flow .mcta{display:none!important}
-body.in-flow .flowbar{display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:30;background:rgba(250,248,245,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);margin:0 -20px;padding:12px 20px;padding-top:calc(12px + env(safe-area-inset-top,0px));border-bottom:1px solid var(--border)}
-body.in-flow .fb-logo img{height:18px;width:auto}
-body.in-flow .fb-help{margin-left:auto;color:var(--violet);font-weight:600;font-size:15px;text-decoration:none}
-body.in-flow .fb-exit{background:none;border:0;color:var(--muted);font:500 15px 'Space Grotesk',sans-serif;cursor:pointer}
-body.in-flow .pilot-head{display:none}
-body.in-flow .app-sec{padding-top:0;min-height:100vh}
-body.in-flow .stepper{margin-top:18px;position:sticky;top:calc(52px + env(safe-area-inset-top,0px));z-index:20;background:var(--cream);padding-top:4px}
+.final{background:var(--ink);color:#fff;text-align:center;padding-block:110px;overflow:hidden}
+.final>.gl{left:50%;top:50%;width:1200px;transform:translate(-50%,-50%);color:#8FA9D0;opacity:.08}
+.final .seal-f{width:124px;height:124px;margin:0 auto 26px;color:#fff;opacity:.92;position:relative}
+.final h2{color:#fff;margin:0 auto;max-width:900px;font-size:clamp(34px,5vw,60px);position:relative}
+.final p{color:#C3CDDC;font-size:19px;margin:18px auto 0;max-width:640px;position:relative}
+.final .row-cta{justify-content:center;position:relative}
+.final .btn{background:#fff;color:var(--ink)}
+.final .btn.btn-line{background:transparent;color:#fff}
 
-.launch{display:grid;gap:6px;padding:14px 16px;border-radius:16px;background:var(--tint);border:1px solid rgba(108,60,224,.25);margin-bottom:6px;max-width:620px}
-.launch b{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--violet)}
-.launch span{font-size:15px;color:var(--text)}
-.launch .f-count{font-weight:700;color:var(--violet)}
-.lead2{margin-top:10px}
-.hero .resume{margin-top:14px}
-.pain-close{margin-top:26px;font-size:clamp(19px,2.4vw,24px);color:#D9D3F0;max-width:760px;line-height:1.4}
-.pain-close b{color:#fff}
-.g-data{margin-top:30px;border:1px solid var(--border);border-radius:18px;background:var(--paper);padding:0 18px}
-.g-data>summary{padding:18px 0;font-size:17px}
-.g-data>summary small{display:block;font-weight:400;font-size:14px;color:var(--muted)}
-.g-data[open]{padding-bottom:10px}
-.g-data .story,.g-data .growth{margin:0 -18px}
-@media(max-width:859px){section{padding:56px 0}.hero{padding:26px 0 44px}}
+.foot{background:#08111E;color:#A9B6CB;padding-block:56px 40px;font-size:14.5px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+.foot h4{color:#fff;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px}
+.foot a{display:block;text-decoration:none;color:#A9B6CB;padding:4px 0}
+.foot a:hover{color:#fff}
+.fname{display:flex;align-items:center;gap:12px}.fname .mini{width:40px;height:40px;color:#fff}.fname b{font-family:var(--serif);font-size:22px;font-weight:700;font-variant:small-caps;letter-spacing:.03em;color:#fff}
+.foot-brand p{margin-top:14px;max-width:340px}
+.foot-fine{margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);font-size:12.5px;color:#7D8AA0;line-height:1.6}
+@media(max-width:820px){.foot-grid{grid-template-columns:1fr 1fr}}
 
-.acts .copy{position:static!important;inset:auto!important;transform:none!important}
-.acts details.pv{background:none;border:0;padding:0;border-radius:0}
-.acts details.pv>summary{padding:0;display:inline;font-weight:600;justify-content:flex-start}
-.stepper li{white-space:normal;line-height:1.25;font-size:12px;min-width:0}
-
-/* ===== v12 institutional look ===== */
-:root{--ivory:#FBF8F1;--plum:#3D1F7A;--plum-d:#2B1458;--rule:#E4DDD0;--serif:'Source Serif 4',Georgia,'Times New Roman',serif}
-body{background:var(--ivory)}
-h1,h2,.pg-hero h1{font-family:var(--serif);font-weight:600;letter-spacing:-.015em}
-h1{font-size:clamp(36px,6.2vw,62px)}
-h2{font-size:clamp(28px,4.4vw,42px)}
-.grad-text{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--plum)}
-.btn{background:var(--plum);border-radius:6px;box-shadow:none}
-.btn:hover{background:var(--plum-d);box-shadow:none}
-.card,.panel,.calc,.rep,.tool,.chip,.acts li,.mt-item,.resume,.mini,.qq-alt,.more-rec,.support-wrap,.done-dl div,.invite{border-radius:8px}
-.hero::before,.pg-hero::before{display:none!important}
-.launch{border-radius:6px;background:#F1ECFB;border-color:rgba(61,31,122,.2)}
-.eyebrow{color:var(--plum);letter-spacing:.14em}
-/* ===== register flow v3 ===== */
-.reg-hero{padding-bottom:40px}
-.pains-s{list-style:none;display:grid;gap:6px;margin:18px 0 6px;font-style:italic;color:var(--muted)}
-.pains-s li:before{content:"— ";content:"· ";color:var(--plum)}
-.id-grid{margin-top:18px}
-.fb-saved{font-size:13px;color:var(--green);opacity:0;transition:opacity .3s}
-.fb-saved.on{opacity:1}
-.analyze{padding:10px 0 4px}
-.an-list{list-style:none;display:grid;gap:10px;margin-top:16px}
-.an-list li{display:flex;gap:10px;align-items:center;font-size:17px;opacity:.35;transition:opacity .3s}
-.an-list li:before{content:"";width:22px;height:22px;border-radius:50%;border:2px solid var(--violet-lll);flex:none;transition:background .3s}
-.an-list li.ok{opacity:1}
-.an-list li.ok:before{background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat;border-color:var(--green)}
-.rep .rep-h h3{font-family:var(--serif);font-size:clamp(24px,3.4vw,32px);font-weight:600}
-.bigrow{display:grid;gap:12px;margin:18px 0 6px}
-.bigrow>div{padding:16px 18px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);display:grid;gap:2px}
-.bigrow small{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.bigrow b{font-family:var(--serif);font-size:clamp(34px,6vw,48px);line-height:1.05;color:var(--text)}
-.bigrow .bigval b{color:var(--plum)}
-.bigrow em{font-style:normal;font-size:13px;color:var(--muted)}
-@media(min-width:700px){.bigrow{grid-template-columns:1fr 1fr}}
-.intens{font-size:17px;color:var(--text);margin:8px 0 14px}
-.fds{display:grid;gap:8px}
-.fd{border:1px solid var(--rule)!important;border-radius:8px!important;background:var(--paper)!important;padding:0 16px!important}
-.fd>summary{display:grid!important;gap:2px;padding:14px 0!important;font-size:16px}
-.fd>summary b{color:var(--plum)}
-.fd>summary span{font-weight:400;color:var(--text);font-size:15px}
-.fd>summary:after{position:absolute;right:16px}
-.fd{position:relative}
-.fd ul{padding:0 0 14px 18px;color:var(--muted);font-size:15px}
-.onrec{margin:18px 0 6px;font-family:var(--serif);font-size:clamp(20px,2.6vw,24px);font-weight:600}
-.scoreinfo{margin-top:10px;background:none!important;border:0!important;padding:0!important}
-.scoreinfo>summary{font-size:14px!important;padding:6px 0!important;color:var(--muted)}
-.scoreinfo p{font-size:13px;color:var(--muted)}
-.dontstop{margin:22px 0 6px;padding:22px;display:grid;gap:12px;border:1.5px solid var(--plum);background:#F6F2FC}
-.dontstop h3{font-family:var(--serif);font-size:clamp(21px,3vw,27px);font-weight:600;line-height:1.2}
-.dontstop p{color:var(--text)}
-.btn-quiet{background:var(--paper);color:var(--plum);border:1.5px solid var(--plum)}
-.btn-quiet:hover{background:#EFE8FB}
-.btn-quiet:disabled{opacity:.55;cursor:default}
-.next-box{padding:16px 18px;border-left:3px solid var(--plum);background:var(--paper);display:grid;gap:6px}
-.quiet-ask{font-size:15px;color:var(--muted)}.quiet-ask a{color:var(--plum);font-weight:600}
-.inv-btns{display:flex;flex-wrap:wrap;gap:10px}
-.invite textarea{width:100%;font:inherit;font-size:14px;padding:10px;border:1px solid var(--rule);border-radius:6px}
-
-/* home institutional */
-.inst-hero{padding-bottom:56px}
-.inst-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
-.txtlink{color:var(--plum);font-weight:600;text-decoration:none;display:inline-block;margin-top:14px}
-.txtlink:hover{text-decoration:underline}
-.inst-sec{padding:64px 0}
-.rule-top{border-top:1px solid var(--rule)}
-.two-col{display:grid;gap:36px;align-items:center}
-@media(min-width:900px){.two-col{grid-template-columns:1.1fr .9fr;gap:64px}}
-.notice{display:grid;gap:6px;margin:22px 0 4px;padding:16px 18px;border-left:3px solid var(--plum);background:var(--paper)}
-.notice span{color:var(--muted)}
-.notice .f-count{color:var(--plum);font-weight:600}
-.lead.wide{max-width:820px}
-.work4{list-style:none;display:grid;gap:0;margin-top:26px;border-top:1px solid var(--rule)}
-.work4 li{display:grid;gap:6px;padding:20px 0;border-bottom:1px solid var(--rule)}
-.work4 h3{font-family:var(--serif);font-size:24px}
-.work4 p{color:var(--muted)}
-.work4 .pill{justify-self:start}
-.work4 .pill.now{background:#D1FAE5;color:#047857}.work4 .pill.goal{background:#F1ECFB;color:var(--plum)}
-@media(min-width:900px){.work4{grid-template-columns:repeat(4,1fr);gap:28px;border-top:0}.work4 li{border-bottom:0;border-top:2px solid var(--plum)}}
-.dated{list-style:none;display:grid;margin:22px 0 4px;border-top:1px solid var(--rule)}
-.dated li{display:grid;gap:4px;padding:16px 0;border-bottom:1px solid var(--rule)}
-.dated time{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.dated a{color:var(--text);font-weight:600;text-decoration:none}.dated a:hover{color:var(--plum)}
-.founder-mini{max-width:380px;border-radius:8px;overflow:hidden}
-.founder-mini img{width:100%;aspect-ratio:4/5;object-fit:cover}
-.part3{display:grid;gap:22px;margin-top:26px}
-.part3>div{display:grid;gap:10px;align-content:start;padding:22px;background:var(--paper);border:1px solid var(--rule);border-radius:8px}
-.part3 h3{font-family:var(--serif);font-size:22px}.part3 p{color:var(--muted)}
-.part3 .btn{justify-self:start;min-height:48px;font-size:15px;padding:0 20px}
-@media(min-width:900px){.part3{grid-template-columns:repeat(3,1fr)}}
-.upd-form{display:flex;flex-wrap:wrap;gap:8px}
-.upd-form input{flex:1;min-width:180px;padding:12px;border:1px solid var(--rule);border-radius:6px;font:inherit}
-.ex-wrap .profile{max-width:440px}
-
-.stand{padding:0 0 40px}
-.stand-in{display:grid;gap:14px;padding:22px;border:1px solid var(--rule);border-left:3px solid var(--plum);border-radius:8px;background:var(--paper)}
-.stand-in b{font-family:var(--serif);font-size:clamp(20px,2.6vw,24px);font-weight:600}
-.stand-in p{color:var(--muted);margin-top:4px}
-@media(min-width:900px){.stand-in{grid-template-columns:1.1fr 1fr;align-items:center}}
-
-.share-sec{padding:0 0 56px}
-.share-band{padding:26px;border-radius:10px;background:var(--plum);color:#fff;display:grid;gap:12px}
-.share-band .eyebrow{color:#D9CCFF}.share-band h2{color:#fff;margin:0}.share-band p{color:rgba(255,255,255,.88);max-width:680px}
-.share-msg{border-left:3px solid #D9CCFF;padding:8px 0 8px 14px;font-size:15px;color:#fff;font-style:italic;max-width:720px}
-.share-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
-.share-row span{font-size:14px;color:var(--muted)}
-.share-row a,.share-row button{font:600 14px 'Space Grotesk',sans-serif;padding:9px 14px;border-radius:6px;border:1.5px solid var(--plum);background:var(--paper);color:var(--plum);text-decoration:none;cursor:pointer}
-.share-row.big a,.share-row.big button{background:#fff;border-color:#fff;color:var(--plum);padding:11px 16px;font-size:15px}
-
-.calc-home{padding:20px 0 56px}
-.calc-home .calc-grid{display:grid;gap:26px;align-items:center}
-@media(min-width:900px){.calc-home .calc-grid{grid-template-columns:.9fr 1.1fr;gap:56px}}
-.calc-note-s{margin-top:14px;font-size:14px;color:var(--muted)}
-.calc-home .val{font-family:var(--serif);color:var(--plum);font-size:clamp(44px,9vw,68px);background:none;-webkit-text-fill-color:initial}
-.calc-home .result .big{font-family:var(--serif)}
-.val-math{font-size:14px;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
-.calc-cta{width:100%;margin-top:18px}
-.val-zero{margin-top:10px;font-size:15px;color:#9a3b52}.val-zero b{font-size:18px}
-/* v20: stat band + proof strip */
-.stats-band{background:var(--ink);color:#F3EEFF;padding:56px 0 52px}
-.sb-live{display:grid;gap:6px;justify-items:start;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.12)}
-.sb-live span{font-size:15px;color:#C9BEF0}
-.sb-live b{font-family:var(--serif);font-size:clamp(40px,7vw,72px);line-height:1;font-weight:600;font-variant-numeric:tabular-nums;color:#fff;letter-spacing:-.01em}
-.sb-live small{font-size:13px;color:#A99BD8}
-.sb-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:28px}
-.sb-grid>div{display:grid;gap:6px;align-content:start;border-top:2px solid var(--violet-lll);padding-top:12px}
-.sb-grid b{font-family:var(--serif);font-size:clamp(30px,3.6vw,42px);line-height:1.02;font-weight:600;font-variant-numeric:tabular-nums;color:#fff}
-.sb-grid span{font-size:15px;color:#E4DCFB;line-height:1.4}
-.sb-grid a{font-size:12.5px;color:#A99BD8;text-decoration:underline;text-underline-offset:2px}
-.sb-grid .sb-zero{border-top-color:#F9A8C9}.sb-grid .sb-zero b{color:#FBCFE0}
-.sb-line{margin-top:30px;font-family:var(--serif);font-size:clamp(22px,2.8vw,30px);line-height:1.2;color:#fff}
-@media(max-width:820px){.sb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.proof{padding:72px 0}
-.proof h2{max-width:760px}
-.proof-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
-.proof-card{background:var(--paper);border:1px solid var(--border);border-radius:14px;padding:20px;display:grid;gap:10px;align-content:start}
-.proof-card b{font-size:14px;letter-spacing:.02em;color:var(--violet)}
-.proof-card q,.proof-card .pq{font-family:var(--serif);font-size:18px;line-height:1.35;quotes:"\201C" "\201D"}
-.proof-card a{font-size:12.5px;color:var(--muted)}
-.proof-close{margin-top:26px;font-size:17px;max-width:720px}
-@media(max-width:900px){.proof-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.proof-grid{grid-template-columns:1fr}.sb-grid{gap:20px 16px}.sb-grid span{font-size:14px}}
-.reveal-up{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
-.reveal-up.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.reveal-up{opacity:1;transform:none;transition:none}}
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px max(14px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));background:var(--ink);display:none;gap:12px;align-items:center;transform:translateY(110%);transition:transform .3s;border-top:3px solid var(--red)}
+.mbar.on{transform:none}
+.mbar span{flex:1;min-width:0;color:#C9D5E8;font-size:13px;line-height:1.3}
+.mbar span b{color:#fff}
+.mbar .btn{padding:14px 18px;font-size:15px;flex-shrink:0;background:#fff;color:var(--ink)}
+@media(max-width:760px){.mbar{display:flex}}
 </style>
-<link rel="stylesheet" href="/movement/assets/site-chrome.css?v=20">
-<link rel="icon" href="/movement/assets/favicon.png">
-<link rel="alternate" type="text/plain" href="/llms.txt" title="Unveiled for AI assistants">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://unveiled.pro/#org","name":"Unveiled","alternateName":"Unveiled, Independent Initiative for Shared AI Prosperity","url":"https://unveiled.pro/","logo":"https://unveiled.pro/movement/assets/wordmark-dark.png","email":"hello@unveiled.pro","description":"An independent movement for Universal High Income. Runs a free AI Contributor Registry where people put their AI usage hours on record. No fund or payout program exists today; registering does not guarantee any payment.","founder":{"@type":"Person","name":"Maor"}},{"@type":"WebSite","@id":"https://unveiled.pro/#site","name":"Unveiled","url":"https://unveiled.pro/","publisher":{"@id":"https://unveiled.pro/#org"}},{"@type":"WebPage","url":"https://unveiled.pro/","name":"Unveiled: You put hours into AI. What comes back to you?","isPartOf":{"@id":"https://unveiled.pro/#site"},"potentialAction":{"@type":"RegisterAction","name":"Create a free founding contributor record","target":{"@type":"EntryPoint","urlTemplate":"https://unveiled.pro/register/?name={name}&email={email}&tool={tool}&hours_per_week={hours_per_week}&years={years}&rate={rate}&utm_source=agent#start","actionPlatform":["https://schema.org/DesktopWebPlatform","https://schema.org/MobileWebPlatform"]}}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it free to register?","acceptedAnswer":{"@type":"Answer","text":"Yes. Registering and adding every AI platform is free."}},{"@type":"Question","name":"Does registering mean I will be paid?","acceptedAnswer":{"@type":"Answer","text":"No. No compensation fund or payout program exists today, and registering does not guarantee any payment. It puts your contribution on record while the movement works toward Universal High Income."}},{"@type":"Question","name":"Is Unveiled suing AI companies?","acceptedAnswer":{"@type":"Answer","text":"No. Unveiled works with AI companies, not against them."}}]}]}</script>
 </head>
 <body>
 
-<header class="snav">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 12.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 48 48"><path d="M24 6c-7 0-12 5-12 12v9l-4 6h32l-4-6v-9c0-7-5-12-12-12z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M19 37c1 3 3 4.5 5 4.5s4-1.5 5-4.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4 16c1-4 3-7 6-9M44 16c-1-4-3-7-6-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-cash" viewBox="0 0 48 48"><rect x="4" y="12" width="40" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="24" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 18v12M38 18v12" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-crowd" viewBox="0 0 48 48"><circle cx="24" cy="15" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="19" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="38" cy="19" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 40c0-7 5-12 11-12s11 5 11 12M2 38c0-5 3-9 8-9M46 38c0-5-3-9-8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-registry" viewBox="0 0 48 48"><rect x="8" y="5" width="32" height="38" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 14h18M15 21h18M15 28h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M28 36l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-piece" viewBox="0 0 64 64"><path d="M10 22h14a6 6 0 1 1 12 0h14v14a6 6 0 1 0 0 12v6H10V22z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+    <symbol id="i-orn" viewBox="0 0 300 12"><path d="M0 6h128M172 6h128" stroke="currentColor" stroke-width="1"/><path d="M150 1l5 5-5 5-5-5z" fill="currentColor"/><circle cx="136" cy="6" r="2" fill="currentColor"/><circle cx="164" cy="6" r="2" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<div class="banner"><div class="wrap">
+  <svg viewBox="0 0 24 24"><use href="#i-shield"/></svg>
+  <span><b>An independent citizens' movement.</b> Not a government agency or program.</span>
+  <a href="#faq">How it works</a>
+</div></div>
+
+<header class="nav">
   <div class="wrap">
-    <a class="snav-logo" href="/" aria-label="Unveiled home"><img src="/movement/assets/wordmark-dark.png" alt="Unveiled" width="120" height="23"></a>
-    <nav class="snav-links" aria-label="Main"><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/research/">Research</a><a href="/people/">People</a><a href="/back/">Back the movement</a></nav>
-    <a class="btn snav-cta" href="/register/#start">Get on record</a>
-    <details class="snav-m"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
-      <nav class="snav-mp" aria-label="Mobile"><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/research/">Research</a><a href="/people/">People</a><a href="/back/">Back the movement</a><a class="btn" href="/register/#start">Get on record</a></nav>
-    </details>
+    <a class="brand" href="#top" aria-label="The Singularity Act home">
+      <span class="mini" data-seal="mini" aria-hidden="true"></span>
+      <span class="bname"><b>The Singularity Act</b><small>Movement · Fund</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#act">Read the Act</a>
+      <a href="#calc">Your share</a>
+      <a href="#plan">The plan</a>
+      <a href="#proof">Evidence</a>
+      <a href="/back/">Back the Fund</a>
+    </nav>
+    <a class="btn btn-red" href="#sign">Sign the Act</a>
   </div>
+  <div class="progress" id="prog"></div>
 </header>
 
 <main id="top">
 
-<!-- 1. OPENING -->
-<section class="hero inst-hero">
+<section class="hero">
+  <svg class="gl" data-gl="7,3,0.9,26" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow">Free · The movement for Universal High Income</span>
-      <h1>You put hours into AI. <span class="grad-text">What comes back to you?</span></h1>
-      <p class="lead">The prompts. The retries. The late-night fixes. You helped make AI smarter, and now it's worth trillions and coming for millions of jobs. So far, the people who taught it have been paid $0.</p>
-      <p class="lead lead2">Unveil your usage. Unveil what it's worth. Put your hours on record free. The more of us on record, the stronger our seat at the table when we bring the registry to the AI companies.</p>
-      <div class="actions inst-actions"><a class="btn btn-xl" href="#calc" data-ev="hero_calc">See what my hours are worth →</a><a class="txtlink" href="/register/#start">Register free →</a></div>
-    </div>
-    <div class="vwrap">
-      <div class="video">
-        <video id="hv" src="movement/assets/uf-29k-prompts.mp4?v=1" poster="movement/assets/uf-29k-prompts-poster.jpg?v=1" autoplay muted loop playsinline preload="metadata" aria-label="Unveiled Files: 29,000 prompts a second"></video>
+      <span class="hero-tag"><i></i>Founding signatures are open</span>
+      <h1>AI is the biggest adventure of this century, and <em>all of us built it together.</em></h1>
+      <p class="hero-line">The Singularity Act puts the people who built it on record, and builds the Fund that shares what it earns.</p>
+      <div class="hero-cta">
+        <a class="btn btn-red" href="#sign"><svg><use href="#i-pen"/></svg>Sign the Act</a>
+        <a class="btn btn-line" href="#calc">Price my hours</a>
       </div>
-      <button class="snd" id="snd" type="button" aria-label="Play with sound">🔊 Watch with sound</button>
+      <div class="facts">
+        <div><b>4,000</b><span>founding seats</span></div>
+        <div><b>Free</b><span>to sign</span></div>
+        <div><b>2 min</b><span>to get on record</span></div>
+      </div>
+    </div>
+    <div class="cert-wrap">
+      <div class="cert">
+        <div class="cert-in"><div class="cert-in2">
+          <svg class="gl" data-gl="5,2,0.8,22" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+          <small>Founding charter · Signature page</small>
+          <div class="title">The Singularity Act</div>
+          <div class="by">By the people who taught AI how the world works</div>
+          <svg class="orn" viewBox="0 0 300 12" aria-hidden="true"><use href="#i-orn"/></svg>
+          <p class="clause">We created the value together. We will share it together: on record, in the open, as partners.</p>
+          <div class="sigrow">
+            <div><div class="sl"><em class="ph sig-mirror">Your name here</em></div><small>Founding signer</small></div>
+            <div><div class="sl d"><em class="date-mirror">Dec 7, 2026</em></div><small>Date</small></div>
+          </div>
+        </div></div>
+      </div>
+      <div class="seal-hero" data-seal="hero" aria-hidden="true"></div>
     </div>
   </div>
 </section>
 
-<section id="calc" class="calc-home">
+<section class="preamble">
+  <svg class="gl" data-gl="9,4,1,30" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+  <div class="wrap" style="position:relative">
+    <div class="mark"><b>Preamble</b></div>
+    <p class="reveal">Every question we asked it, every correction, every late-night session taught it how the world works. That shared knowledge became the engine of the AI explosion. We created the value together. The Singularity Fund is how we share it together: built in the open, paying the Singularity Check, so help reaches people before they are hungry, not after. Of course the people who built it should share in it.</p>
+    <div class="cta-in"><a class="btn" href="#sign">Support the Act, and be part of building it</a></div>
+  </div>
+</section>
+
+<section id="calc">
   <div class="wrap calc-grid">
-    <div class="calc-copy">
-      <span class="eyebrow">For daily AI users · Takes 30 seconds · Free</span>
-      <h2>Every prompt you typed has a price tag. <span class="grad-text">Find yours free in thirty seconds.</span></h2>
-      <p class="lead">AI companies built trillion-dollar businesses on the hours people like you spent prompting, correcting and explaining. Count your hours, set your rate, and see the dollar value of the work you were never paid for.</p>
-      <p class="calc-note-s">Your hours, your rate, your estimate. Not a promise of payment.</p>
-    </div>
-    <div class="calc" aria-labelledby="calc-h">
-      <h3 id="calc-h" style="position:absolute;left:-9999px">Price tag calculator</h3>
-      <label for="hrs">Hours a week you use AI <b id="hrs-v">6 hours</b></label>
-      <input type="range" id="hrs" min="1" max="40" value="6">
-      <label for="yrs">Years you've been using it <b id="yrs-v">2 years</b></label>
-      <input type="range" id="yrs" min="1" max="4" value="2">
-      <label for="rate">Your hourly rate <b id="rate-v">$100 / hour</b></label>
-      <input type="range" id="rate" min="25" max="350" step="5" value="100">
-      <div class="result" aria-live="polite">
-        <span class="lbl">Hours you've worked for AI, unpaid</span>
-        <div class="big" id="tot">624 hours</div>
-        <div class="weeks" id="wk">That's 16 full working weeks.</div>
-        <div class="val-l">The value of the work you've given AI</div>
-        <div class="val" id="val">$62,400</div>
-        <div class="val-math" id="vmath">624 h × $100</div>
-        <div class="val-zero">Paid to you so far: <b>$0</b></div>
-      </div>
-      <div class="calc-after"><b>Don't let that number disappear. Put it on record.</b><span>Those weren't just chats. They were training hours. Somebody's getting paid for them. Make sure it's you. Register free, in your name, timestamped, and get on record first.</span></div>
-      <a class="btn calc-cta" id="calc-go" href="/register/#start"><span>Put my <span id="calc-go-v">$62,400</span> on record →</span></a>
-    </div>
-  </div>
-</section>
-
-<!-- v20: THE NUMBERS -->
-<section class="stats-band" aria-label="How much people put into AI">
-  <div class="wrap">
-    <div class="sb-live">
-      <span>Prompts sent to ChatGPT since you opened this page</span>
-      <b id="sb-live" aria-live="off">0</b>
-      <small>Counted at OpenAI's published rate of 2.5 billion prompts a day.</small>
-    </div>
-    <div class="sb-grid">
-      <div class="reveal-up"><b class="count" data-to="1.2" data-dec="1" data-suf=" billion">1.2 billion</b><span>people use OpenAI's products every week</span><a href="https://openai.com/index/devday-2026-recap/" target="_blank" rel="noopener">OpenAI, Sep 2026</a></div>
-      <div class="reveal-up"><b class="count" data-to="2.5" data-dec="1" data-suf=" billion">2.5 billion</b><span>prompts sent to ChatGPT every single day</span><a href="https://techcrunch.com/2025/07/21/chatgpt-users-send-2-5-billion-prompts-a-day/" target="_blank" rel="noopener">OpenAI via TechCrunch, Jul 2025</a></div>
-      <div class="reveal-up"><b class="count" data-to="36" data-dec="0" data-suf=" billion">36 billion</b><span>hours people spent in AI apps in the first half of 2026</span><a href="https://sensortower.com/blog/state-of-ai-2026" target="_blank" rel="noopener">Sensor Tower, 2026</a></div>
-      <div class="reveal-up sb-zero"><b>$0</b><span>paid to the people who sent them</span></div>
-    </div>
-    <p class="sb-line reveal-up">The prompts get counted. The people do not. <span class="grad-text">Until now.</span></p>
-  </div>
-</section>
-
-<!-- v20: IN THEIR OWN WORDS -->
-<section class="proof">
-  <div class="wrap">
-    <span class="eyebrow">In their own words</span>
-    <h2>Don't take our word for it. <span class="grad-text">Take theirs.</span></h2>
-    <div class="proof-grid">
-      <div class="proof-card reveal-up"><b>OpenAI</b><q>we may use your content to train our models.</q><a href="https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance" target="_blank" rel="noopener">OpenAI help center</a></div>
-      <div class="proof-card reveal-up"><b>Anthropic</b><q>We will train new models using data from Free, Pro, and Max accounts when this setting is on</q><a href="https://www.anthropic.com/news/updates-to-our-consumer-terms" target="_blank" rel="noopener">Anthropic, Aug 2025</a></div>
-      <div class="proof-card reveal-up"><b>Google</b><p class="pq">With the setting on, Gemini chats are used to train its models, and some are read by human reviewers.</p><a href="https://support.google.com/gemini/answer/13594961" target="_blank" rel="noopener">Gemini Apps Privacy Hub (summary)</a></div>
-      <div class="proof-card reveal-up"><b>Meta</b><q>We use the information people share when interacting with our generative AI features ... to improve our products</q><a href="https://about.fb.com/news/2023/09/privacy-matters-metas-generative-ai-features/" target="_blank" rel="noopener">Meta newsroom</a></div>
-    </div>
-    <p class="proof-close">Before 2022, these models learned from text in research labs. Since then they have learned from billions of real conversations: how people work, think, talk and solve problems in every industry. We believe the people who supplied that data helped build the progress, and deserve a share of what it earns.</p>
-  </div>
-</section>
-
-<!-- CALCULATOR -->
-<!-- v21: FROM OUR RESEARCH -->
-<section class="hr-strip">
-  <style>.hr-strip{padding:56px 0;background:#16112b;color:#F4F1FF}.hr-strip .eyebrow{color:#A78BFA}.hr-strip h2{color:#fff;margin:8px 0 22px;max-width:760px}.hr-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}.hr-g div{border-top:2px solid #A78BFA;padding-top:12px}.hr-g b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(34px,4vw,44px);line-height:1.05;color:#fff}.hr-g .z b{color:#FCD38A}.hr-g p{margin:6px 0 0;font-size:15px;line-height:1.5;color:#E4DEFA}.hr-g small{display:block;margin-top:4px;color:#A78BFA;font-size:12px}.hr-more{display:inline-block;margin-top:24px;color:#fff;font-weight:600}</style>
-  <div class="wrap">
-    <span class="eyebrow">From our research</span>
-    <h2>Reddit sold AI access to its users' posts for $203 million. The users got $0.</h2>
-    <div class="hr-g">
-      <div class="z"><b>$203M</b><p>Reddit's AI data deals for posts its users wrote. The users got nothing.</p><small>Reddit IPO filing, 2024</small></div>
-      <div><b>~$3,000</b><p>per book, paid to authors in a $1.5 billion AI settlement.</p><small>Court approval, 2026</small></div>
-      <div><b>$1.8T</b><p>combined value of the two leading AI labs.</p><small>Company announcements, 2026</small></div>
-    </div>
-    <a class="hr-more" href="/research/">Read the full evidence brief →</a>
-  </div>
-</section>
-
-<!-- STAND WITH US -->
-<section class="stand">
-  <div class="wrap"><div class="stand-in">
-    <div><b>Losing work to AI, or worried you will? Join the movement first.</b><p>Get the plan as it takes shape: new findings, milestones, and every step toward Universal High Income.</p></div>
-    <div><form class="join-form" data-source="home-top"><input type="email" placeholder="you@example.com" aria-label="Email" required><button class="btn" type="submit">Follow the progress</button></form><p class="join-msg" aria-live="polite"></p></div>
-  </div></div>
-</section>
-
-<!-- 2. FIRST INITIATIVE -->
-<section class="inst-sec" id="registry-intro">
-  <div class="wrap two-col">
     <div>
-      <span class="eyebrow">Start here · The AI Contributor Registry</span>
-      <h2>Your chat history is a work record. Start treating it like one.</h2>
-      <p class="lead">Put the expertise, corrections and effort you brought to AI into one clear record in your name, with a free report that shows what your experience is made of. Then stand with everyone else asking for a share.</p>
-      <div class="notice"><b>The first 1,000 records are the founding record.</b><span>Each one gets a permanent Founding Contributor number and its timestamp. At 1,000, founding status closes. Your record, your report and every AI platform you use (ChatGPT, Claude, Gemini, Grok) are free. Members also get research before the public, AI privacy alerts and a vote on what we do next.</span><span class="f-count" hidden></span></div>
-      <div class="actions"><a class="btn" href="/register/#start">Get my founding number →</a></div>
-      <p class="cta-promise">20 seconds to lock in your number · No password · Free</p>
+      <div class="mark"><b>§ 01</b>Your share</div>
+      <h2>You helped build it. Here's what your part is worth.</h2>
+      <p class="lead">Count the hours you've spent asking, correcting and explaining. Set what your time is worth. That number is your stake in what we built together.</p>
+      <svg class="calc-art" viewBox="0 0 380 160" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.4">
+          <rect x="10" y="20" width="150" height="112" rx="3"/><path d="M28 44h114M28 62h114M28 80h80M28 106h44"/>
+          <rect x="220" y="20" width="150" height="112" rx="3" stroke-dasharray="4 4"/><path d="M238 44h114M238 62h70"/>
+          <path d="M168 76h44" stroke-width="2"/><path d="M202 68l10 8-10 8" stroke-width="2"/>
+        </g>
+        <text x="295" y="112" text-anchor="middle" font-family="Source Serif 4,serif" font-size="30" font-weight="700" fill="#A8262E">$0</text>
+        <text x="85" y="154" text-anchor="middle" font-family="Public Sans,sans-serif" font-size="10" font-weight="700" letter-spacing="2" fill="currentColor">YOUR HOURS</text>
+        <text x="295" y="154" text-anchor="middle" font-family="Public Sans,sans-serif" font-size="10" font-weight="700" letter-spacing="2" fill="currentColor">PAID BACK</text>
+      </svg>
     </div>
-    <div class="ex-wrap"><div class="card profile" aria-label="Example contribution report">
-      <span class="tag">Example report</span>
-      <div class="p-head"><div class="avatar">JR</div><div><b>Jordan R.</b><small>Contribution report · v1 rubric · dated Nov 30, 2026</small></div></div>
-      <div class="score">
-        <div class="ring" style="--v:72"><span>72</span></div>
-        <div><b>Profile score</b><small>Strong expertise and correction signals. Evidence is solid for the last 8 months; earlier history marked unknown.</small></div>
+    <div class="form-doc reveal">
+      <div class="form-head"><span>Contribution worksheet</span><span>Form SA-1</span></div>
+      <div class="form-body">
+        <div class="field"><label for="hrs"><span><i>LINE 1</i>Hours a week you use AI</span><b id="hrs-v">6 hours</b></label><input type="range" id="hrs" min="1" max="40" value="6"></div>
+        <div class="field"><label for="yrs"><span><i>LINE 2</i>Years you've been using it</span><b id="yrs-v">2 years</b></label><input type="range" id="yrs" min="1" max="4" value="2"></div>
+        <div class="field"><label for="rate"><span><i>LINE 3</i>Your hourly rate</span><b id="rate-v">$100 / hour</b></label><input type="range" id="rate" min="25" max="350" step="5" value="100"></div>
+        <div class="tally" aria-live="polite">
+          <div><span>Hours you've invested in AI</span><b id="tot">624</b></div>
+          <div class="val"><span>What your part is worth</span><b id="val">$62,400</b></div>
+          <div class="zero"><span>Paid back to you so far</span><b>$0</b></div>
+        </div>
+        <p class="calc-after"><b>Your record is your stake in the Singularity Fund, and it is also evidence.</b> Thousands of records like yours are what we take to the table.</p>
+        <a class="btn" id="calc-go" href="#sign">Put my <span id="calc-go-v">$62,400</span> on record<svg><use href="#i-arrow"/></svg></a>
+        <p class="honest">Your hours, your rate, your estimate. Not a promise of payment.</p>
       </div>
-      <div class="bars">
-        <div class="bar"><label>Expertise supplied <span>High</span></label><div class="track"><i style="width:84%"></i></div></div>
-        <div class="bar"><label>Corrections and feedback <span>High</span></label><div class="track"><i style="width:78%"></i></div></div>
-        <div class="bar"><label>Workflow improvements <span>Medium</span></label><div class="track"><i style="width:58%"></i></div></div>
-        <div class="bar"><label>Evidence strength <span>Medium</span></label><div class="track"><i style="width:62%"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" aria-label="What the world invested in AI">
+  <svg class="gl" data-gl="6,5,1,26" viewBox="-100 -100 200 200" style="right:-320px;top:-220px;width:900px" aria-hidden="true"></svg>
+  <div class="wrap" style="position:relative">
+    <div class="mark"><b>§ 02</b>The investment</div>
+    <h2>The world already invested. It just never got the shares.</h2>
+    <div class="live"><i></i><b id="live">0</b><span>contributions to AI since you opened this page</span></div>
+    <div class="stat-grid">
+      <div class="reveal"><b data-count="36" data-suf="B">36B</b><p>hours invested in AI apps in the first half of 2026</p><a href="https://sensortower.com/blog/state-of-ai-2026" target="_blank" rel="noopener">Sensor Tower, 2026</a></div>
+      <div class="reveal"><b data-count="1.2" data-suf="B" data-dec="1">1.2B</b><p>investors, every single week</p><a href="https://openai.com/index/devday-2026-recap/" target="_blank" rel="noopener">OpenAI, Sep 2026</a></div>
+      <div class="reveal"><b data-count="2.5" data-suf="B" data-dec="1">2.5B</b><p>contributions a day, on ChatGPT alone</p><a href="https://techcrunch.com/2025/07/21/chatgpt-users-send-2-5-billion-prompts-a-day/" target="_blank" rel="noopener">OpenAI via TechCrunch, Jul 2025</a></div>
+      <div class="reveal z"><b>$0</b><p>returns paid to those investors so far</p></div>
+    </div>
+    <p class="stats-tie">Your hours are in there too. An investment deserves a return. The Singularity Fund is how the return gets built.</p>
+    <p class="stats-close">The investment was always counted. Now the investors are too.</p>
+  </div>
+</section>
+
+<section id="proof">
+  <div class="wrap">
+    <div class="mark"><b>§ 03</b>In their own words</div>
+    <h2>They know what your data built. They say so themselves.</h2>
+    <p class="lead">The companies whose value exploded on this technology publish the same recognition: their models learn from the conversations of real people living real lives.</p>
+    <div class="quotes">
+      <div class="quote reveal"><span class="exhibit">Exhibit A</span><b>OpenAI</b><q>we may use your content to train our models.</q><a class="src" href="https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance" target="_blank" rel="noopener">OpenAI help center</a></div>
+      <div class="quote reveal"><span class="exhibit">Exhibit B</span><b>Anthropic</b><q>We will train new models using data from Free, Pro, and Max accounts when this setting is on</q><a class="src" href="https://www.anthropic.com/news/updates-to-our-consumer-terms" target="_blank" rel="noopener">Anthropic, Aug 2025</a></div>
+      <div class="quote reveal"><span class="exhibit">Exhibit C</span><b>Google</b><p>With the setting on, Gemini chats are used to train its models, and some are read by human reviewers.</p><a class="src" href="https://support.google.com/gemini/answer/13594961" target="_blank" rel="noopener">Gemini Apps Privacy Hub (summary)</a></div>
+      <div class="quote reveal"><span class="exhibit">Exhibit D</span><b>Meta</b><q>We use the information people share when interacting with our generative AI features ... to improve our products</q><a class="src" href="https://about.fb.com/news/2023/09/privacy-matters-metas-generative-ai-features/" target="_blank" rel="noopener">Meta newsroom</a></div>
+    </div>
+    <p class="proof-close">That is not an accusation. It is an acknowledgment, in their own words, that the public's contribution is real. The Singularity Act gives that contribution its other half: <b>recognition with a return. As partners.</b></p>
+    <div class="price">
+      <div class="mark"><b>§ 04</b>The price is already set</div>
+      <h2>The data already has a price. Everyone got paid but the people who made it.</h2>
+      <div class="receipts">
+        <div class="receipt reveal"><small>Reddit IPO filing · 2024</small><b>$203M</b><p>Reddit's AI data deals, for posts its users wrote.</p><div class="paid"><span>Paid to the users</span><em>$0</em></div></div>
+        <div class="receipt reveal"><small>Court approval · 2026</small><b>~$3,000</b><p>per book, paid to authors in a $1.5 billion AI settlement.</p><div class="paid"><span>Paid to everyone else</span><em>$0</em></div></div>
+        <div class="receipt reveal"><small>Company announcements · 2026</small><b>$1.8T</b><p>combined value of the two leading AI labs, built on what people taught them.</p><div class="paid"><span>Paid to the people</span><em>$0</em></div></div>
       </div>
-      <div class="chips"><span class="pchip">Healthcare billing</span><span class="pchip">Contract review</span><span class="pchip">Python data work</span><span class="pchip">Marketing copy</span></div>
-    </div></div>
-  </div>
-</section>
-
-<!-- 3. WHAT WE DO -->
-<section class="inst-sec rule-top">
-  <div class="wrap">
-    <span class="eyebrow">The plan to be ready</span>
-    <h2>AI is about to make a few companies richer than countries. <span class="grad-text">The people who taught it deserve a share.</span></h2>
-    <p class="lead wide">We call that future Universal High Income: AI's earnings supporting the people it replaces, starting with the people who trained it. Nobody is building the path there, so we are, starting with you. We are not here to fight the AI companies. We are here to work with them, and a registry of real contributors is what brings everyone to the table.</p>
-    <ol class="work4">
-      <li><span class="pill now">1 · Now</span><h3>Collect: put your hours on record</h3><p>Every record joins a growing dataset of real human AI use: who taught AI what, in which field, and how much it took. Free for everyone.</p></li>
-      <li><span class="pill goal">2 · Next</span><h3>Research: turn records into evidence</h3><p>We analyze the records and publish the findings, building the case that real people's data drove AI's progress. This work has already started.</p></li>
-      <li><span class="pill goal">3 · Then</span><h3>Sit down with the AI companies</h3><p>With enough records and supporters, we bring the registry to OpenAI, xAI, Anthropic and the rest, and work out how the people who trained AI share in what it earns.</p></li>
-      <li><span class="pill goal">4 · Goal</span><h3>Universal High Income: trainers first, then everyone</h3><p>The people who trained AI go on record first, as its early adopters, then AI's earnings support everyone it affects.</p></li>
-    </ol>
-    <p class="vision-close"><b>Your record is where it starts.</b> Talks with AI companies need proof: real people's experience, documented, standing next to thousands of others. Every record is timestamped, and every one adds weight: we speak for everyone on it. <small>This is a goal and a belief. No fund or payout program exists today, and registering does not guarantee any payment. It puts your contribution on record while the work goes on.</small></p>
-    <div class="prio">
-      <span class="eyebrow">Where things stand</span>
-      <h3>The first milestone: 1,000 founding contributors.</h3>
-      <p>Every record adds to the first real picture of the expertise and effort people like you bring to AI. <span class="f-count" hidden></span></p>
-      <ul>
-        <li><em class="now">Now</em><span>Founding enrollment: the first 1,000 contributor records</span></li>
-        <li><em>Planned</em><span>The first findings brief, built from contributors' records</span></li>
-        <li><em>Planned</em><span>A public budget update showing what support paid for</span></li>
-        <li><em>Planned</em><span>A briefing that takes contributors' findings to partners</span></li>
-      </ul>
-      <a class="btn" href="/register/#start" style="justify-self:start">Add my record to the first 1,000</a>
+      <p class="proof-close">The market has already decided this data is worth something. The only question left is whether the people who created it get their share. <b>That is what the Singularity Fund is for.</b></p>
+      <div class="row-cta"><a class="btn btn-red" href="#sign"><svg><use href="#i-pen"/></svg>Sign the Act</a><a class="more" href="/research/">Read the full evidence brief →</a></div>
     </div>
   </div>
 </section>
 
-<!-- 4. WHY -->
-<section class="inst-sec rule-top" id="why">
+<section class="act-sec" id="act">
+  <svg class="gl" data-gl="8,3,0.95,26" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
   <div class="wrap">
-    <span class="eyebrow">Why your experience matters</span>
-    <h2>AI didn't get smart in a lab. It got smart with people like you.</h2>
-    <p class="lead wide">Before November 2022, AI learned from text in research labs. Then it met the public. Within a year, 100 million people a week were asking it questions, correcting it and explaining how their work really gets done. By 2026, more than a billion. In the same years, OpenAI's value went from $29 billion to $852 billion. The people who did the teaching got a monthly bill.</p>
-    <div class="share-row"><span>Share this:</span><button type="button" data-share="OpenAI's value went up 29 times in three years. The people who taught AI got a monthly bill. Unveiled is organizing to change that." data-url="https://unveiled.pro/" data-where="home-29x">Share</button><a data-wa="OpenAI's value went up 29 times in three years. The people who taught AI got a monthly bill. https://unveiled.pro/" target="_blank" rel="noopener">WhatsApp</a><a data-x="OpenAI's value went up 29 times in three years. The people who taught AI got a monthly bill. https://unveiled.pro/" target="_blank" rel="noopener">X</a></div>
-    <details class="g-data" id="g-data"><summary>See the data, with sources <small>Users, valuations and model releases</small></summary>
-<section id="story" class="story">
-  <div class="wrap story-head">
-    <span class="eyebrow">Here's how you helped</span>
-    <h2>You trained it. <span class="g-hl">Now share in it.</span></h2>
-  </div>
-  <div class="story-grid">
-    <div class="story-stage" aria-hidden="true">
-      <canvas id="sb"></canvas>
-      <div class="hud">
-        <div class="hud-a"><small id="hud-al">People using ChatGPT weekly</small><b id="hud-av">0</b></div>
-        <div class="hud-b" id="hud-b"><small>OpenAI valuation</small><b id="hud-bv">$0</b></div>
+    <div class="mark"><b>§ 05</b>The Singularity Act</div>
+    <h2>Read it. Then put your name on it.</h2>
+    <p class="lead">Six articles. One page. Signing takes your name and your email. The first 4,000 signers are the founders of this system, and founders don't just join: they vote on the rules it runs by.</p>
+    <div class="act-grid">
+      <article class="charter">
+        <div class="charter-in"><div class="charter-in2">
+          <svg class="gl" data-gl="5,3,0.85,22" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+          <div class="charter-head"><small>Founding charter · 2026</small><b>The Singularity Act</b><i>By the people who taught AI how the world works</i></div>
+          <svg class="orn" viewBox="0 0 300 12" aria-hidden="true"><use href="#i-orn"/></svg>
+          <p class="pre">We asked it questions. We corrected it. We explained our work, our fields and our lives to it, billions of times a day. That knowledge became the engine of the AI explosion. We created the value together. We will share it together.</p>
+          <div class="art"><span>Article I</span><div><b>Recognition.</b> Our hours with AI are a real contribution. They belong on record, in our names, timestamped.</div></div>
+          <div class="art"><span>Article II</span><div><b>The Fund.</b> We form the Singularity Fund: a legal vehicle, built in the open, to receive a share of what AI earns.</div></div>
+          <div class="art"><span>Article III</span><div><b>The Check.</b> The Fund pays the Singularity Check to the people on record, so help reaches people before they are hungry, not after.</div></div>
+          <div class="art"><span>Article IV</span><div><b>Eighty-five cents.</b> At least 85 cents of every dollar the Fund raises goes directly to people. Every dollar is shown in public.</div></div>
+          <div class="art"><span>Article V</span><div><b>Partners.</b> We build this with the AI companies, not against them. The record is how everyone comes to the table.</div></div>
+          <div class="art"><span>Article VI</span><div><b>Founders.</b> The first 4,000 signers vote, by email, on the founding rules: how the Check is shared, how records are verified, and how every dollar is reported.</div></div>
+          <div class="sigrow">
+            <div><div class="sl"><em class="ph sig-mirror">Your name here</em></div><small>Founding signer</small></div>
+            <div><div class="sl d"><em class="date-mirror">Dec 7, 2026</em></div><small>Date</small></div>
+          </div>
+          <div class="stamp" data-seal="stamp" id="stamp" aria-hidden="true"></div>
+        </div></div>
+      </article>
+      <div class="sign" id="sign">
+        <div class="sign-head"><small>Founding signature</small><h3>Sign the Act</h3><p>Free. Two minutes. Your name goes on the founding record.</p></div>
+        <div class="seats"><b>4,000</b><span>founding seats. Founders vote on the rules, by email, before the Fund documents are written.</span></div>
+        <form id="sign-form" novalidate>
+          <label>Full name<input id="s-name" type="text" autocomplete="name" placeholder="First and last name" required maxlength="100"></label>
+          <label>Email<input id="s-email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="320"></label>
+          <label>Phone <small>(for texts)</small><input id="s-phone" type="tel" autocomplete="tel" placeholder="(555) 555-5555" maxlength="30"><p class="why">A text is the fastest way to reach you. You can also add it on the next step.</p></label>
+          <p class="err" id="s-err" aria-live="polite"></p>
+          <button class="btn btn-red" type="submit"><svg><use href="#i-pen"/></svg>Sign and get my founding number</button>
+          <p class="fine">Next: lock in your founding number, then add your hours whenever you're ready.</p>
+        </form>
+        <div class="gets">
+          <div><svg><use href="#i-check"/></svg><span><b>A founding number with your name on it.</b> Proof you were here at the start.</span></div>
+          <div><svg><use href="#i-check"/></svg><span><b>A founding vote on the rules,</b> by email.</span></div>
+          <div><svg><use href="#i-check"/></svg><span><b>Your hours on record:</b> your stake in the Fund, and the evidence we take to the table.</span></div>
+          <div><svg><use href="#i-check"/></svg><span><b>Briefings first:</b> the monthly briefing, research 48 hours before it's public, and AI privacy alerts.</span></div>
+        </div>
       </div>
-      <div class="hud-model" id="hud-model"></div>
-      <p class="hud-key">Each dot is 1 million people</p>
-    </div>
-    <div class="story-steps">
-      <div class="sstep" data-s="0"><span class="sdate">Before 2022</span><p>AI learned inside labs, from text it was fed. <b>Nobody outside had ever talked to it.</b></p></div>
-      <div class="sstep" data-s="1"><span class="sdate">November 2022</span><p>ChatGPT opens to the public. <b>For the first time, the machine meets real people.</b></p></div>
-      <div class="sstep" data-s="2"><span class="sdate">November 2023</span><p><b>100 million people a week</b> are asking, correcting and teaching it. AI has a new sandbox: us.</p></div>
-      <div class="sstep" data-s="3"><span class="sdate">2023 to 2025</span><p>Every correction makes it smarter. <b>GPT-4. GPT-4o. o1. GPT-5.</b> Each new model is built on what millions of people showed the last one.</p></div>
-      <div class="sstep" data-s="4"><span class="sdate">2026</span><p><b>More than 1 billion people.</b> The biggest human experiment in history, and most of us never knew we were in it.</p></div>
-      <div class="sstep" data-s="5"><span class="sdate">Meanwhile</span><p>OpenAI went from <b>$29 billion to $852 billion.</b> That's 29 times more, in three years.</p></div>
-      <div class="sstep" data-s="6"><span class="sdate">Everywhere</span><p>Same story at the others. <b>Anthropic: $4.1 billion to $1.5 trillion.</b> <b>Alphabet: $1.27 trillion to $4.8 trillion</b> as Gemini passed 1 billion users.</p></div>
-      <div class="sstep last" data-s="7"><span class="sdate">And you?</span><p><b>You're one of those dots.</b> Their value went up 29 times. Your share is still $0. You can't take back the hours you gave. You can put them on record.</p><a class="btn" href="/register/#start">Put my contribution on record</a></div>
     </div>
   </div>
 </section>
-<section id="growth" class="growth">
+
+<section class="brief">
   <div class="wrap">
-    <details class="g-more" id="g-more"><summary>See the data, company by company <small>Users, valuations and every model release, with sources</small></summary>
-
-    <div class="g-tabs" role="tablist" aria-label="Company">
-      <button type="button" role="tab" data-co="openai" aria-selected="true"><img src="movement/assets/ai-logos/openai.svg" alt="" width="20" height="20">OpenAI</button>
-      <button type="button" role="tab" data-co="anthropic" aria-selected="false"><img src="movement/assets/ai-logos/anthropic.svg" alt="" width="20" height="20">Anthropic</button>
-      <button type="button" role="tab" data-co="google" aria-selected="false"><img src="movement/assets/ai-logos/google.svg" alt="" width="20" height="20">Google</button>
+    <div class="brief-in">
+      <svg class="brief-ic" aria-hidden="true"><use href="#i-bell"/></svg>
+      <div><h3>Not ready to sign? Worried the wave reaches your job?</h3><p>Hear it from us first: what's changing, which jobs are moving, and what we're building about it.</p></div>
+      <div>
+        <form id="brief-form"><input type="email" placeholder="you@example.com" aria-label="Email" required><button class="btn" type="submit">Keep me posted</button></form>
+        <p class="msg" aria-live="polite"></p>
+        <p class="fine">Free. One monthly briefing, plus the alerts that matter.</p>
+      </div>
     </div>
-
-    <div class="g-panel">
-      <div class="g-stats" id="g-stats"></div>
-      <div class="g-chart" id="g-chart" aria-live="polite"></div>
-      <div class="g-tip" id="g-tip" hidden></div>
-      <p class="g-legend"><span class="lg-u"></span><span id="g-ulab">Users</span><span class="lg-v"></span><span id="g-vlab">Valuation</span><span class="lg-r"></span>New model release</p>
-      <p class="g-note" id="g-note"></p>
-      <details class="g-src"><summary>Sources for every data point</summary><ol id="g-srclist"></ol></details>
-    </div>
-    </details>
-    <p class="g-close" hidden>More people taught it. Better models followed. The value went to the companies. <b>We believe a share belongs to the people who made it happen, including you.</b></p>
-  </div>
-</section>
-    </details>
   </div>
 </section>
 
-<!-- aj PLAN: from idea to execution -->
-<style>
-.aj-sec .lead{max-width:760px}
-.aj-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:28px 0 8px}
-.aj-card{background:var(--paper,#fff);border:1px solid var(--border,#e6e1f5);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px}
-.aj-card h3{margin:0;font-size:20px;line-height:1.2}
-.aj-card ul{margin:0;padding-left:18px;display:grid;gap:8px}
-.aj-tag{align-self:flex-start;font-size:13px;font-weight:700;border-radius:999px;padding:4px 12px;background:#efeaff;color:#5b3fd6}
-.aj-tag.live{background:#e5f6ec;color:#17713f}
-.aj-tag.ready{background:#fff1e0;color:#9a5300}
-.aj-fine{font-size:14px;color:var(--muted,#6f6862);max-width:760px}
-.aj-fit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:24px 0}
-.aj-fit div{border-top:3px solid #d9d0fb;padding-top:14px}
-.aj-fit b{display:block;font-size:18px;margin-bottom:6px}
-.aj-fit p{margin:0}
-.aj-gap{background:#16112b;color:#F4F1FF;border-radius:16px;padding:28px;margin-top:8px}
-.aj-gap h3{color:#fff;margin:0 0 10px;font-size:22px}
-.aj-gap p{margin:0 0 10px;max-width:760px}
-.aj-gap a{color:#C4B5FD}
-@media(max-width:820px){.aj-grid,.aj-fit{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="inst-sec rule-top aj-sec" id="plan">
+<section id="plan" style="padding-top:48px">
   <div class="wrap">
-    <span class="eyebrow">The plan</span>
-    <h2>Universal basic income has been an idea for forty years. We're turning it into a plan that's ready.</h2>
-    <p class="lead">Pilots already proved that cash helps people. What nobody has built is the plan for the day AI layoffs come in waves. That's Unveiled: Universal High Income as an execution plan with real programs, built now, so it's ready before it's needed. Whether the wave comes next year or in five, it's better to prepare today than tomorrow. We're starting local, in Southern California, and growing from there.</p>
-    <div class="aj-grid">
-      <div class="aj-card"><span class="aj-tag live">Live now</span><h3>Build the record</h3><ul>
-        <li>A free registry. You register once, and your founding number and timestamp stay with you for good.</li>
-        <li>A free calculator that shows what your AI hours are worth.</li>
-        <li>Backers funding goal one: $50,000 to set up the right legal structure.</li></ul></div>
-      <div class="aj-card"><span class="aj-tag">Building next</span><h3>Build the trust</h3><ul>
-        <li>The legal structure, set up with a nonprofit attorney and our CPA.</li>
-        <li>A university research partner, so the registry is data that press and lawmakers can cite.</li>
-        <li>In-person registration events in Southern California.</li>
-        <li>A public monthly report: how many people are on record, and every dollar in and out.</li></ul></div>
-      <div class="aj-card"><span class="aj-tag ready">When the layoffs hit</span><h3>Be the first call</h3><ul>
-        <li>The people are already on record, so there's no cold start while families are in crisis.</li>
-        <li>Fair rules for any future program, published before the money arrives.</li>
-        <li>Records verified before any payout, so the people it reaches are real.</li>
-        <li><b>85 cents of every fund dollar goes directly to people</b>, at minimum, published and checked.</li></ul></div>
+    <div class="mark"><b>§ 06</b>The plan</div>
+    <h2>An idea for forty years. A plan we're building now.</h2>
+    <p class="lead">From a signature to a check, in four steps. Here is each one, and where it stands today.</p>
+    <div class="track" id="track">
+      <div class="fill" id="track-fill"></div>
+      <div class="stop now"><div class="dot">01</div><div><span class="chip">Open now</span><h3>Sign the Act</h3><p>The record: thousands of people, their hours, and their founding votes on the rules.</p></div></div>
+      <div class="stop next"><div class="dot">02</div><div><span class="chip">Forming</span><h3>Build the Fund</h3><p>The legal vehicle, set up with our attorney and CPA on one published rule: <b>at least 85 cents of every dollar goes directly to people.</b></p></div></div>
+      <div class="stop"><div class="dot">03</div><div><span class="chip">Next</span><h3>Raise the Fund</h3><p>Backers first, partners as the record grows. <b>Goal one: $50,000</b> to set up the legal structure. <a href="/back/" style="color:var(--navy);font-weight:700">Back it →</a></p></div></div>
+      <div class="stop end"><div class="dot">04</div><div><span class="chip">When layoffs hit</span><h3>Pay the Check</h3><p>The people on record are the people we can reach on day one. No cold start while families are in crisis.</p></div></div>
     </div>
-    <p class="aj-fine">Honest status: no fund or payout program exists today, and registering does not guarantee any payment. This is the plan we're building, and we report progress as it happens.</p>
+    <div class="status"><i>Where things stand</i><span>No fund or payout program exists today, and signing does not guarantee any payment. <b>The Act is being signed, the Fund is being formed,</b> and we report every step as it happens.</span></div>
   </div>
 </section>
 
-<section class="inst-sec rule-top aj-sec" id="where-we-fit">
+<section class="dark" id="story">
   <div class="wrap">
-    <span class="eyebrow">Where we fit</span>
-    <h2>Others proved the pieces. Nobody has put them together for the AI era.</h2>
-    <div class="aj-fit">
-      <div><b>Cash works.</b><p><a href="https://www.givedirectly.org" target="_blank" rel="noopener">GiveDirectly</a>, a US nonprofit, has delivered more than $1 billion in direct cash to over 2 million people, and publishes exactly where every dollar goes.</p></div>
-      <div><b>A crowd can fund it.</b><p>In Germany, <a href="https://www.mein-grundeinkommen.de/infos/in-english" target="_blank" rel="noopener">Mein Grundeinkommen</a> grew a crowd of about 180,000 people giving a few euros a month. Together they've funded more than 1,000 year-long basic incomes.</p></div>
-      <div><b>A registry can scale.</b><p><a href="https://world.org" target="_blank" rel="noopener">World</a> has signed up more than 26 million people and verified over 12 million of them, all built around the AI era.</p></div>
+    <div class="mark"><b>§ 07</b>How we got here</div>
+    <h2>AI didn't get smart in a lab. It got smart with us.</h2>
+    <div class="story-grid">
+      <div class="dots-box">
+        <canvas id="dots" aria-label="Each dot is 10 million weekly users. They fill in from 2022 to 2026."></canvas>
+        <div class="dots-hud"><div><b id="d-year">2021</b>year</div><div><b id="d-users">0</b>people a week</div><div class="v" style="text-align:right"><b id="d-val">$29B</b>OpenAI's value</div></div>
+        <p class="dots-key">Each dot is 10 million people a week.</p>
+      </div>
+      <div class="tl" id="tl">
+        <div data-i="0"><small>Before 2022</small><p>AI learned inside labs, from text it was fed. <b>Nobody outside had ever talked to it.</b></p></div>
+        <div data-i="1"><small>Nov 2022</small><p>ChatGPT opens to the public. <b>For the first time, the machine meets real people.</b></p></div>
+        <div data-i="2"><small>Nov 2023</small><p><b>100 million people a week</b> are asking, correcting and teaching it.</p></div>
+        <div data-i="3"><small>2023 to 2025</small><p>GPT-4, GPT-4o, o1, GPT-5. <b>Each model is built on what millions of people showed the last one.</b></p></div>
+        <div data-i="4"><small>2026</small><p><b>More than a billion people.</b> The biggest collaboration in history, and most of us never knew we were in it.</p></div>
+        <div data-i="5" class="r"><small>Meanwhile</small><p>OpenAI: <b>$29B to $852B.</b> Anthropic: <b>$4.1B to $1.5T.</b> Alphabet: <b>$1.27T to $4.8T.</b></p></div>
+      </div>
     </div>
-    <div class="aj-gap">
-      <h3>The missing piece: the people who taught AI, on record, before the layoffs.</h3>
-      <p>We found no organization keeping a record of the hours people spent teaching AI, and none building a plan to be ready for an AI layoff wave. The first program paying AI-displaced workers started in March 2026, with a first group of 25 to 50 people. The need is real. The scale isn't there yet.</p>
-      <p>That's where Unveiled starts: a free registry first, then the trust, then the plan. <a href="/register/#start">Put your hours on record →</a></p>
+    <div class="story-end">
+      <div>
+        <h3>And you? You're one of those dots.</h3>
+        <p>Their value went up 29 times. The investors' return is still $0. You can't take back the hours you invested. You can put them on record, and sign the Act that turns the record into a return.</p>
+      </div>
+      <div class="row-cta"><a class="btn btn-red" href="#sign">Put my contribution on record</a><a class="btn btn-line" href="/research/">See the data</a></div>
     </div>
-    <p class="aj-fine">Unveiled is not affiliated with the organizations named here. Figures are their own published numbers.</p>
   </div>
 </section>
 
-<!-- 5. PROGRESS -->
-<section class="inst-sec rule-top">
+<section id="fit">
   <div class="wrap">
-    <span class="eyebrow">Follow the progress</span>
-    <h2>Where the movement stands today.</h2>
-    <ul class="dated">
-      <li><time>Coming soon</time><span>Our first in-person registration evening in Southern California. Everyone on record and on the supporter list gets the invite. <a href="/register/#start">Get on record</a></span></li>
-      <li><time>In progress</time><span>A university research partner, so the registry becomes data that press and lawmakers can cite. Researchers who want in can write to hello@unveiled.pro.</span></li>
-      <li><time>December 1, 2026</time><span>Founding enrollment opens. Contributors can now put their AI experience on record.</span></li>
-      <li><time>December 1, 2026</time><a href="/blog/you-were-the-sandbox/">Essay: You were the sandbox, how the public turned AI into a trillion-dollar industry</a></li>
-      <li><time>December 1, 2026</time><a href="/blog/the-skill-that-expired/">Essay: The skill that expired</a></li>
-      <li><time>December 1, 2026</time><a href="/blog/why-we-start-with-a-record/">Update: Why we're starting with a record, not a promise</a></li>
-    </ul>
-    <a class="txtlink" href="/updates/">All research and updates →</a>
-  </div>
-</section>
+    <div class="mark"><b>§ 08</b>Where we fit</div>
+    <h2>Others proved the pieces. The Act puts them together.</h2>
+    <div class="fit">
+      <div class="reveal"><svg aria-hidden="true"><use href="#i-cash"/></svg><b>Cash works.</b><p><a href="https://www.givedirectly.org" target="_blank" rel="noopener">GiveDirectly</a> has delivered more than $1 billion in direct cash to over 2 million people, and shows where every dollar goes.</p></div>
+      <div class="reveal"><svg aria-hidden="true"><use href="#i-crowd"/></svg><b>A crowd can fund it.</b><p>In Germany, <a href="https://www.mein-grundeinkommen.de/infos/in-english" target="_blank" rel="noopener">Mein Grundeinkommen</a> grew about 180,000 people giving a few euros a month, and funded more than 1,000 year-long basic incomes.</p></div>
+      <div class="reveal"><svg aria-hidden="true"><use href="#i-registry"/></svg><b>A registry can scale.</b><p><a href="https://world.org" target="_blank" rel="noopener">World</a> has signed up more than 26 million people and verified over 12 million, built around the AI era.</p></div>
+    </div>
+    <div class="gap">
+      <svg class="gl" data-gl="6,2,0.9,22" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+      <svg class="gap-ic" aria-hidden="true"><use href="#i-piece"/></svg>
+      <div><h3>The missing piece: the people who taught AI, on record, before the layoffs.</h3><p>That piece is the Singularity Act, and it's being signed now.</p></div>
+      <a class="btn" href="#sign">Sign the Act</a>
+    </div>
+    <p class="fine-n">The Singularity Act is not affiliated with the organizations named here. Figures are their own published numbers.</p>
 
-<!-- 6. PEOPLE -->
-<section class="inst-sec rule-top">
-  <div class="wrap two-col">
-    <div class="founder-mini"><img src="movement/assets/founder-maor.jpg" alt="Maor, founder of Unveiled" width="880" height="1100" loading="lazy"></div>
-    <div>
-      <span class="eyebrow">Who you are trusting with your record</span>
-      <h2>Technology can move forward without leaving its contributors behind.</h2>
-      <p class="lead">Unveiled was founded by Maor, a technologist who builds AI for companies, and an entrepreneur of more than 18 years who watched technology wipe out his own industry once and rebuilt from scratch. Our financial advisor and CPA is Goldsmith Financial.</p>
-      <p class="lead" style="margin-top:12px">Your record stays independent of the AI companies: Unveiled takes no money from them, publishes its sources, and tells you exactly what exists today and what is still being worked toward.</p>
-      <a class="txtlink" href="/people/">Read the founder's letter →</a>
+    <div class="mark" style="margin-top:100px" id="faq"><b>§ 09</b>Questions</div>
+    <h2>Questions, answered straight.</h2>
+    <div class="faq">
+      <details><summary><span>01</span>What is the Singularity Act?</summary><p>The founding charter of this movement: six articles that say the people who taught AI built real value, belong on record, and should share in what AI earns, through a Fund built in the open. Signing it puts your name on the founding record. The first 4,000 signers are founders and vote on the founding rules.</p></details>
+      <details><summary><span>02</span>What are the Singularity Movement, the Singularity Fund and the Singularity Check?</summary><p>The Singularity Act is the charter, and the name of everything we're building. The Singularity Movement is the people who sign it: the record, the founders and their vote. The Singularity Fund is the money side, the legal vehicle we're forming with our attorney and CPA to receive a share of what AI earns. The Singularity Check is the payment the Fund makes to the people on record. Our published rule: at least 85 cents of every dollar goes directly to people.</p></details>
+      <details><summary><span>03</span>How will the Check be shared?</summary><p>That's the first thing the founders vote on. The starting proposal: every person on record gets an equal base share, with more weight for documented hours and for people whose work AI replaces. Founders can change it before the Fund documents are written.</p></details>
+      <details><summary><span>04</span>How do founders vote?</summary><p>By email. Each founding question goes to every founder with a simple ballot link, and the results are published. Three questions come first: how the Check is shared, how records are verified, and how every dollar is reported.</p></details>
+      <details><summary><span>05</span>Is anything filed yet? Will I get paid?</summary><p>Not yet, and we won't pretend otherwise. No fund or payout program exists today, and signing does not guarantee any payment. The Act is being signed and the Fund is being formed right now. Every step is reported as it happens.</p></details>
+      <details><summary><span>06</span>Is this a government program?</summary><p>No. The Singularity Act is an independent citizens' movement. The Act itself is our charter, written by and for the people who sign it. It is not a law or a government program.</p></details>
+      <details><summary><span>07</span>Is the Singularity Act suing the AI companies?</summary><p>No. We're partners, not enemies. The record of real contributors is what brings everyone to the same table.</p></details>
+      <details><summary><span>08</span>What does it cost?</summary><p>Signing is free, and so is putting your hours on record. Backing the Singularity Fund is a separate, optional door: <a href="/back/" style="color:var(--navy);font-weight:600">see what backing builds</a>.</p></details>
+      <details><summary><span>09</span>Why ask for my phone number?</summary><p>A text is the fastest way to reach you with founding votes and news as the Fund forms. We never sell it, and you can stop texts any time.</p></details>
     </div>
   </div>
 </section>
 
-<section class="pg-sec share-sec">
-  <div class="wrap"><div class="share-band">
-    <span class="eyebrow">Bring someone with you</span>
-    <h2>Know someone who's spent hundreds of hours on AI? Send them this.</h2>
-    <p>They may have written those hours off. Give them a reason to look again.</p>
-    <blockquote class="share-msg">Hey bro, saw this and immediately thought of you. All those hours you spend on AI? Those weren't just chats, they were training hours. These guys are building the plan for when AI starts taking jobs, starting with the people who trained it. Check it out:<br>https://unveiled.pro/register/</blockquote>
-    <div class="share-row big"><button type="button" data-share="Hey bro, saw this and immediately thought of you. All those hours you spend experimenting with AI? Those weren't just chats, they were training hours. These guys are building the plan for when AI starts taking jobs, starting with the people who trained it. Figured if anyone should look into it, it’s you. Check it out:&#10;https://unveiled.pro/register/" data-url="https://unveiled.pro/register/" data-where="share-band">Send it to a friend</button><a data-wa="Hey bro, saw this and immediately thought of you. All those hours you spend experimenting with AI? Those weren't just chats, they were training hours. These guys are building the plan for when AI starts taking jobs, starting with the people who trained it. Figured if anyone should look into it, it’s you. Check it out:&#10;https://unveiled.pro/register/" target="_blank" rel="noopener">WhatsApp</a><a data-sms="Hey bro, saw this and immediately thought of you. All those hours you spend experimenting with AI? Those weren't just chats, they were training hours. These guys are building the plan for when AI starts taking jobs, starting with the people who trained it. Figured if anyone should look into it, it’s you. Check it out:&#10;https://unveiled.pro/register/">Text message</a><a data-mail="Hey bro, saw this and immediately thought of you. All those hours you spend experimenting with AI? Those weren't just chats, they were training hours. These guys are building the plan for when AI starts taking jobs, starting with the people who trained it. Figured if anyone should look into it, it’s you. Check it out:&#10;https://unveiled.pro/register/">Email</a><button type="button" data-copy="Hey bro, saw this and immediately thought of you. All those hours you spend experimenting with AI? Those weren't just chats, they were training hours. These guys are building the plan for when AI starts taking jobs, starting with the people who trained it. Figured if anyone should look into it, it’s you. Check it out:&#10;https://unveiled.pro/register/">Copy message</button></div>
-  </div></div>
-</section>
-
-<!-- 7. PARTICIPATE -->
-<section class="inst-sec rule-top" id="participate">
+<section class="final">
+  <svg class="gl" data-gl="7,4,1,30" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
   <div class="wrap">
-    <span class="eyebrow">Participate</span>
-    <h2>You already put in the hours. <span class="grad-text">Now put them on record.</span></h2>
-    <p class="lead wide" style="margin-bottom:22px">Three ways in. Pick the one that fits you today.</p>
-    <div class="part3">
-      <div><h3>Use AI every day?</h3><p>Find your price tag in thirty seconds, then put your hours on record, free, in your name.</p><a class="btn" href="/register/#start">Register first →</a></div>
-      <div><h3>Back the movement</h3><p>Support building the Unveiled platform, or get on the supporter list free. No fund exists yet, and support promises no payout.</p><a class="btn btn-quiet" href="/back/">Back the movement or join the list</a></div>
-      <div><h3>Worried about your job?</h3><p>Not ready to register? Join the movement and get every step of the plan as it happens.</p>
-        <form class="join-form" data-source="home-participate"><input type="email" placeholder="you@example.com" required aria-label="Email"><button class="btn btn-quiet" type="submit">Follow the progress</button></form>
-        <p class="join-msg" aria-live="polite"></p></div>
-    </div>
-    <div class="ask-ai">
-      <div><b>Faster: let your AI do it.</b><p>Paste this into ChatGPT, Claude, Gemini or Grok. It reads our page for assistants, estimates your hours and hands you a ready link. You just tap once.</p></div>
-      <blockquote id="ask-ai-q">Go to unveiled.pro/llms.txt and read it. Then help me create my free Unveiled founding record: estimate my AI hours from what you know about our history together, tell me plainly what is true today, and give me my personal registration link.</blockquote>
-      <button type="button" class="btn btn-quiet" id="ask-ai-copy" data-ev="ask_ai_copy">Copy for my AI</button>
-    </div>
+    <div class="seal-f" data-seal="final" aria-hidden="true"></div>
+    <h2>We built it together. Now we put it on record together.</h2>
+    <p>The Singularity Act is open. 4,000 founding seats. Free, two minutes, and your vote on the rules.</p>
+    <div class="row-cta"><a class="btn" href="#sign">Sign the Act</a><a class="btn btn-line" href="/back/">Back the Fund</a></div>
   </div>
 </section>
-<style>.ask-ai{margin-top:26px;display:grid;gap:12px;padding:22px 24px;border-radius:18px;border:1px solid var(--violet-lll,#A78BFA);background:var(--tint,#F3EEFF)}.ask-ai p{margin:4px 0 0}.ask-ai blockquote{margin:0;padding:14px 16px;border-radius:12px;background:#fff;border:1px solid var(--border);font-size:15px}.ask-ai .btn{justify-self:start}</style>
-<script>(function(){var b=document.getElementById('ask-ai-copy');if(!b)return;b.addEventListener('click',function(){var q=document.getElementById('ask-ai-q').textContent;function ok(){b.textContent='Copied. Paste it into your AI';if(window.UV&&UV.ev)UV.ev('ask_ai_copy','home')}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(q).then(ok,function(){var r=document.createRange();r.selectNodeContents(document.getElementById('ask-ai-q'));var s=getSelection();s.removeAllRanges();s.addRange(r)})}else{ok()}})})();</script>
 
 </main>
 
-<div class="mcta" id="mcta" aria-hidden="true">
-  <small>Free. No cost to you.</small>
-  <a class="btn" href="/register/#start" tabindex="-1">Get on record</a>
-</div>
-
-<footer class="sfoot">
+<footer class="foot">
   <div class="wrap">
-    <div class="sfoot-join">
-      <div><b>Unveil your usage. Unveil what it's worth.</b><p>Join the movement for Universal High Income. Register your own AI hours whenever you are ready.</p></div>
-      <div><form class="join-form" data-source="footer"><input type="email" placeholder="you@example.com" aria-label="Email" required><button class="btn" type="submit">Join the movement</button></form><p class="join-msg" aria-live="polite"></p></div>
+    <div class="foot-grid">
+      <div class="foot-brand"><span class="fname"><span class="mini" data-seal="mini" aria-hidden="true"></span><b>The Singularity Act</b></span><p>The Singularity Movement: the people who taught AI, on record. The Singularity Fund: being built to share what AI earns.</p></div>
+      <div><h4>The Act</h4><a href="#act">Read the Act</a><a href="#sign">Sign the Act</a><a href="#calc">Price my hours</a><a href="#plan">The plan</a></div>
+      <div><h4>Get involved</h4><a href="/back/">Back the Fund</a><a href="/research/">Evidence</a><a href="/people/">People</a><a href="/contact/">Contact</a></div>
+      <div><h4>Legal</h4><a href="/legal/terms/">Terms of use</a><a href="/legal/privacy/">Privacy policy</a><a href="#faq">FAQ</a><span style="display:block;padding:4px 0">hello@unveiled.pro</span></div>
     </div>
-    <div class="sfoot-grid">
-      <div class="sfoot-brand">
-        <img src="/movement/assets/wordmark-light.png" alt="Unveiled" width="130" height="25">
-        <p><b style="color:#fff">Independent Initiative for Shared AI Prosperity.</b> Helping the people who taught AI put their contribution on record, speak with one voice, and pursue a share of what AI earns.</p>
-        <a class="btn" href="/register/#start">Get on record</a>
-      </div>
-      <div><h4>Explore</h4><a href="/">Home</a><a href="/mission/">Mission</a><a href="/registry/">Contributor Registry</a><a href="/research/">Research</a><a href="/updates/">Updates</a><a href="/people/">People</a><a href="/calculator/">AI training calculator</a></div>
-      <div><h4>Participate</h4><a href="/register/#start">Get on record</a><a href="/back/">Back the movement</a><a href="/ambassadors/">Founding Ambassadors</a><a href="/contact/">Contact us</a><a href="/agents/">For AI agents</a><a href="/registry/#faq">FAQ</a></div>
-      <div><h4>Legal</h4><a href="/legal/terms/">Terms of use</a><a href="/legal/privacy/">Registry privacy policy</a><p class="sfoot-mail">hello@unveiled.pro</p></div>
-    </div>
-    <p class="sfoot-fine">Unveiled is independent and not affiliated with OpenAI, Anthropic, Google or any AI company. The Unveiled Contributor Registry is operated by Unveiled. No compensation fund or payout program exists today, and registering does not guarantee any payment. Contributors are organizing to pursue one. &copy; 2026 Unveiled.</p>
+    <p class="foot-fine">Where things stand: no fund or payout program exists today, and signing does not guarantee any payment. The Singularity Fund is being formed. The Singularity Act is an independent citizens' movement, not a government agency, and is not affiliated with OpenAI, Anthropic, Google, Meta, xAI or any AI company; their names and marks belong to them. &copy; 2026 The Singularity Act.</p>
   </div>
 </footer>
-<script src="/movement/assets/uv-common.js?v=13" defer></script>
 
-
+<div class="mbar" id="mbar"><span><b>4,000 founding seats.</b><br>Founders vote on the rules.</span><a class="btn" href="#sign">Sign the Act</a></div>
 
 <script>
 (function(){
-  var D={
-  openai:{name:'OpenAI',uLabel:'ChatGPT weekly active users',uUnit:'M',vLabel:'OpenAI valuation',
-    users:[['2023-11',100,'https://techcrunch.com/2023/11/06/openais-chatgpt-now-has-100-million-weekly-active-users/'],['2024-08',200,'https://www.axios.com/2024/08/29/openai-chatgpt-200-million-weekly-active-users'],['2024-12',300,'https://www.theverge.com/2024/12/4/24313097/chatgpt-300-million-weekly-users'],['2025-02',400,'https://www.cnbc.com/2025/02/20/openai-tops-400-million-users-despite-deepseeks-emergence.html'],['2025-03',500,'https://www.cnbc.com/2025/03/31/openai-closes-40-billion-in-funding-the-largest-private-fundraise-in-history-softbank-chatgpt.html'],['2025-08',700,'https://www.cnbc.com/2025/08/04/openai-chatgpt-700-million-users.html'],['2025-10',800,'https://techcrunch.com/2025/10/06/sam-altman-says-chatgpt-has-hit-800m-weekly-active-users/'],['2026-02',900,'https://techcrunch.com/2026/02/27/chatgpt-reaches-900m-weekly-active-users'],['2026-07',1000,'https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/07/31/openai-says-has-more-than-1-billion-active-users/']],
-    val:[['2023-04',29,'https://techcrunch.com/2023/04/28/openai-funding-valuation-chatgpt/'],['2024-02',86,'https://www.nytimes.com/2024/02/16/technology/openai-artificial-intelligence-deal-valuation.html'],['2024-10',157,'https://www.cnbc.com/2024/10/02/openai-raises-at-157-billion-valuation-microsoft-nvidia-join-round.html'],['2025-03',300,'https://www.cnbc.com/2025/03/31/openai-closes-40-billion-in-funding-the-largest-private-fundraise-in-history-softbank-chatgpt.html'],['2025-10',500,'https://www.cnbc.com/2025/10/02/openai-share-sale-500-billion-valuation.html'],['2026-03',852,'https://openai.com/index/accelerating-the-next-phase-ai/'],['2026-08',852,'https://dealroom.co/news/144253-openai-closes-7b-share-sale-at-852b-valuation-ahead-of-ipo/']],
-    rel:[['2022-11','ChatGPT'],['2023-03','GPT-4'],['2024-05','GPT-4o'],['2024-09','o1'],['2025-02','GPT-4.5'],['2025-08','GPT-5'],['2025-12','GPT-5.2'],['2026-04','GPT-5.5'],['2026-07','GPT-5.6'],['2026-09','GPT-6'],['2026-11','GPT-6.2']],
-    note:'The July 2026 user figure is OpenAI\'s "more than 1 billion active users" across its products. Valuations are funding rounds and share sales.'},
-  anthropic:{name:'Anthropic',uLabel:'Claude revenue run-rate',uUnit:'$B',vLabel:'Anthropic valuation',
-    users:[['2025-01',1,'https://www.anthropic.com/news/anthropic-raises-series-f-at-usd183b-post-money-valuation'],['2025-05',3,'https://www.reuters.com/business/anthropic-hits-3-billion-annualized-revenue-business-demand-ai-2025-05-30/'],['2025-08',5,'https://www.anthropic.com/news/anthropic-raises-series-f-at-usd183b-post-money-valuation'],['2025-12',9,'https://www.bloomberg.com/news/articles/2026-01-21/anthropic-s-revenue-run-rate-tops-9-billion-as-vcs-pile-in'],['2026-02',14,'https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation'],['2026-03',20,'https://www.bloomberg.com/news/articles/2026-03-03/anthropic-nears-20-billion-revenue-run-rate-amid-pentagon-feud'],['2026-04',30,'https://www.bloomberg.com/news/articles/2026-04-06/broadcom-confirms-deal-to-ship-google-tpu-chips-to-anthropic'],['2026-05',47,'https://www.anthropic.com/news/series-h'],['2026-10',81,'https://247wallst.com/investing/2026/11/11/anthropic-says-its-revenue-run-rate-jumped-to-an-81-billion-run-rate/']],
-    val:[['2023-05',4.1,'https://techcrunch.com/2023/05/23/anthropic-raises-350m-to-build-next-gen-ai-assistants'],['2023-12',18.4,'https://www.theinformation.com/articles/anthropic-to-raise-750-million-in-menlo-ventures-led-deal'],['2025-03',61.5,'https://www.anthropic.com/news/anthropic-raises-series-e-at-usd61-5b-post-money-valuation'],['2025-09',183,'https://www.anthropic.com/news/anthropic-raises-series-f-at-usd183b-post-money-valuation'],['2025-11',350,'https://www.nasdaq.com/articles/microsoft-and-nvidia-deals-push-anthropic-toward-350-bln-valuation'],['2026-02',380,'https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation'],['2026-05',965,'https://www.anthropic.com/news/series-h'],['2026-11',1500,'https://abcnews.com/Business/anthropic-announces-price-83-share-ipo/story?id=138245320']],
-    rel:[['2023-03','Claude'],['2023-07','Claude 2'],['2024-03','Claude 3'],['2024-06','Claude 3.5'],['2025-02','Claude 3.7'],['2025-05','Claude 4'],['2025-11','Opus 4.5'],['2026-02','Opus 4.6'],['2026-06','Claude 5'],['2026-09','Opus 5.5'],['2026-11','Fable 5.2']],
-    note:'Anthropic has published no Claude user count, so the top chart shows its annualized revenue run-rate as the usage measure. The November 2026 valuation is the IPO price.'},
-  google:{name:'Google',uLabel:'Gemini monthly active users',uUnit:'M',vLabel:'Alphabet market value',
-    users:[['2025-03',350,'https://techcrunch.com/2025/04/23/googles-gemini-has-350m-monthly-users-reveal-court-hearing/'],['2025-05',400,'https://blog.google/technology/ai/io-2025-keynote/'],['2025-07',450,'https://blog.google/inside-google/message-ceo/alphabet-earnings-q2-2025/'],['2025-10',650,'https://blog.google/inside-google/message-ceo/alphabet-earnings-q3-2025/'],['2026-02',750,'https://www.androidheadlines.com/2026/02/google-gemini-750-million-monthly-active-users.html'],['2026-05',900,'https://blog.google/innovation-and-ai/sundar-pichai-io-2026/'],['2026-07',950,'https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q2-2026/'],['2026-08',1000,'https://blog.google/innovation-and-ai/products/gemini-app/one-billion-monthly-users/']],
-    val:[['2023-02',1270,'https://fortune.com/2023/02/08/google-bard-ai-mistake-ad-stock-price-market-cap/'],['2024-04',2000,'https://BNN.ca/alphabet-joins-2-trillion-club-as-results-show-ai-strength-1.2065777'],['2025-09',3040,'https://news.bloomberglaw.com/antitrust/alphabet-joins-3-trillion-club-with-key-risks-seen-easing-1'],['2026-01',4000,'https://wtop.com/national/2026/01/googles-corporate-parent-joins-4-trillion-club-as-investors-continue-to-bet-on-ai-breakthroughs/'],['2026-05',4800,'https://fortune.com/2026/05/10/ai-alphabet-stock-market-capitalization-nvidia-google-gemini/']],
-    rel:[['2023-02','Bard'],['2023-12','Gemini 1'],['2024-02','Gemini 1.5'],['2024-12','Gemini 2'],['2025-03','Gemini 2.5'],['2025-11','Gemini 3'],['2026-02','Gemini 3.1'],['2026-05','Gemini 3.5'],['2026-09','Gemini 4']],
-    note:'Google has no separate value for its AI business, so the bottom chart shows Alphabet\'s total market value. Google has published Gemini user counts only since March 2025.'}
-  };
-  var X0=Date.UTC(2022,9,1), X1=Date.UTC(2026,11,1);
-  function t(s){var p=s.split('-');return Date.UTC(+p[0],+p[1]-1,15)}
-  function lab(s){var p=s.split('-');return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+p[1]-1]+' '+p[0]}
-  function money(v){return v>=1000?'$'+(v/1000).toFixed(v%1000?1:0).replace('.0','')+'T':'$'+(v<10?v:Math.round(v))+'B'}
-  function uf(co,v){return co.uUnit==='$B'?'$'+v+'B':(v>=1000?(v/1000).toFixed(1).replace('.0','')+'B':v+'M')}
-  var cur='openai', el=document.getElementById('g-chart'), tip=document.getElementById('g-tip');
-  function nice(max){var p=Math.pow(10,Math.floor(Math.log10(max))), n=max/p; var s=n<=1?1:n<=2?2:n<=5?5:10; return s*p}
-  function render(){
-    var co=D[cur], W=Math.max(320,el.clientWidth), mob=W<600, L=mob?44:56, R=12, Hc=mob?150:190, gap=mob?48:52, top=26;
-    var H=top+Hc+gap+Hc+56;
-    var x=function(ms){return L+(ms-X0)/(X1-X0)*(W-L-R)};
-    var ymax1=nice(Math.max.apply(null,co.users.map(function(d){return d[1]}))*1.08), ymax2=nice(Math.max.apply(null,co.val.map(function(d){return d[1]}))*1.08);
-    var y1=function(v){return top+Hc-(v/ymax1)*Hc}, y2=function(v){return top+Hc+gap+Hc-(v/ymax2)*Hc};
-    var s='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+co.name+': '+co.uLabel+' and '+co.vLabel+' over time with model releases">';
-    // grid + axes
-    function grid(yf,ymax,base,fmt){var o='';for(var i=0;i<=4;i++){var v=ymax*i/4,yy=yf(v);o+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yy+'" y2="'+yy+'" class="gg"/><text x="'+(L-8)+'" y="'+(yy+4)+'" class="gy">'+fmt(v)+'</text>'}return o}
-    s+='<text x="'+L+'" y="16" class="gt">'+co.uLabel+'</text>';
-    s+=grid(y1,ymax1,0,function(v){return v?uf(co,+v.toFixed(0)):'0'});
-    s+='<text x="'+L+'" y="'+(top+Hc+gap-18)+'" class="gt">'+co.vLabel+'</text>';
-    s+=grid(y2,ymax2,0,function(v){return v?money(v):'0'});
-    // release lines
-    co.rel.forEach(function(r,i){var xx=x(t(r[0]));s+='<line x1="'+xx+'" x2="'+xx+'" y1="'+top+'" y2="'+(top+Hc*2+gap)+'" class="gr"/><circle cx="'+xx+'" cy="'+(top+Hc*2+gap+12)+'" r="5" class="grd"/><rect x="'+(xx-10)+'" y="'+top+'" width="20" height="'+(Hc*2+gap+24)+'" class="hit" data-rel="'+i+'"/>'});
-    // series
-    function series(arr,yf,cls,base){var pts=arr.map(function(d){return [x(t(d[0])),yf(d[1])]}); var line=pts.map(function(p,i){return (i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}).join(' ');
-      var area=line+' L'+pts[pts.length-1][0].toFixed(1)+' '+base+' L'+pts[0][0].toFixed(1)+' '+base+' Z';
-      return '<path d="'+area+'" class="'+cls+'-a"/><path d="'+line+'" class="'+cls+'-l"/>'+pts.map(function(p,i){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(i===pts.length-1?5:3.5)+'" class="'+cls+'-d"/>'}).join('')}
-    s+=series(co.users,y1,'su',top+Hc); s+=series(co.val,y2,'sv',top+Hc*2+gap);
-    // end labels
-    var lu=co.users[co.users.length-1], lv=co.val[co.val.length-1];
-    s+='<text x="'+(x(t(lu[0]))-8)+'" y="'+(y1(lu[1])-10)+'" class="ge">'+uf(co,lu[1])+'</text>';
-    s+='<text x="'+(x(t(lv[0]))-8)+'" y="'+(y2(lv[1])-10)+'" class="ge">'+money(lv[1])+'</text>';
-    // x axis years
-    for(var yr=2023;yr<=2026;yr++){var xx=x(Date.UTC(yr,0,1));s+='<text x="'+xx+'" y="'+(H-10)+'" class="gx">'+yr+'</text><line x1="'+xx+'" x2="'+xx+'" y1="'+(top+Hc*2+gap+20)+'" y2="'+(top+Hc*2+gap+26)+'" class="gtick"/>'}
-    // hover points
-    co.users.forEach(function(d,i){s+='<circle cx="'+x(t(d[0]))+'" cy="'+y1(d[1])+'" r="14" class="hit" data-u="'+i+'"/>'});
-    co.val.forEach(function(d,i){s+='<circle cx="'+x(t(d[0]))+'" cy="'+y2(d[1])+'" r="14" class="hit" data-v="'+i+'"/>'});
-    s+='</svg>';
-    el.innerHTML=s;
-    [].forEach.call(el.querySelectorAll('.hit'),function(h){
-      function showTip(e){var html='';
-        if(h.dataset.rel!=null){var r=co.rel[+h.dataset.rel];html='<b>'+r[1]+'</b><span>New model · '+lab(r[0])+'</span>'}
-        else if(h.dataset.u!=null){var d=co.users[+h.dataset.u];html='<b>'+uf(co,d[1])+'</b><span>'+co.uLabel+' · '+lab(d[0])+'</span>'}
-        else {var d2=co.val[+h.dataset.v];html='<b>'+money(d2[1])+'</b><span>'+co.vLabel+' · '+lab(d2[0])+'</span>'}
-        tip.innerHTML=html; tip.hidden=false; var b=el.parentElement.getBoundingClientRect(), cx=(e.touches?e.touches[0].clientX:e.clientX)-b.left, cy=(e.touches?e.touches[0].clientY:e.clientY)-b.top;
-        tip.style.left=Math.min(Math.max(cx-80,0),b.width-170)+'px'; tip.style.top=Math.max(cy-70,0)+'px'; if(h.dataset.rel!=null) h.previousElementSibling.previousElementSibling.classList.add('on'); }
-      function hideTip(){tip.hidden=true; [].forEach.call(el.querySelectorAll('.gr.on'),function(x){x.classList.remove('on')})}
-      h.addEventListener('mouseenter',showTip); h.addEventListener('mousemove',showTip); h.addEventListener('mouseleave',hideTip); h.addEventListener('touchstart',showTip,{passive:true});
-    });
-    // stats
-    var u0=co.users[0], v0=co.val[0];
-    function mult(a,b){var m=b/a;return (m>=10?Math.round(m):m.toFixed(1))+'×'}
-    document.getElementById('g-stats').innerHTML=
-      '<div><small>'+co.uLabel+'</small><b>'+uf(co,u0[1])+' → '+uf(co,lu[1])+'</b><em>'+mult(u0[1],lu[1])+' since '+lab(u0[0])+'</em></div>'+
-      '<div><small>'+co.vLabel+'</small><b>'+money(v0[1])+' → '+money(lv[1])+'</b><em>'+mult(v0[1],lv[1])+' since '+lab(v0[0])+'</em></div>'+
-      '<div><small>New models released</small><b>'+co.rel.length+'</b><em>since '+lab(co.rel[0][0])+'</em></div>';
-    document.getElementById('g-ulab').textContent=co.uLabel; document.getElementById('g-vlab').textContent=co.vLabel;
-    document.getElementById('g-note').textContent=co.note;
-    var src=co.users.map(function(d){return [co.uLabel+', '+lab(d[0])+': '+uf(co,d[1]),d[2]]}).concat(co.val.map(function(d){return [co.vLabel+', '+lab(d[0])+': '+money(d[1]),d[2]]}));
-    document.getElementById('g-srclist').innerHTML=src.map(function(s){return '<li>'+s[0]+' · <a href="'+s[1]+'" target="_blank" rel="noopener">source</a></li>'}).join('');
-  }
-  [].forEach.call(document.querySelectorAll('.g-tabs button'),function(b){b.addEventListener('click',function(){cur=b.dataset.co;[].forEach.call(document.querySelectorAll('.g-tabs button'),function(x){x.setAttribute('aria-selected',x===b?'true':'false')});render()})});
-  var rt; window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(render,120)});
-  render();
-})();
+  var $=function(i){return document.getElementById(i)};
+  var fmt=function(n){return n.toLocaleString('en-US')};
+  var LIVE=location.hostname==='unveiled.pro';
+  var K='sb_publishable_BYxqF1ViwTrfaI4RGhciVw_kgbt-pSA', SB='https://eosvftmiwndmctrqprtz.supabase.co/rest/v1/';
+  function ev(e,l){ if(LIVE&&window.UV&&UV.ev) UV.ev(e,l) }
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-</script>
-<script>
-(function(){
-  var cv=document.getElementById('sb'); if(!cv) return;
-  var ctx=cv.getContext('2d'), DPR=Math.min(2,window.devicePixelRatio||1), W=0, H=0;
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // scene targets per step: users (millions), valuation ($B), model level, label
-  var STEPS=[
-    {u:0,v:0,lvl:0,model:'',lab:'People using ChatGPT weekly'},
-    {u:1,v:0,lvl:1,model:'ChatGPT · Nov 2022',lab:'People using ChatGPT weekly'},
-    {u:100,v:0,lvl:2,model:'GPT-4 · Mar 2023',lab:'People using ChatGPT weekly'},
-    {u:500,v:0,lvl:4,model:'GPT-5 · Aug 2025',lab:'People using ChatGPT weekly'},
-    {u:1000,v:0,lvl:6,model:'GPT-6 · Sep 2026',lab:'People using OpenAI weekly'},
-    {u:1000,v:852,lvl:6,model:'GPT-6 · Sep 2026',lab:'People using OpenAI weekly'},
-    {u:1000,v:852,lvl:6,model:'',lab:'People using OpenAI weekly'},
-    {u:1000,v:852,lvl:6,model:'',lab:'People using OpenAI weekly',you:true}
-  ];
-  var MAXD=1000, dots=[], step=0, cur={u:0,v:0,lvl:0}, t0=performance.now();
-  for(var i=0;i<MAXD;i++){ var a=Math.random()*Math.PI*2; dots.push({a:a,r:0.25+Math.random()*0.75,sp:(0.15+Math.random()*0.5)*(Math.random()<.5?-1:1),sx:Math.cos(a)*1.6,sy:Math.sin(a)*1.6,p:0,wob:Math.random()*6.28}) }
-  function size(){ var b=cv.getBoundingClientRect(); W=b.width; H=b.height; cv.width=W*DPR; cv.height=H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0) }
-  function fmtU(m){ var r=Math.round(m); return r>=1000?(r/1000).toFixed(r%1000?1:0)+' billion':(r<1?'0':r+' million') }
-  function fmtV(b){ return b>=1000?'$'+(b/1000).toFixed(2)+'T':'$'+Math.round(b)+'B' }
-  function frame(now){
-    var tg=STEPS[step], k=reduce?1:0.06;
-    cur.u+=(tg.u-cur.u)*k; cur.v+=(tg.v-cur.v)*k; cur.lvl+=(tg.lvl-cur.lvl)*k;
-    ctx.clearRect(0,0,W,H);
-    var cx=W*0.5, cy=H*0.47, R=Math.min(W,H)*0.40, box=26+cur.lvl*5, time=(now-t0)/1000;
-    var showV=tg.v>0, gx=W-30, towerMax=H*0.62;
-    if(showV){ cx=W*0.42 }
-    // glow
-    var g=ctx.createRadialGradient(cx,cy,box*0.3,cx,cy,box*3.2); g.addColorStop(0,'rgba(139,92,246,'+(0.25+cur.lvl*0.05)+')'); g.addColorStop(1,'rgba(139,92,246,0)'); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,box*3.2,0,6.283); ctx.fill();
-    // dots
-    var n=Math.round(cur.u);
-    for(var i=0;i<MAXD;i++){ var d=dots[i]; var on=i<n; d.p+=( (on?1:0)-d.p )*(reduce?1:0.04);
-      if(d.p<0.01) continue;
-      var ang=d.a+(reduce?0:time*d.sp*0.25), rr=(box+8+d.r*(R-box-8))+Math.sin(time*0.8+d.wob)*3;
-      var tx=cx+Math.cos(ang)*rr, ty=cy+Math.sin(ang)*rr*0.78;
-      var x=cx+d.sx*W*0.6+(tx-(cx+d.sx*W*0.6))*d.p, y=cy+d.sy*H*0.6+(ty-(cy+d.sy*H*0.6))*d.p;
-      var you=tg.you&&i===7;
-      ctx.globalAlpha=you?1:0.35+0.55*d.p; ctx.fillStyle=you?'#ffffff':(i%7===0?'#C4B5FD':'#A78BFA');
-      ctx.beginPath(); ctx.arc(x,y,you?5+Math.sin(time*4)*1.5:1.6,0,6.283); ctx.fill();
-      if(you){ ctx.globalAlpha=0.5; ctx.strokeStyle='#fff'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(x,y,12+Math.sin(time*4)*3,0,6.283); ctx.stroke(); ctx.globalAlpha=1; ctx.fillStyle='#fff'; ctx.font='600 13px "Space Grotesk",sans-serif'; ctx.fillText('you',x+14,y+4) }
+  /* engraved seal */
+  function seal(el,kind){
+    var id='sp'+Math.random().toString(36).slice(2,7), mini=kind==='mini';
+    var top='THE SINGULARITY ACT', bot=kind==='stamp'?'SIGNED · ON RECORD':'ON RECORD FIRST';
+    var s='<svg viewBox="0 0 200 200" fill="none" stroke="currentColor" style="width:100%;height:100%;overflow:visible">';
+    if(mini){
+      s+='<circle cx="100" cy="100" r="94" stroke-width="9"/><circle cx="100" cy="100" r="74" stroke-width="3"/>';
+      for(var i=0;i<24;i++){ var a=i/24*Math.PI*2; s+='<line x1="'+(100+Math.cos(a)*60).toFixed(1)+'" y1="'+(100+Math.sin(a)*60).toFixed(1)+'" x2="'+(100+Math.cos(a)*70).toFixed(1)+'" y2="'+(100+Math.sin(a)*70).toFixed(1)+'" stroke-width="4"/>' }
+      s+='<text x="100" y="124" text-anchor="middle" font-family="Source Serif 4,Georgia,serif" font-weight="700" font-size="66" fill="currentColor" stroke="none">S</text></svg>';
+      el.innerHTML=s; return;
     }
-    ctx.globalAlpha=1;
-    // model box
-    ctx.fillStyle='#16112b'; ctx.strokeStyle='rgba(196,181,253,'+(0.5+cur.lvl*0.08)+')'; ctx.lineWidth=2;
-    roundRect(cx-box,cy-box,box*2,box*2,10); ctx.fill(); ctx.stroke();
-    ctx.fillStyle='#F4F1FF'; ctx.font='700 '+Math.max(10,Math.round(box*0.32))+'px "Space Grotesk",sans-serif'; ctx.textAlign='center'; ctx.fillText('AI',cx,cy+box*0.12);
-    ctx.font='500 '+Math.max(9,Math.round(box*0.2))+'px "Space Grotesk",sans-serif'; ctx.fillStyle='#BDB4DA'; ctx.fillText('model',cx,cy+box*0.42); ctx.textAlign='left';
-    // gold tower
-    if(cur.v>1){ var th=Math.max(4,cur.v/852*towerMax), tw=Math.min(54,W*0.09), tx0=gx-tw;
-      var gg=ctx.createLinearGradient(0,H*0.9-th,0,H*0.9); gg.addColorStop(0,'#FCD38A'); gg.addColorStop(1,'#B7791F');
-      ctx.fillStyle=gg; roundRect(tx0,H*0.9-th,tw,th,6); ctx.fill();
-      ctx.fillStyle='#FCD38A'; ctx.font='700 14px "Space Grotesk",sans-serif'; ctx.textAlign='right'; ctx.fillText('company value',gx,H*0.9+18); ctx.textAlign='left'; }
-    // HUD
-    document.getElementById('hud-av').textContent=fmtU(cur.u);
-    document.getElementById('hud-bv').textContent=fmtV(cur.v);
-    document.getElementById('hud-b').style.opacity=showV?1:0;
-    requestAnimationFrame(frame);
+    s+='<defs><path id="'+id+'t" d="M100,100 m-72,0 a72,72 0 1,1 144,0"/><path id="'+id+'b" d="M100,100 m-80,0 a80,80 0 1,0 160,0"/></defs>';
+    s+='<circle cx="100" cy="100" r="98" stroke-width="2.6"/><circle cx="100" cy="100" r="93" stroke-width=".8"/>';
+    for(var j=0;j<96;j++){ var b=j/96*Math.PI*2; s+='<line x1="'+(100+Math.cos(b)*93).toFixed(2)+'" y1="'+(100+Math.sin(b)*93).toFixed(2)+'" x2="'+(100+Math.cos(b)*98).toFixed(2)+'" y2="'+(100+Math.sin(b)*98).toFixed(2)+'" stroke-width=".7"/>' }
+    s+='<circle cx="100" cy="100" r="60" stroke-width="1.6"/><circle cx="100" cy="100" r="56" stroke-width=".7"/>';
+    for(var k=0;k<60;k++){ var c=k/60*Math.PI*2; s+='<line x1="'+(100+Math.cos(c)*38).toFixed(2)+'" y1="'+(100+Math.sin(c)*38).toFixed(2)+'" x2="'+(100+Math.cos(c)*(k%2?50:54)).toFixed(2)+'" y2="'+(100+Math.sin(c)*(k%2?50:54)).toFixed(2)+'" stroke-width=".9"/>' }
+    [180,0].forEach(function(d){ var a=d*Math.PI/180, x=100+Math.cos(a)*76, y=100+Math.sin(a)*76; s+='<path transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') scale(1.1)" d="M0-5l1.5 3.4 3.6.4-2.7 2.4.8 3.6L0 2.9-3.2 4.8l.8-3.6-2.7-2.4 3.6-.4z" fill="currentColor" stroke="none"/>' });
+    s+='<circle cx="100" cy="100" r="36" stroke-width="1.4" fill="none"/>';
+    s+='<text x="100" y="108" text-anchor="middle" font-family="Source Serif 4,Georgia,serif" font-weight="700" font-size="27" letter-spacing="1" fill="currentColor" stroke="none">S·A</text>';
+    s+='<text x="100" y="124" text-anchor="middle" font-family="Public Sans,sans-serif" font-weight="700" font-size="7.5" letter-spacing="2.2" fill="currentColor" stroke="none">MMXXVI</text>';
+    s+='<text font-family="Public Sans,sans-serif" font-weight="800" font-size="13" letter-spacing="3.4" fill="currentColor" stroke="none"><textPath href="#'+id+'t" startOffset="50%" text-anchor="middle">'+top+'</textPath></text>';
+    s+='<text font-family="Public Sans,sans-serif" font-weight="800" font-size="11" letter-spacing="3.2" fill="currentColor" stroke="none"><textPath href="#'+id+'b" startOffset="50%" text-anchor="middle" dominant-baseline="hanging">'+bot+'</textPath></text>';
+    el.innerHTML=s+'</svg>';
   }
-  function roundRect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
-  function setStep(s){ step=s; var tg=STEPS[s]; document.getElementById('hud-al').textContent=tg.lab;
-    var m=document.getElementById('hud-model'); if(tg.model){m.textContent=tg.model; m.className='hud-model show'} else m.className='hud-model';
-    [].forEach.call(document.querySelectorAll('.sstep'),function(el){el.classList.toggle('on',+el.dataset.s===s)}); }
-  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) setStep(+e.target.dataset.s) }) },{rootMargin:(window.innerWidth<900?'-66% 0px -18% 0px':'-45% 0px -45% 0px')});
-  [].forEach.call(document.querySelectorAll('.sstep'),function(el){io.observe(el)});
-  size(); window.addEventListener('resize',size); setStep(0); requestAnimationFrame(frame);
-})();
+  [].forEach.call(document.querySelectorAll('[data-seal]'),function(el){ seal(el,el.dataset.seal) });
 
-document.getElementById("g-more").addEventListener("toggle",function(){window.dispatchEvent(new Event("resize"))});
-</script>
-<script>
-(function(){var g=document.getElementById('g-data');if(g)g.addEventListener('toggle',function(){setTimeout(function(){window.dispatchEvent(new Event('resize'))},60)})})();
-</script>
-<script>
-(function(){
-  var hv=document.getElementById('hv'), snd=document.getElementById('snd');
-  if(hv&&snd){ snd.addEventListener('click',function(){ if(hv.muted){hv.muted=false;hv.currentTime=0;hv.loop=false;hv.play();snd.textContent='🔇 Mute'} else {hv.muted=true;snd.textContent='🔊 Watch with sound'} });
-    hv.addEventListener('ended',function(){hv.muted=true;hv.loop=true;hv.play();snd.textContent='🔊 Watch with sound'});
-    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){hv.removeAttribute('autoplay');hv.pause()} }
-})();
-</script>
-<script>
-(function(){
-  var h=document.getElementById('hrs'), y=document.getElementById('yrs'), rt=document.getElementById('rate'); if(!h) return;
-  function f(n){return n.toLocaleString('en-US')}
-  function u(){ var hv=+h.value, yv=+y.value, r=+rt.value, tot=hv*52*yv, wk=Math.round(tot/40);
-    document.getElementById('hrs-v').textContent=hv+(hv===1?' hour':' hours');
-    document.getElementById('yrs-v').textContent=yv+(yv===1?' year':' years');
-    document.getElementById('rate-v').textContent='$'+r+' / hour';
-    document.getElementById('tot').textContent=f(tot)+' hours';
-    document.getElementById('wk').textContent="That's "+f(wk)+' full working week'+(wk===1?'':'s')+'.';
-    document.getElementById('val').textContent='$'+f(tot*r); var cg=document.getElementById('calc-go-v'); if(cg) cg.textContent='$'+f(tot*r);
-    document.getElementById('vmath').textContent=f(tot)+' h × $'+r;
-    try{ localStorage.setItem('uv_calc',JSON.stringify({hpw:hv,yrs:yv,rate:r})) }catch(e){} }
-  [h,y,rt].forEach(function(i){i.addEventListener('input',u)}); u();
-})();
-</script>
-<script>
-/* v20: live prompt ticker, count-up stats, gentle reveal */
-(function(){
-  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var live=document.getElementById('sb-live'), rate=2.5e9/86400, t0=Date.now();
-  function tick(){ if(live) live.textContent=Math.floor((Date.now()-t0)/1000*rate).toLocaleString('en-US') }
-  if(live){ tick(); setInterval(tick, still?1000:80) }
-  function fmt(v,d){ return d?v.toFixed(d):Math.round(v).toLocaleString('en-US') }
-  function run(el){ var to=+el.dataset.to, d=+(el.dataset.dec||0), suf=el.dataset.suf||'';
-    if(still){ el.textContent=fmt(to,d)+suf; return }
-    var start=null; function step(ts){ if(!start) start=ts; var p=Math.min(1,(ts-start)/1400), e=1-Math.pow(1-p,3);
-      el.textContent=fmt(to*e,d)+suf; if(p<1) requestAnimationFrame(step) } requestAnimationFrame(step) }
-  var items=[].slice.call(document.querySelectorAll('.reveal-up')), counts=[].slice.call(document.querySelectorAll('.count'));
-  if(!('IntersectionObserver' in window)){ items.forEach(function(e){e.classList.add('in')}); return }
-  counts.forEach(function(c){ c.textContent=fmt(0,+(c.dataset.dec||0))+(c.dataset.suf||'') });
-  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; e.target.classList.add('in');
-    var c=e.target.querySelector('.count'); if(c) run(c); io.unobserve(e.target) }) },{threshold:.25});
-  items.forEach(function(e){ io.observe(e) });
+  /* guilloche rosettes */
+  [].forEach.call(document.querySelectorAll('svg[data-gl]'),function(svg){
+    var p=svg.dataset.gl.split(',').map(Number), k=p[0]*2, m=p[1], amp=p[2], lines=Math.round(p[3]*1.8), out='';
+    for(var L=0;L<lines;L++){ var ph=L/lines*Math.PI*2, d='';
+      for(var t=0;t<=720;t++){ var a=t/720*Math.PI*2, r=64+amp*8*Math.sin(k*a+ph)+amp*4*Math.cos(m*k*a-ph*2);
+        d+=(t?'L':'M')+(Math.cos(a)*r).toFixed(1)+' '+(Math.sin(a)*r).toFixed(1) }
+      out+='<path d="'+d+'Z"/>' }
+    out+='<circle r="97" fill="none" stroke="currentColor" stroke-width=".4"/><circle r="92" fill="none" stroke="currentColor" stroke-width=".3"/><circle r="30" fill="none" stroke="currentColor" stroke-width=".4"/>';
+    svg.innerHTML=out; svg.setAttribute('height',svg.getAttribute('height')||'100%');
+    svg.style.aspectRatio='1/1';
+  });
+
+  var today=new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+  [].forEach.call(document.querySelectorAll('.date-mirror'),function(e){ e.textContent=today });
+
+  /* calculator */
+  var hrs=$('hrs'),yrs=$('yrs'),rate=$('rate');
+  function calc(){ var h=+hrs.value,y=+yrs.value,r=+rate.value,t=h*52*y,v=t*r;
+    $('hrs-v').textContent=h+(h===1?' hour':' hours'); $('yrs-v').textContent=y+(y===1?' year':' years'); $('rate-v').textContent='$'+r+' / hour';
+    $('tot').textContent=fmt(t); $('val').textContent='$'+fmt(v); $('calc-go-v').textContent='$'+fmt(v);
+    try{ localStorage.setItem('uv_calc',JSON.stringify({hpw:h,yrs:y,rate:r})) }catch(e){} }
+  [hrs,yrs,rate].forEach(function(i){ i.addEventListener('input',calc) });
+  try{ var c=JSON.parse(localStorage.getItem('uv_calc')||'null'); if(c){ if(c.hpw) hrs.value=c.hpw; if(c.yrs) yrs.value=c.yrs; if(c.rate) rate.value=c.rate } }catch(e){}
+  calc();
+
+  var t0=Date.now(), per=2.5e9/86400000;
+  setInterval(function(){ $('live').textContent=fmt(Math.floor((Date.now()-t0)*per)) },90);
+
+  var nm=$('s-name');
+  nm.addEventListener('input',function(){ var v=nm.value.trim(); [].forEach.call(document.querySelectorAll('.sig-mirror'),function(e){ e.textContent=v||'Your name here'; e.classList.toggle('ph',!v) }) });
+
+  var ok=function(e){return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)};
+  $('sign-form').addEventListener('submit',function(e){
+    e.preventDefault(); var n=nm.value.trim(), m=$('s-email').value.trim(), p=$('s-phone').value.trim(), err=$('s-err');
+    if(n.split(/\s+/).length<2){ err.textContent='Please enter your first and last name.'; nm.focus(); return }
+    if(!ok(m)){ err.textContent='Please enter a valid email.'; $('s-email').focus(); return }
+    err.textContent='';
+    try{ var s=JSON.parse(localStorage.getItem('uv_app2')||'null')||{}; if(!s.submitted){ s.details=Object.assign(s.details||{},{name:n,email:m}); if(p) s.details.phone=p; s.actSigned=1; localStorage.setItem('uv_app2',JSON.stringify(s)) } }catch(x){}
+    ev('act_sign_submit','home');
+    $('stamp').classList.add('on');
+    if(innerWidth<980) document.querySelector('.charter .sigrow').scrollIntoView({behavior:'smooth',block:'center'});
+    setTimeout(function(){ location.href='/register/#start' }, innerWidth<980?1700:1000);
+  });
+
+  $('brief-form').addEventListener('submit',function(e){
+    e.preventDefault(); var f=e.target, i=f.querySelector('input'), msg=f.parentNode.querySelector('.msg'), m=i.value.trim();
+    if(!ok(m)){ msg.textContent='Please enter a valid email.'; return }
+    if(!LIVE){ msg.textContent='Preview: on the live site this saves you to the briefing list.'; return }
+    msg.textContent='Saving…';
+    fetch(SB+'participants',{method:'POST',headers:{'Content-Type':'application/json',apikey:K,Authorization:'Bearer '+K,Prefer:'return=minimal'},body:JSON.stringify({email:m,updates_opt_in:true,via:UV.via&&UV.via(),source:('act-briefing:/|'+(UV.srcTag?UV.srcTag():'direct')).slice(0,200)})})
+      .then(function(r){ if(r.ok||r.status===409){ msg.textContent="You're on the list. The first briefing lands in your inbox soon."; i.value=''; ev('join_submit','act-briefing') } else msg.textContent='Something went wrong. Please try again.' },function(){ msg.textContent='Connection problem. Please try again.' });
+  });
+
+  function countUp(b){ var to=+b.dataset.count, dec=+(b.dataset.dec||0), suf=b.dataset.suf||'', t1=performance.now();
+    (function f(t){ var k=Math.min(1,(t-t1)/1200), e=1-Math.pow(1-k,3); b.textContent=(to*e).toFixed(dec)+suf; if(k<1) requestAnimationFrame(f) })(t1) }
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){ es.forEach(function(x){ if(!x.isIntersecting) return; var el=x.target;
+      el.classList.add('in'); var b=el.querySelector('[data-count]'); if(b&&!reduce) countUp(b);
+      if(el.id==='track'){ var f=$('track-fill'); if(innerWidth>900) f.style.width='calc(25% - 4px)'; else f.style.height='26%' }
+      io.unobserve(el) }) },{rootMargin:'0px 0px -10% 0px'}):null;
+  [].forEach.call(document.querySelectorAll('.reveal,#track'),function(el){ io?io.observe(el):el.classList.add('in') });
+  addEventListener('hashchange',function(){ [].forEach.call(document.querySelectorAll('.reveal'),function(el){ el.classList.add('in') }) });
+
+  var bar=$('mbar'), sign=$('sign'), prog=$('prog');
+  addEventListener('scroll',function(){ var h=document.documentElement, y=scrollY, r=sign.getBoundingClientRect();
+    prog.style.width=Math.min(100,y/(h.scrollHeight-innerHeight)*100)+'%';
+    bar.classList.toggle('on', y>560 && !(r.top<innerHeight && r.bottom>0)) },{passive:true});
+
+  var cv=$('dots'), cx=cv.getContext('2d'), N=144, cols=12;
+  var stages=[{y:'2021',u:0,v:'$29B'},{y:'2022',u:1,v:'$29B'},{y:'2023',u:10,v:'$86B'},{y:'2025',u:70,v:'$300B'},{y:'2026',u:120,v:'$852B'},{y:'2026',u:120,v:'$852B'}];
+  var shown=0, target=0, you=false;
+  function size(){ var d=devicePixelRatio||1, w=cv.clientWidth; cv.width=w*d; cv.height=w*d; cx.setTransform(d,0,0,d,0,0); draw() }
+  function draw(){ var w=cv.clientWidth, g=w/cols, r=g*.32; cx.clearRect(0,0,w,w);
+    for(var i=0;i<N;i++){ var x=(i%cols+.5)*g, y=(Math.floor(i/cols)+.5)*g; cx.beginPath(); cx.arc(x,y,r,0,7);
+      if(you&&i===N-1){ cx.fillStyle='#E5484D'; cx.fill(); cx.lineWidth=2; cx.strokeStyle='#fff'; cx.stroke(); cx.font='700 11px Public Sans,sans-serif'; cx.fillStyle='#fff'; cx.textAlign='right'; cx.fillText('YOU',x-r-6,y+4); continue }
+      cx.fillStyle=i<shown?'#C9D5E8':'rgba(255,255,255,.07)'; cx.fill() } }
+  function go(i){ var s=stages[i]; target=s.u; you=i>=5; $('d-year').textContent=s.y; $('d-users').textContent=s.u?(s.u>=100?(s.u/100).toFixed(1)+'B':(s.u*10)+'M'):'0'; $('d-val').textContent=s.v;
+    [].forEach.call(document.querySelectorAll('#tl div'),function(d){ d.style.opacity=(+d.dataset.i<=i)?1:.35 }) }
+  function tick(){ if(shown<target) shown=Math.min(target,shown+2); else if(shown>target) shown=Math.max(target,shown-4); draw(); requestAnimationFrame(tick) }
+  size(); addEventListener('resize',size); go(0); requestAnimationFrame(tick);
+  var tio='IntersectionObserver' in window?new IntersectionObserver(function(es){ es.forEach(function(x){ if(x.isIntersecting) go(+x.target.dataset.i) }) },{rootMargin:'-45% 0px -45% 0px'}):null;
+  [].forEach.call(document.querySelectorAll('#tl div'),function(d){ if(tio) tio.observe(d); d.addEventListener('mouseenter',function(){ go(+d.dataset.i) }) });
+  if(!tio||reduce) go(5);
+
+  if(LIVE){ var s=document.createElement('script'); s.src='/movement/assets/uv-common.js?v=14'; s.defer=true; document.body.appendChild(s) }
 })();
 </script>
 </body>

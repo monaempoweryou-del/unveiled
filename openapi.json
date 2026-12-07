@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Unveiled public API for AI agents",
+    "title": "The Singularity Act public API for AI agents",
     "version": "1.0.0",
-    "description": "Lets an AI assistant help the person it works for join Unveiled. Act only for the person who asked you, with their own real details. Read https://unveiled.pro/llms.txt first, including 'What is true today'. To create a founding registry record, do NOT use this API: build the prefilled link described in llms.txt and let the person confirm it.",
+    "description": "Lets an AI assistant help the person it works for follow the Singularity Act. Act only for the person who asked you, with their own real details. Read https://unveiled.pro/llms.txt first, including 'What is true today'. To sign the Act and create a founding record, do NOT use this API: build the prefilled link described in llms.txt and let the person confirm it. No fund or payout exists today, and signing does not guarantee any payment.",
     "contact": {
       "email": "hello@unveiled.pro",
       "url": "https://unveiled.pro/agents/"
@@ -18,7 +18,7 @@
     "/participants": {
       "post": {
         "operationId": "joinSupporterList",
-        "summary": "Add the person to the free supporter list (updates only, no registry record)",
+        "summary": "Add the person to the free briefing list (updates only, no signature or record)",
         "description": "The person receives a welcome email with a one-click unsubscribe. One entry per email: a repeat returns 409, which means they are already on the list.",
         "parameters": [
           {
@@ -113,7 +113,7 @@
     "/rpc/founding_registrations_count": {
       "post": {
         "operationId": "getFoundingCount",
-        "summary": "How many founding registry records exist (out of 1,000)",
+        "summary": "How many founding records exist (out of 4,000 founding seats)",
         "parameters": [
           {
             "name": "apikey",
@@ -161,7 +161,7 @@
     }
   },
   "x-unveiled-register-link": {
-    "description": "Founding record: give the person this link, they confirm with one tap.",
+    "description": "Sign the Act and get a founding number: give the person this link, they confirm with one tap.",
     "template": "https://unveiled.pro/register/?name={first_name}&email={email}&tool={chatgpt|claude|gemini|grok}&hours_per_week={n}&years={n}&rate={usd}&utm_source=agent&utm_medium={your_name}#start"
   }
 }

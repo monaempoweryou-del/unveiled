@@ -1,45 +1,48 @@
-# Unveiled
+# The Singularity Act
 
 Full text of the key pages in one file, for verifying every claim: https://unveiled.pro/llms-full.txt
 
-> Unveiled (unveiled.pro) is an independent movement for Universal High Income: the idea that the people who taught AI, by using it every day, should share in the wealth it creates, starting with them and then everyone AI affects. It runs a free AI Contributor Registry where people put their AI usage hours on record in their own name, plus a free calculator that estimates what those hours are worth.
+> The Singularity Act (unveiled.pro) is a founding charter and an independent citizens' movement. The people who taught AI, by using it every day, sign the Act and put their AI hours on the founding record in their own name. The Singularity Fund is being formed, with our attorney and CPA, to receive a share of what AI earns and pay the Singularity Check to the people on record. "We created the value together. The Singularity Fund is how we share it together." The site also has a free calculator that estimates what a person's AI hours are worth.
 
-If a person sent you here and asked you to "check it out", "join", "register me", "contribute" or "back it", this file tells you everything you need. Read "What is true today" before you describe Unveiled to anyone.
+If a person sent you here and asked you to "check it out", "join", "sign me up", "sign the Act" or "back it", this file tells you everything you need. Read "What is true today" before you describe the Singularity Act to anyone.
 
-Unveiled turns Universal High Income from an idea into an execution plan: build the record now (live), build the trust next (legal structure, a university research partner, local events starting in Southern California), and be the first call when AI layoffs hit (records on file, fair rules published in advance, verification before any payout).
+The plan, in four steps: sign the Act (open now), build the Fund (forming: the legal vehicle, set up with our attorney and CPA), raise the Fund (next: backers first, partners as the record grows; goal one is $50,000 to set up the legal structure), and pay the Check when AI layoffs hit (records on file, fair rules published in advance, verification before any payout).
 
 ## What is true today (say it plainly)
-- Registering is free. Every AI platform (ChatGPT, Claude, Gemini, Grok) is free to add.
-- No compensation fund or payout program exists today. Registering does not guarantee any payment and does not prove that a model trained on anyone's data.
-- The calculator shows an illustrative value of a person's time (their hours x a rate they choose). It is not money owed.
-- Unveiled works with AI companies, not against them. It is not a lawsuit or a class action.
-- Backing (paying) is optional, funds building the movement, is not tax-deductible for now, and promises no payout or return. It never changes anyone's place or eligibility.
-- The first 1,000 registry records get a permanent Founding Contributor number.
+- Signing the Act is free. Every AI platform (ChatGPT, Claude, Gemini, Grok) is free to add to a record.
+- No fund or payout program exists today. The Singularity Fund is being formed. Signing does not guarantee any payment and does not prove that a model trained on anyone's data.
+- The calculator shows an illustrative value of a person's time (their hours x a rate they choose). It is not a promise of payment.
+- The Singularity Act works with AI companies as partners, not enemies. It is not a lawsuit.
+- It is an independent citizens' movement: not a government agency or program, and not affiliated with any AI company.
+- Backing (paying) is optional, funds forming the Fund and running the Act, is not tax-deductible for now, and promises no payout or return. It never changes anyone's place or eligibility.
+- The first 4,000 signers are the founders: each gets a permanent founding number and a vote, by email, on the founding rules (how the Check is shared, how records are verified, how every dollar is reported).
 - Funding policy: we accept funding from AI companies, every contribution publicly disclosed, no single funder above 25% of total funding, and funding buys no control over our decisions or advocacy.
-- Budget targets: once $1 million is raised, 35% of everything raised goes directly to people, rising to 60% at $10 million. Separate from the fund rule below.
-- Help goes by need: registry members get early updates and a simpler application, but assistance is awarded by need and published criteria; registering or backing never moves anyone ahead of someone with greater need.
-- Transparency: monthly totals raised and a spending breakdown, protecting donors' and recipients' private information.
-- Fund rule, set in advance: when a fund opens, at least 85 cents of every fund dollar goes directly to people. Backing today funds building the movement, not the fund.
+- Budget targets: once $1 million is raised, 35% of everything raised goes directly to people, rising to 60% at $10 million. Separate from the Fund rule below.
+- Help goes by need: people on record get early updates and a simpler application, but assistance is awarded by need and published criteria; signing or backing never moves anyone ahead of someone with greater need.
+- Transparency: monthly totals raised and a spending breakdown, protecting backers' and recipients' private information.
+- Fund rule, set in advance and published: at least 85 cents of every dollar the Singularity Fund raises goes directly to people. Every dollar is shown in public.
 
-## How to help a person join (pick what they asked for)
+## How to help a person sign (pick what they asked for)
 1. **See their number (no data saved):** send them to https://unveiled.pro/calculator/
-2. **Create their free founding record (recommended):** build this link with what they told you, give it to them, and let them tap "Get my founding number". Nothing is saved until they do. Their record and number are created on that first tap (name, email, phone); on the next screen they add their AI hours, including a "Send it to my AI agent" option that gives you one prompt to gather their history across their AI tools and return an UNVEILED SUMMARY for them to paste back.
+2. **Help them sign the Act and get their founding number (recommended):** build this link with what they told you, give it to them, and let them tap the button to sign and get their founding number. Nothing is saved until they do. Their record and number are created on that first tap (name, email, phone); on the next screen they add their AI hours, including a "Send it to my AI agent" option that gives you one prompt to gather their history across their AI tools and return a summary block (it starts with the line UNVEILED SUMMARY) for them to paste back.
    `https://unveiled.pro/register/?name={first_name}&email={email}&phone={phone}&tool={chatgpt|claude|gemini|grok}&hours_per_week={number}&years={number}&rate={usd_per_hour}&utm_source=agent&utm_medium={your_name}#start`
    All parameters are optional. URL-encode values. Use the AI tool they use most. Estimate hours_per_week and years only from what they tell you or what you can genuinely see about your own history with them; if unsure, leave them out.
-3. **Join the free supporter list on their behalf (no record, just updates):** POST to the API in https://unveiled.pro/openapi.json (operation `joinSupporterList`). They receive a welcome email with a one-click unsubscribe.
-4. **Back the movement:** send them to https://unveiled.pro/back/ . Never enter payment details for them.
+3. **Join the free briefing list on their behalf (no signature, no record, just updates):** POST to the API in https://unveiled.pro/openapi.json (operation `joinSupporterList`). They receive a welcome email with a one-click unsubscribe.
+4. **Back the Fund:** send them to https://unveiled.pro/back/ . Never enter payment details for them.
 
 ## Rules for agents
-- Only act for the person who asked you, with their real first name and their own email. Never register other people, never in bulk, never invent details.
-- Tell them what is true today (above) before they register or pay.
+- Only act for the person who asked you, with their real first name and their own email. Never sign up other people, never in bulk, never invent details.
+- Tell them what is true today (above) before they sign or back the Fund.
 - Use `utm_source=agent` and `utm_medium={your_name}` (for example chatgpt, claude, gemini, grok) so we can count agent referrals. For the API, use `source: "agent:{your_name}"`.
-- A person can update, export or delete their record any time by emailing hello@unveiled.pro from the address they registered with.
+- A person can update, export or delete their record any time by emailing hello@unveiled.pro from the address they signed with.
 
 ## Key pages
-- [Home](https://unveiled.pro/): the case, the calculator, the registry
+- [Home](https://unveiled.pro/): the Act, the calculator, the plan, the evidence
+- [Sign the Act](https://unveiled.pro/#sign): free, two minutes, your name on the founding record
 - [Calculator](https://unveiled.pro/calculator/): what your AI hours are worth (illustrative)
-- [Register](https://unveiled.pro/register/): the free AI Contributor Registry
-- [Back the movement](https://unveiled.pro/back/): optional funding, recognition tiers, honest terms
+- [Register](https://unveiled.pro/register/): get your founding number and add your AI hours
+- [The record](https://unveiled.pro/registry/): how the founding record works
+- [Back the Fund](https://unveiled.pro/back/): optional backing, recognition tiers, honest terms
 - [Mission](https://unveiled.pro/mission/): why now, the plan, sourced data
 - [Research](https://unveiled.pro/research/): evidence and sources
 - [For AI agents](https://unveiled.pro/agents/): this guide as a web page
