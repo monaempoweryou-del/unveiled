@@ -11,9 +11,9 @@
 <meta property="og:site_name" content="The Singularity Act">
 <meta property="og:title" content="The Singularity Act: all of us built AI. Sign the Act.">
 <meta property="og:description" content="Every question, every correction, every late-night session taught AI how the world works. The Singularity Act puts the people who built it on record. The first 4,000 signers write the rules.">
-<meta property="og:image" content="https://unveiled.pro/movement/assets/og-act.jpg">
+<meta property="og:image" content="https://unveiled.pro/movement/assets/og-act-v2.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="movement/assets/favicon.png">
+<link rel="icon" href="movement/assets/favicon.png?v=3"><link rel="apple-touch-icon" href="/movement/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
@@ -692,6 +692,7 @@ p{text-wrap:pretty}
 
   /* engraved seal */
   function seal(el,kind){
+    if(kind!=='stamp'){ el.innerHTML='<img src="/movement/assets/'+(kind==='mini'?'sa-icon':'sa-logo')+'.png" alt="" style="width:100%;height:100%;display:block">'; el.style.mixBlendMode='normal'; el.style.transform='none'; el.style.opacity='1'; return }
     var id='sp'+Math.random().toString(36).slice(2,7), mini=kind==='mini';
     var top='THE SINGULARITY ACT', bot=kind==='stamp'?'SIGNED · ON RECORD':'ON RECORD FIRST';
     var s='<svg viewBox="0 0 200 200" fill="none" stroke="currentColor" style="width:100%;height:100%;overflow:visible">';
