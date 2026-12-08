@@ -64,7 +64,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .snav-mp a[aria-current]{color:var(--violet)}
 .snav-mp .btn{margin-top:14px;border:0;font-size:17px;color:#fff}
 @media(max-width:899px){.snav .wrap{height:54px}.snav-logo img{height:19px}}
-@media(min-width:900px){.snav-links{display:flex}.snav-cta{display:inline-flex}.snav-m{display:none}}
+@media(min-width:1080px){.snav-links{display:flex;gap:22px}.snav-cta{display:inline-flex}.snav-m{display:none}}
 
 /* ---------- footer ---------- */
 footer.sfoot{background:var(--ink);color:#D8CEB8;padding:64px 0 120px;font-size:15px}
