@@ -328,6 +328,13 @@ p{text-wrap:pretty}
 .mbar span b{color:#fff}
 .mbar .btn{padding:14px 18px;font-size:15px;flex-shrink:0;background:#fff;color:var(--ink)}
 @media(max-width:760px){.mbar{display:flex}}
+.signed{display:grid;gap:16px;padding:20px 28px 28px}.signed[hidden],.signed-next[hidden]{display:none}
+.signed-no{margin:0;padding:12px 14px;border:1px dashed #C4B89D;background:#F6F2E8;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
+.signed-no span{color:#4A5466;text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:700;align-self:center}
+.signed-no b{font-family:'Public Sans',sans-serif;color:#0E1A2B}
+.signed-next h4{font-family:'Source Serif 4',Georgia,serif;font-size:22px;margin:0 0 6px;color:#16325C}
+.signed-next p{margin:0 0 14px;color:#4A5466}
+.signed-next .btn{margin:0 8px 8px 0}
 </style>
 </head>
 <body>
@@ -415,7 +422,7 @@ p{text-wrap:pretty}
   <div class="wrap" style="position:relative">
     <div class="mark"><b>Preamble</b></div>
     <p class="reveal">Every question we asked it, every correction, every late-night session taught it how the world works. That shared knowledge became the engine of the AI explosion. We created the value together. The Singularity Fund is how we share it together: built in the open, paying the Singularity Check, so help reaches people before they are hungry, not after. Of course the people who built it should share in it.</p>
-    <div class="cta-in"><a class="btn" href="#sign">Support the Act, and be part of building it</a></div>
+    <div class="cta-in"><a class="btn" href="#sign">Sign the Act, and be part of building it</a></div>
   </div>
 </section>
 
@@ -525,16 +532,26 @@ p{text-wrap:pretty}
         </div></div>
       </article>
       <div class="sign" id="sign">
-        <div class="sign-head"><small>Founding signature</small><h3>Sign the Act</h3><p>Free. Two minutes. Your name goes on the founding record.</p></div>
+        <div class="sign-head"><small>Founding signature</small><h3 id="sign-head-h">Sign the Act</h3><p id="sign-head-p">Free. Two minutes. Your name goes on the founding record.</p></div>
         <div class="seats"><b>4,000</b><span>founding seats. Founders vote on the rules, by email, before the Fund documents are written.</span></div>
         <form id="sign-form" novalidate>
           <label>Full name<input id="s-name" type="text" autocomplete="name" placeholder="First and last name" required maxlength="100"></label>
           <label>Email<input id="s-email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="320"></label>
-          <label>Phone <small>(for texts)</small><input id="s-phone" type="tel" autocomplete="tel" placeholder="(555) 555-5555" maxlength="30"><p class="why">A text is the fastest way to reach you. You can also add it on the next step.</p></label>
+          <label>Phone<input id="s-phone" type="tel" autocomplete="tel" placeholder="(555) 555-5555" maxlength="30" required><p class="why">A text is the fastest way to reach you with founding votes and news.</p></label>
           <p class="err" id="s-err" aria-live="polite"></p>
           <button class="btn btn-red" type="submit"><svg><use href="#i-pen"/></svg>Sign and get my founding number</button>
-          <p class="fine">Next: lock in your founding number, then add your hours whenever you're ready.</p>
+          <p class="fine">Your signature creates your founding number and signs you up for founder updates by email. No password. Unsubscribe, update or delete anytime.</p>
         </form>
+        <div class="signed" id="signed" hidden>
+          <p class="signed-no"><span>Founding record</span><b id="signed-no"></b></p>
+          <div class="signed-next" id="signed-next">
+            <h4>Next: put your AI hours on record.</h4>
+            <p>It takes about five minutes with your own AI assistant. Your hours turn your signature into evidence, and give all of us a stronger case at the table.</p>
+            <a class="btn btn-red" href="/register/#hours" data-ev="signed_log_hours">Log my AI hours</a>
+            <a class="btn btn-line" href="/back/?from=sign" data-ev="signed_not_now">Not now</a>
+          </div>
+          <div class="signed-next" id="signed-done" hidden><h4>Your hours are on the record too.</h4><p>Thank you. Share the Act with one person who uses AI as much as you do.</p><a class="btn btn-line" href="/register/#done">See my founding record</a></div>
+        </div>
         <div class="gets">
           <div><svg><use href="#i-check"/></svg><span><b>A founding number with your name on it.</b> Proof you were here at the start.</span></div>
           <div><svg><use href="#i-check"/></svg><span><b>A founding vote on the rules,</b> by email.</span></div>
@@ -569,7 +586,7 @@ p{text-wrap:pretty}
       <div class="fill" id="track-fill"></div>
       <div class="stop now"><div class="dot">01</div><div><span class="chip">Open now</span><h3>Sign the Act</h3><p>The record: thousands of people, their hours, and their founding votes on the rules.</p></div></div>
       <div class="stop next"><div class="dot">02</div><div><span class="chip">Forming</span><h3>Build the Fund</h3><p>The legal vehicle, set up with our attorney and CPA on one published rule: <b>at least 85 cents of every dollar goes directly to people.</b></p></div></div>
-      <div class="stop"><div class="dot">03</div><div><span class="chip">Next</span><h3>Raise the Fund</h3><p>Backers first, partners as the record grows. <b>Goal one: $50,000</b> to set up the legal structure. <a href="/back/" style="color:var(--navy);font-weight:700">Back it →</a></p></div></div>
+      <div class="stop"><div class="dot">03</div><div><span class="chip">Next</span><h3>Raise the Fund</h3><p>Backers first, partners as the record grows. <b>Goal one: $50,000</b> to set up the legal structure.</p></div></div>
       <div class="stop end"><div class="dot">04</div><div><span class="chip">When layoffs hit</span><h3>Pay the Check</h3><p>The people on record are the people we can reach on day one. No cold start while families are in crisis.</p></div></div>
     </div>
     <div class="status"><i>Where things stand</i><span>No fund or payout program exists today, and signing does not guarantee any payment. <b>The Act is being signed, the Fund is being formed,</b> and we report every step as it happens.</span></div>
@@ -644,7 +661,7 @@ p{text-wrap:pretty}
     <div class="seal-f" data-seal="final" aria-hidden="true"></div>
     <h2>We built it together. Now we put it on record together.</h2>
     <p>The Singularity Act is open. 4,000 founding seats. Free, two minutes, and your vote on the rules.</p>
-    <div class="row-cta"><a class="btn" href="#sign">Sign the Act</a><a class="btn btn-line" href="/back/">Back the Fund</a></div>
+    <div class="row-cta"><a class="btn" href="#sign">Sign the Act</a><a class="btn btn-line" href="#calc">Price my hours</a></div>
   </div>
 </section>
 
@@ -731,16 +748,40 @@ p{text-wrap:pretty}
   nm.addEventListener('input',function(){ var v=nm.value.trim(); [].forEach.call(document.querySelectorAll('.sig-mirror'),function(e){ e.textContent=v||'Your name here'; e.classList.toggle('ph',!v) }) });
 
   var ok=function(e){return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)};
+  function recNo(){var c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',o='';for(var i=0;i<8;i++)o+=c[Math.floor(Math.random()*c.length)];return 'UVR-'+o}
+  function genTok(){ var a=new Uint8Array(18); try{ crypto.getRandomValues(a) }catch(e){ for(var i=0;i<a.length;i++) a[i]=Math.floor(Math.random()*256) } return Array.prototype.map.call(a,function(b){return ('0'+b.toString(16)).slice(-2)}).join('') }
+  function srcTag(){ var src; try{ var q=new URLSearchParams(location.search), u=['utm_source','utm_medium','utm_campaign','utm_content'].map(function(k){return q.get(k)||''}); if(u[0]||q.get('src')){ src=u[0]?u.join('/'):q.get('src'); localStorage.setItem('uv_src',JSON.stringify({v:src.slice(0,180),t:Date.now()})) } else { var o=JSON.parse(localStorage.getItem('uv_src')||'null'); src=o&&o.v?o.v:(document.referrer?document.referrer.split('/')[2]:'direct') } }catch(e){ src='direct' } return String(src).slice(0,180) }
+  function HH(){ return {'Content-Type':'application/json',apikey:K,Authorization:'Bearer '+K,Prefer:'return=minimal'} }
+  function signedPanel(id,n){
+    ['#sign-form','.sign .gets','.sign .seats'].forEach(function(q){ var el=document.querySelector(q); if(el) el.style.display='none' });
+    $('sign-head-h').textContent='Thank you for signing the Act.'; $('sign-head-p').textContent='Your signature matters. Every name on record adds weight to our negotiating position with the AI companies.';
+    $('signed-no').textContent=id+(n?' · Founding Signer #'+n.toLocaleString('en-US'):''); $('signed').hidden=false;
+  }
+  try{ var s0=JSON.parse(localStorage.getItem('uv_app2')||'null'); if(s0&&s0.submitted&&s0.actSigned){ signedPanel(s0.submitted.id,s0.submitted.n); if(s0.hoursSaved){ $('signed-next').hidden=true; $('signed-done').hidden=false } } }catch(x){}
   $('sign-form').addEventListener('submit',function(e){
-    e.preventDefault(); var n=nm.value.trim(), m=$('s-email').value.trim(), p=$('s-phone').value.trim(), err=$('s-err');
+    e.preventDefault(); var n=nm.value.trim(), m=$('s-email').value.trim(), p=$('s-phone').value.trim(), err=$('s-err'), btn=this.querySelector('[type=submit]');
     if(n.split(/\s+/).length<2){ err.textContent='Please enter your first and last name.'; nm.focus(); return }
     if(!ok(m)){ err.textContent='Please enter a valid email.'; $('s-email').focus(); return }
+    if(p.replace(/\D/g,'').length<7||p.length>30){ err.textContent='Add a phone number we can reach you on.'; $('s-phone').focus(); return }
     err.textContent='';
-    try{ var s=JSON.parse(localStorage.getItem('uv_app2')||'null')||{}; if(!s.submitted){ s.details=Object.assign(s.details||{},{name:n,email:m}); if(p) s.details.phone=p; s.actSigned=1; localStorage.setItem('uv_app2',JSON.stringify(s)) } }catch(x){}
-    ev('act_sign_submit','home');
-    $('stamp').classList.add('on');
-    if(innerWidth<980) document.querySelector('.charter .sigrow').scrollIntoView({behavior:'smooth',block:'center'});
-    setTimeout(function(){ location.href='/register/#start' }, innerWidth<980?1700:1000);
+    var S={}; try{ S=JSON.parse(localStorage.getItem('uv_app2')||'null')||{} }catch(x){}
+    S.details=Object.assign(S.details||{},{name:n,email:m,phone:p}); S.actSigned=1;
+    var id=S.recNo||(S.recNo=recNo()), tok=S.tok||(S.tok=genTok()); S.srcTag=srcTag();
+    function store(){ try{ localStorage.setItem('uv_app2',JSON.stringify(S)) }catch(x){} }
+    store(); btn.disabled=true; var bt=btn.innerHTML; btn.textContent='Signing…';
+    function done(){ S.submitted={id:id,t:Date.now(),tools:[]}; S.step=2; S.joined=m.toLowerCase(); store(); ev('act_sign_submit','home');
+      $('stamp').classList.add('on');
+      if(innerWidth<980) document.querySelector('.charter .sigrow').scrollIntoView({behavior:'smooth',block:'center'});
+      setTimeout(function(){ signedPanel(id,0); if(innerWidth<980) $('sign').scrollIntoView({behavior:'smooth',block:'start'}) }, innerWidth<980?1500:900);
+      if(LIVE) fetch(SB+'rpc/founding_registrations_count',{method:'POST',headers:{'Content-Type':'application/json',apikey:K,Authorization:'Bearer '+K},body:'{}'}).then(function(x){return x.json()}).then(function(c){ c=+c; if(c>0){ S.submitted.n=c; store(); $('signed-no').textContent=id+' · Founding Signer #'+c.toLocaleString('en-US') } }).catch(function(){}) }
+    if(!LIVE){ done(); return }
+    fetch(SB+'participants',{method:'POST',keepalive:true,headers:HH(),body:JSON.stringify({first_name:n,email:m,updates_opt_in:true,source:('act-sign|'+S.srcTag).slice(0,200),via:(window.UV&&UV.via&&UV.via())||null,ref:(window.UV&&UV.ref&&UV.ref())||null})}).catch(function(){});
+    fetch(SB+'registry_records',{method:'POST',headers:HH(),body:JSON.stringify({record_no:id,edit_token:tok,name:n,email:m,phone:p,tools:[],source:('unveiled.pro|act-sign|'+S.srcTag).slice(0,200),via:(window.UV&&UV.via&&UV.via())||null,ref:(window.UV&&UV.ref&&UV.ref())||null})}).then(function(r){
+      btn.disabled=false; btn.innerHTML=bt;
+      if(r.ok) done();
+      else if(r.status===409) err.textContent='This email has already signed the Act. Check your inbox for your founding number, or email hello@unveiled.pro and we\'ll help.';
+      else err.textContent='We couldn\'t save your signature just now. Please try again.';
+    },function(){ btn.disabled=false; btn.innerHTML=bt; err.textContent='Connection problem. Please try again.' });
   });
 
   $('brief-form').addEventListener('submit',function(e){
