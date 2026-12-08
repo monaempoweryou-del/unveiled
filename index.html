@@ -11,7 +11,7 @@
 <meta property="og:site_name" content="The Singularity Act">
 <meta property="og:title" content="The Singularity Act: all of us built AI. Sign the Act.">
 <meta property="og:description" content="Every question, every correction, every late-night session taught AI how the world works. The Singularity Act puts the people who built it on record. The first 4,000 signers write the rules.">
-<meta property="og:image" content="https://unveiled.pro/movement/assets/og-act-v2.jpg">
+<meta property="og:image" content="https://unveiled.pro/movement/assets/og/home.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="movement/assets/favicon.png?v=3"><link rel="apple-touch-icon" href="/movement/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -335,6 +335,39 @@ p{text-wrap:pretty}
 .signed-next h4{font-family:'Source Serif 4',Georgia,serif;font-size:22px;margin:0 0 6px;color:#16325C}
 .signed-next p{margin:0 0 14px;color:#4A5466}
 .signed-next .btn{margin:0 8px 8px 0}
+.nav-links{gap:22px}
+.mnav{display:none;position:static}
+.mnav>summary{list-style:none;cursor:pointer;width:44px;height:44px;display:grid;place-content:center;gap:5px;border-radius:10px}
+.mnav>summary::-webkit-details-marker{display:none}
+.mnav summary span{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
+.mnav[open] summary span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.mnav[open] summary span:nth-child(2){opacity:0}
+.mnav[open] summary span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mnav-p{position:absolute;left:0;right:0;top:100%;max-height:calc(100vh - 110px);overflow:auto;background:var(--paper);border-bottom:1px solid var(--rule);padding:8px max(20px,env(safe-area-inset-left,0px)) 22px;display:grid;box-shadow:0 30px 60px -30px rgba(14,26,43,.35)}
+.mnav-p a{text-decoration:none;color:var(--ink);font-size:19px;font-weight:600;padding:13px 0;border-bottom:1px solid var(--rule)}
+.mnav-p a.btn{justify-self:stretch;display:flex;margin-top:16px;border:0;color:#fff;justify-content:center;text-align:center}
+@media(max-width:1100px){.nav-links{display:none}.mnav{display:block}.nav .nav-cta{margin-left:auto}}
+@media(max-width:420px){.nav .nav-cta{padding:11px 12px;font-size:14px}.bname b{white-space:nowrap;font-size:16px}.nav .wrap{gap:12px}}
+.who-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;margin-top:34px;align-items:start}
+.letter{background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:30px 32px;position:relative}
+.letter small{display:block;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:12px}
+.letter h3{font-family:var(--serif);font-size:clamp(22px,2.4vw,28px);line-height:1.2;margin:0 0 14px}
+.letter p{color:var(--muted);margin:0 0 12px}
+.letter .sg{font-family:"Mrs Saint Delafield",cursive;font-size:44px;color:var(--navy);line-height:1;margin-top:8px}
+.letter .sgn{font-size:13px;color:var(--muted);font-weight:600}
+.board3{display:grid;gap:12px}
+.board3 div{border:1px solid var(--rule);border-radius:4px;padding:16px 18px;background:var(--card)}
+.board3 b{display:block;font-size:16.5px;color:var(--ink)}
+.board3 span{display:block;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);font-weight:700;margin-top:2px}
+.board3 p{margin:8px 0 0;font-size:14.5px;color:var(--muted);line-height:1.45}
+.board3 .open{border-style:dashed;background:transparent}
+.ccc3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+.ccc3 div{border-top:3px solid var(--navy);padding-top:14px}
+.ccc3 b{font-family:var(--serif);font-size:24px;color:var(--ink)}
+.ccc3 p{color:var(--muted);margin:6px 0 0;font-size:15.5px}
+.pledge{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;padding-top:20px;border-top:1px solid var(--rule);font-size:14.5px;color:var(--ink);font-weight:600}
+.pledge span::before{content:"\2713  ";color:var(--navy)}
+@media(max-width:860px){.who-grid,.ccc3{grid-template-columns:1fr}.who-grid{gap:20px}}
 </style>
 </head>
 <body>
@@ -366,14 +399,11 @@ p{text-wrap:pretty}
       <span class="mini" data-seal="mini" aria-hidden="true"></span>
       <span class="bname"><b>The Singularity Act</b><small>Movement · Fund</small></span>
     </a>
-    <nav class="nav-links" aria-label="Main">
-      <a href="#act">Read the Act</a>
-      <a href="#calc">Your share</a>
-      <a href="#plan">The plan</a>
-      <a href="#proof">Evidence</a>
-      <a href="/back/">Back the Fund</a>
-    </nav>
-    <a class="btn btn-red" href="#sign">Sign the Act</a>
+    <nav class="nav-links" aria-label="Main"><a href="#act">The Act</a><a href="/mission/">Mission</a><a href="/about/">About</a><a href="/research/">Evidence</a><a href="#calc">Your share</a><a href="/back/">Back the Fund</a></nav>
+    <a class="btn btn-red nav-cta" href="#sign">Sign the Act</a>
+    <details class="mnav"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+      <nav class="mnav-p" aria-label="Mobile"><a href="#act">The Act</a><a href="/mission/">Mission</a><a href="/about/">About</a><a href="/research/">Evidence</a><a href="#calc">Your share</a><a href="/back/">Back the Fund</a><a href="/people/">Our founder and board</a><a class="btn btn-red" href="#sign">Sign the Act</a></nav>
+    </details>
   </div>
   <div class="progress" id="prog"></div>
 </header>
@@ -622,9 +652,40 @@ p{text-wrap:pretty}
   </div>
 </section>
 
+<section id="who">
+  <div class="wrap">
+    <div class="mark"><b>§ 08</b>Who we are</div>
+    <h2>An independent citizens' movement. Built by people, for people.</h2>
+    <p class="lead">Our mission: put the people who trained AI on record, join their records into one voice, and build the Fund that shares what AI earns, as partners with the AI companies, not enemies.</p>
+    <div class="who-grid">
+      <div class="letter">
+        <small>A letter from our founder</small>
+        <h3>"I've been disrupted by technology before. I know what it costs."</h3>
+        <p>I've been an entrepreneur for more than 18 years. I ran local service businesses and a 15-year transportation contract with the county. Then rideshare arrived and changed my industry overnight. I had to start over from scratch.</p>
+        <p>I rebuilt online, started a marketing agency and became an AI consultant for large companies. I've watched skills I worked hard to learn turn into a built-in feature of the next release, and I've watched the value go one way.</p>
+        <p>I started the Singularity Act because this time, the people doing the work should have a seat at the table before the money is divided, not after.</p>
+        <div class="sg">Maor</div><div class="sgn">Founder, The Singularity Act</div>
+      </div>
+      <div class="board3">
+        <div><b>Maor</b><span>Founder and chief technologist</span><p>Came up with the Singularity Act and builds the AI and the platform behind it.</p></div>
+        <div><b>Goldsmith Financial</b><span>Financial advisor and CPA</span><p>Oversees the books, the reporting and the financial setup of the legal structure, so every dollar is accounted for from the first one.</p></div>
+        <div><b>Ron Allen</b><span>Advisory board, founding backer</span><p>Helps steer strategy, partnerships and growth, and backs the movement with his own money from the start.</p></div>
+        <div class="open"><b>Seats we're filling next</b><span>Advisory board</span><p>A nonprofit attorney, a labor economist, an AI researcher and a university research partner.</p></div>
+      </div>
+    </div>
+    <div class="ccc3">
+      <div><b>Count.</b><p>A free worksheet prices your AI hours, and the founding record lists every signer of the Act. Both are live today.</p></div>
+      <div><b>Catch.</b><p>The Singularity Check: a share of what AI earns, with at least 85 cents of every dollar going directly to people. Being built, not yet live.</p></div>
+      <div><b>Connect.</b><p>We build this with the AI companies, not against them. A counted record is how everyone comes to the table.</p></div>
+    </div>
+    <div class="pledge"><span>Independent, not affiliated with any AI company</span><span>Backed by people, never by the companies being asked to share</span><span>No fund exists yet, and we say so</span></div>
+    <div class="row-cta" style="margin-top:28px"><a class="btn" href="/mission/">Read the full mission</a><a class="btn btn-line" href="/people/">Meet the people</a></div>
+  </div>
+</section>
+
 <section id="fit">
   <div class="wrap">
-    <div class="mark"><b>§ 08</b>Where we fit</div>
+    <div class="mark"><b>§ 09</b>Where we fit</div>
     <h2>Others proved the pieces. The Act puts them together.</h2>
     <div class="fit">
       <div class="reveal"><svg aria-hidden="true"><use href="#i-cash"/></svg><b>Cash works.</b><p><a href="https://www.givedirectly.org" target="_blank" rel="noopener">GiveDirectly</a> has delivered more than $1 billion in direct cash to over 2 million people, and shows where every dollar goes.</p></div>
@@ -639,7 +700,7 @@ p{text-wrap:pretty}
     </div>
     <p class="fine-n">The Singularity Act is not affiliated with the organizations named here. Figures are their own published numbers.</p>
 
-    <div class="mark" style="margin-top:100px" id="faq"><b>§ 09</b>Questions</div>
+    <div class="mark" style="margin-top:100px" id="faq"><b>§ 10</b>Questions</div>
     <h2>Questions, answered straight.</h2>
     <div class="faq">
       <details><summary><span>01</span>What is the Singularity Act?</summary><p>The founding charter of this movement: six articles that say the people who taught AI built real value, belong on record, and should share in what AI earns, through a Fund built in the open. Signing it puts your name on the founding record. The first 4,000 signers are founders and vote on the founding rules.</p></details>
