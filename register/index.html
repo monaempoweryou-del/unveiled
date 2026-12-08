@@ -896,15 +896,15 @@ label[for="q-rate"],#q-rate{display:none!important}
       <!-- 3 REVIEW (analyze, reveal, review) -->
       <!-- 3 BACK THE MOVEMENT -->
       <div class="step" data-step="3" hidden>
-        <h3 style="font-size:clamp(24px,3.6vw,32px)">Back the Fund, if you can.</h3>
-        <p class="hint">Your number is locked in and signing stays free. Backing helps form the Singularity Fund before the layoffs hit: the legal structure with our attorney and CPA, the team, and a fair, transparent way to pay the Check. Goal one: $50,000. Any amount helps, or skip it and keep going.</p>
+        <h3 style="font-size:clamp(24px,3.6vw,32px)">We appreciate every contribution.</h3>
+        <p class="hint">Your number is locked in and signing stays free. Backing helps form the Singularity Fund before the layoffs hit: the legal structure with our attorney and CPA, the team, and a fair, transparent way to pay the Check. Goal one: $50,000. Any amount helps, or tap Next to skip it.</p>
         <div class="mini card" id="mini"></div>
 
         <details class="support-wrap" id="support-wrap" open>
           <summary id="support-sum">Signing is free. If you can, back the Fund.</summary>
           <div class="supvid" id="supvid" hidden><video id="supvideo" controls playsinline preload="auto" poster="/movement/assets/support-video-poster.jpg" aria-label="Why back the Fund, with captions"></video><button type="button" class="supsnd" id="supsnd" hidden>🔊 Tap for sound</button></div>
-          <p class="hint">Help get the Fund formed. Slide or type any amount, from $10 to $50,000 or more.</p>
-          <div id="reg-amt"></div>
+          <label for="reg-amt-in" class="hint" style="display:block;font-weight:600">Your amount, if you can</label>
+          <div id="reg-amt" style="display:flex;align-items:center;border:1.5px solid #16325C;border-radius:4px;background:#fff;padding:0 14px;max-width:340px;margin:6px 0 14px"><span style="font:700 26px 'Public Sans',sans-serif;color:#16325C">$</span><input id="reg-amt-in" inputmode="decimal" autocomplete="off" placeholder="Any amount" style="flex:1;min-width:0;border:0;outline:0;font:700 26px 'Public Sans',sans-serif;padding:12px 8px;background:transparent"></div>
           <details class="goes"><summary>Where your money goes</summary><ul><li><b>Forming the Fund.</b> The legal structure, set up with our attorney and CPA.</li><li><b>The people of the movement.</b> The team building it, day to day.</li><li><b>Professionals.</b> Experts to grow outreach and lead the talks with the AI companies, as partners.</li><li><b>The Check system.</b> Transparent, automated and fair, built on our published rule: at least 85 cents of every dollar the Fund raises goes directly to people.</li></ul></details>
           <button type="button" class="btn sup-pay" id="paybtn" hidden>Back with $10 and continue</button>
           <div class="big-gift" id="reg-big-gift" hidden>
@@ -1447,7 +1447,7 @@ label[for="q-rate"],#q-rate{display:none!important}
   function supJoin(){ if(!$('sup-list').checked) return; var d=S.details||{}; post(CFG.participantsEndpoint,{first_name:d.name,email:d.email,updates_opt_in:true,source:('supporter-list:register|'+(S.srcTag||'')).slice(0,200)}).catch(function(){}); track('supporter_list',{src:'register'}) }
     function bgSync(id,v,freq){ var b=document.getElementById(id); if(!b) return; b.hidden=!(v>=5000); var a=b.querySelector('.bg-amt'); if(a&&!a._t) a.value=v?('$'+Math.round(v).toLocaleString('en-US')):''; a&&(a.oninput=function(){a._t=1}); b.querySelector('.bg-detail').value=freq?('frequency: '+freq):'from registration' }
   function setAmt(v){ S.amt=v||0; save(); bgSync('reg-big-gift',S.amt); var pb=$('paybtn'); pb.hidden=!v; if(v) pb.textContent='Back with $'+Math.round(v).toLocaleString('en-US')+' and continue'; freeLabel() }
-  (function w(){ if(window.UVAmt) UVAmt($('reg-amt'),function(v){ setAmt(v>=MIN?v:0) }); else addEventListener('load',w,{once:true}) })();
+  $('reg-amt-in').addEventListener('input',function(){ var v=Math.round(parseFloat((this.value||'').replace(/[^0-9.]/g,''))||0); setAmt(v>=MIN?v:0) });
   function genTok(){ var a=new Uint8Array(18); try{ crypto.getRandomValues(a) }catch(e){ for(var i=0;i<a.length;i++) a[i]=Math.floor(Math.random()*256) } return Array.prototype.map.call(a,function(b){return ('0'+b.toString(16)).slice(-2)}).join('') }
   function validPhone(p){ p=p||''; return p.replace(/\D/g,'').length>=7 && p.length<=30 }
   function lockedBanner(){ var s=S.submitted, el=$('locked'); if(!el) return; if(!s){ el.hidden=true; return } el.hidden=false; $('lk-no').textContent=s.id; $('lk-n').textContent=s.n?' (Founding Signer #'+s.n.toLocaleString('en-US')+')':'' }
@@ -1468,7 +1468,7 @@ label[for="q-rate"],#q-rate{display:none!important}
       else { $('e1').textContent='We couldn\'t save just now. Please try again.' }
     },function(){ b.disabled=false; b.textContent='Next'; $('e1').textContent='Connection problem. Please try again.' });
   });
-  $('skiphours').addEventListener('click',function(){ if(!S.submitted) return; track('hours_skipped'); showDone(0) });
+  $('skiphours').addEventListener('click',function(){ if(!S.submitted) return; track('hours_skipped'); location.href='/back/?from=sign' });
   function recNo(){var c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',o='';for(var i=0;i<8;i++)o+=c[Math.floor(Math.random()*c.length)];return 'UVR-'+o}
   function busy(on){ $('freebtn').disabled=on; $('paybtn').disabled=on; if(on) $('freebtn').textContent='Submitting your profile…'; else freeLabel() }
   function register(support,done){
@@ -1598,6 +1598,8 @@ label[for="q-rate"],#q-rate{display:none!important}
     S.tools=S.tools.concat(S.pendingTools.filter(function(t){return S.tools.indexOf(t)<0})); S.paidTools=true; S.pendingTools=null; S.pick=[]; save();
     renderCollect(); S.step=2; save(); show(2); enterFlow(); setTimeout(function(){ $('submit').scrollIntoView() },50);
   } else if(S.submitted && (S.hoursSaved || S.step>=5)){ showDone(0); exitFlow(); }
+  else if(location.hash==='#done' && S.submitted){ showDone(0); }
+  else if(location.hash==='#hours' && S.submitted){ var rh2=document.querySelector('.reg-hero'); if(rh2) rh2.hidden=true; var ch2=document.querySelector('.calc-home'); if(ch2) ch2.hidden=true; if(S.tools.length) renderCollect(); S.step=2; save(); show(2); enterFlow(); setTimeout(function(){ window.scrollTo(0,0) },30) }
   else if(location.hash==='#start' && (S.step||1)<=1){ var rh=document.querySelector('.reg-hero'); if(rh) rh.hidden=true; var ch=document.querySelector('.calc-home'); if(ch) ch.hidden=true; $('s1-h').textContent='Get your founding number. It takes 20 seconds.'; show(1); enterFlow(); setTimeout(function(){ window.scrollTo(0,0) },30) }
   else if(S.step>1){ if(S.tools.length) renderCollect(); if(S.mode) setMode(S.mode); if(S.step===4){ buildReport(); $('analyze').hidden=true; $('reveal').hidden=false; renderMoreTools() } if(S.step===3) buildMini(); freeLabel(); show(S.step); $('resume').hidden=false }
   $('resume-go').addEventListener('click',function(){ $('resume').hidden=true; show(S.step); enterFlow(); $('submit').scrollIntoView() });
