@@ -6,9 +6,9 @@
 <title>Back the Fund · The Singularity Act</title>
 <meta property="og:url" content="https://unveiled.pro/back/">
 <link rel="canonical" href="https://unveiled.pro/back/">
-<meta name="description" content="The layoffs are coming. Somebody has to be ready. Make it us. Back the Singularity Fund: being built to share what AI earns with the people who built it.">
-<meta property="og:title" content="The layoffs are coming. Somebody has to be ready. Make it us.">
-<meta property="og:description" content="Back the Fund: help build the Singularity Fund and the movement behind the Singularity Act.">
+<meta name="description" content="You helped teach AI. Agree the people who built it deserve a seat at the table and a safety net ready before the layoffs hit? Help make it happen: back the Singularity Fund.">
+<meta property="og:title" content="Agree with the idea? Help make it happen.">
+<meta property="og:description" content="You helped teach AI. Help give the people who built it a seat at the table and a safety net that is ready before the layoffs hit.">
 <meta property="og:site_name" content="The Singularity Act">
 <meta property="og:image" content="https://unveiled.pro/movement/assets/og/back.jpg">
 <meta property="og:type" content="website">
@@ -115,7 +115,8 @@ body{background:var(--cream)}
 .bs-go:hover{background:#861C23}
 .bs-note{font-size:13px;color:#858C99;margin:10px 0 0}
 .bs-skip{display:inline-block;margin-top:18px;color:#16325C;font-weight:600}
-.bs-list{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:12px}
+.bs-why{font-family:'Source Serif 4',Georgia,serif;font-size:24px;line-height:1.2;margin:38px 0 0;color:#0E1A2B}
+.bs-list{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px}
 .bs-list li{padding-left:26px;position:relative;color:#0E1A2B}
 .bs-list li:before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;border:2px solid #A8262E;border-radius:50%}
 .bs-honest{margin:26px 0 0;font-size:14px;color:#4A5466;border-top:1px solid #D8CEB8;padding-top:16px}
@@ -138,14 +139,14 @@ body{background:var(--cream)}
 <main>
 <section class="bs"><div class="wrap">
   <div class="bs-thanks" id="bs-thanks" hidden><span aria-hidden="true" style="font-size:22px;color:#A8262E">&#10003;</span><div><b id="bs-th-h">Thank you for signing the Act.</b><span id="bs-th-p">You're on the founding record. Every signature adds weight to our position at the table.</span></div></div>
-  <span class="eyebrow">Back the Fund</span>
-  <h1>We appreciate every contribution, <em>whatever the size.</em></h1>
-  <p class="bs-lead">Signing is free and always will be. If you can, help us form the Singularity Fund: the legal structure with our attorney and CPA, the team, and a fair way to pay the Singularity Check one day.</p>
+  <span class="eyebrow">Make it happen</span>
+  <h1>Agree with the idea? <em>Help make it happen.</em></h1>
+  <p class="bs-lead">You helped teach AI. If you believe the people who built it deserve a say in what happens next, and a safety net that is ready before the layoffs reach them, this is where it stops being an idea. Your signature puts your name on the record. Your support puts power behind it.</p>
   <div class="bs-card">
-    <label class="amt" for="bs-amt">Your amount</label>
+    <label class="amt" for="bs-amt">Your support</label>
     <div class="bs-amt"><span>$</span><input id="bs-amt" inputmode="decimal" autocomplete="off" placeholder="Any amount" aria-label="Amount in dollars"></div>
-    <label class="bs-mo"><input type="checkbox" id="bs-mo"> Make it monthly</label>
-    <a class="bs-go" id="bs-go" href="#">Back the Fund</a>
+    <label class="bs-mo"><input type="checkbox" id="bs-mo"> Make it monthly and keep the pressure on</label>
+    <a class="bs-go" id="bs-go" href="#">Count me in</a>
     <p class="bs-note" id="bs-note">You'll finish on our secure Square checkout.</p>
     <div class="big-gift" id="bk-big" hidden>
       <b>Large gift? Let's talk.</b>
@@ -160,11 +161,13 @@ body{background:var(--cream)}
       </form>
     </div>
   </div>
-  <a class="bs-skip" id="bs-skip" href="/">Not today, take me back &rarr;</a>
+  <a class="bs-skip" id="bs-skip" href="/#sign">Not today? Signing and sharing counts too &rarr;</a>
+  <h2 class="bs-why">What your support does for you</h2>
   <ul class="bs-list">
-    <li><b>Goal one: $50,000</b> to set up the Singularity Fund in the right legal structure, the step that can make future backing tax-deductible.</li>
-    <li>At least 85 cents of every dollar the Fund ever pays out goes directly to people. That rule is published.</li>
-    <li>Every dollar is reported in the open, as it happens.</li>
+    <li><b>Your voice gets weight.</b> A funded movement gets the meeting. A list of names gets ignored. Your support is what puts the people who trained AI at the table, you included.</li>
+    <li><b>A safety net, built before you need it.</b> The Singularity Fund is being formed now so it can be ready before the layoffs reach your job, not after.</li>
+    <li><b>You were there at the start.</b> Every big change begins with a few people who moved first. This is the moment to be one of them.</li>
+    <li><b>You see every dollar.</b> Goal one is $50,000 to set up the Fund in the right legal structure. Every dollar is reported in the open, and at least 85 cents of every dollar the Fund ever pays out goes directly to people.</li>
   </ul>
   <p class="bs-honest"><b>The honest part:</b> your backing funds building the Singularity Fund and the movement. Not tax-deductible for now. No payout or return is promised. No fund or payout program exists today, and there is no money back beyond our 14-day refund. Backing never changes anyone's place or eligibility, including yours.</p>
 </div></section>
@@ -202,7 +205,7 @@ body{background:var(--cream)}
     $('bs-skip').textContent="I'm done for today \u2192"; $('bs-skip').href='/register/#done'; ev('back_view','after-'+from) } else ev('back_view','direct');
   function upd(){
     a=parseFloat((inp.value||'').replace(/[^0-9.]/g,''))||0; var f=mo.checked?'monthly':'once';
-    go.textContent=a?('Back the Fund with '+fmt(a)+(f==='monthly'?' a month':'')):'Back the Fund';
+    go.textContent=a?('Count me in with '+fmt(a)+(f==='monthly'?' a month':'')):'Count me in';
     go.href=a?(LINKS[f][a]||LINKS[f].custom):'#';
     note.textContent=a&&!LINKS[f][a]?('Square opens a secure checkout. Enter '+fmt(a)+' there to finish.'):"You'll finish on our secure Square checkout.";
     var b=$('bk-big'); b.hidden=!(a>=5000); var ba=b.querySelector('.bg-amt'); if(!ba._t) ba.value=a?fmt(a):''; ba.oninput=function(){ba._t=1}; b.querySelector('.bg-detail').value='from /back/, frequency: '+f;
